@@ -1,0 +1,440 @@
+<style>
+  .main-content{
+    max-width: 100%!important;
+    width: 100%!important;
+    padding: 0!important;
+  }
+  .slide-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+  }
+
+  .slide-link {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+
+  .slide-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  .slide-picture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .slide-content {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    padding: 20px 20px 60px 60px;
+    width: 100%;
+    font-family: Montserrat, sans-serif;
+  }
+  .box-content {
+    width: 60%;
+  }
+  .slide-title {
+    font-size: min(calc(48px + (72 - 48) * ((100vw - 768px) / (1440 - 768))), 72px) !important;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 0;
+  }
+  .text-black .slide-title,
+  .text-black .slide-subtitle * {
+    color: #000;
+  }
+  .rounded-full .molecule-button {
+    border-radius: 9999px!important;
+  }
+  .slide-subtitle * {
+    width: 100%;
+    height: 100%;
+    font-size: min(calc(18px + (26 - 18) * ((100vw - 768px) / (1440 - 768))), 26px) !important;
+    font-weight: 400;
+    color: white;
+    margin-top: 0.5rem;
+  }
+  .banner-button {
+    margin-top: 1.25rem;
+    background-color: white;
+    color: black;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .banner-button:hover {
+    background-color: #e5e5e5;
+  }
+  .banner-arrows {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .arrow-btn {
+    background: white;
+    border-radius: 9999px;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+  }
+  .arrow-btn:hover {
+    background: #e5e5e5;
+  }
+  @media (max-width: 767px) {
+    .slide-content {
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      justify-content: center;
+    }
+    .box-content {
+      width: 100%;  
+    }
+    .slide-title {
+      font-size: 36px !important;
+    }
+    .slide-subtitle * {
+      font-size: 18px !important;
+      height: auto;
+      width: 100%;
+    }
+  }
+</style>
+
+{% assign count = 0 %}
+<section class="banner-home splide {{ section.settings.custom_class }}">
+  <div class="splide__track">
+    <div class="splide__list">
+      {% for block in section.blocks %}
+        {% assign count = count | plus: 1 %}
+        <div class="slide-container splide__slide">
+          {% if block.settings.type_banner == 'video' and block.settings.banner_video != blank %}
+            <video class="slide-video" autoplay loop muted playsinline>
+              {% for item in block.settings.banner_video.sources %}
+                {% if item.mime_type contains 'video' %}
+                  <source src="{{ item.url }}" type="{{ item.mime_type }}">
+                {% endif %}
+              {% endfor %}
+            </video>
+          {% else %}
+            <picture class="slide-picture">
+              {% assign default_image = block.settings.image_desktop %}
+              {% assign desktop_widths = '1920,1500,1200,1000,800' | split: ',' %}
+              {% assign mobile_widths = '750,600,500,400' | split: ',' %}
+
+              <!-- Image Desktop -->
+              <source
+                media="(min-width: 768px)"
+                srcset="
+                  {%- for desktop_width in desktop_widths -%}
+                    {{ default_image | image_url: width: desktop_width }} {{ desktop_width }}w,
+                  {%- endfor -%}
+                "
+                sizes="(min-width: 1200px) 80vw, (min-width: 768px) 100vw"
+                type="image/webp"
+              >
+
+              {% if block.settings.image_mobile != blank %}
+                {% assign default_image = block.settings.image_mobile %}
+                <source
+                  media="(max-width: 767px)"
+                  srcset="
+                    {%- for mobile_width in mobile_widths -%}
+                      {{ default_image | image_url: width: mobile_width }} {{ mobile_width }}w,
+                    {%- endfor -%}
+                  "
+                  sizes="(max-width: 767px) 100vw"
+                  type="image/webp"
+                >
+              {% endif %}
+
+              <img
+                width="{{ block.settings.image_desktop.width | default: '1920' }}"
+                height="600"
+                src="{{ block.settings.image_desktop | image_url }}"
+                alt="{{ block.settings.image_desktop.alt | default: 'Imagem do banner' | escape }}"
+                class="slide-img"
+                role="img"
+                loading="lazy"
+                fetchpriority="high"
+              >
+            </picture>
+
+            <!-- Conteúdo do Banner -->
+            <div class="slide-content" style="align-items: {{ block.settings.position_text_content }};">
+              <div class="box-content" style="text-align: {{ block.settings.text_align }};">
+              <h1 class="slide-title">
+                {{ block.settings.heading }}
+              </h1>
+              <div class="slide-subtitle">
+                {{ block.settings.subheading }}
+              </div>
+              {% if block.settings.button_text != blank and block.settings.type_button == 'button' %}
+                {%
+                  render 'molecule-button',
+                  link: ,
+                  title: block.settings.button_text,
+                  color: block.settings.color_text,
+                  background: block.settings.background_color,
+                  classes: 'banner-button',
+                  type: block.settings.type_button
+                %}
+              {% elsif block.settings.link != blank and block.settings.type_button == 'link' %}
+                {%
+                  render 'molecule-button',
+                  link: block.settings.link,
+                  title: block.settings.button_text,
+                  color: block.settings.color_text,
+                  background: block.settings.background_color,
+                  classes: 'banner-button',
+                  type: block.settings.type_button
+                %}
+              {% elsif block.settings.type_button == 'anchor' %}
+                {%
+                  render 'molecule-button',
+                  link: block.settings.link,
+                  title: block.settings.button_text,
+                  color: block.settings.color_text,
+                  background: block.settings.background_color,
+                  classes: 'banner-button',
+                  type: block.settings.type_button,
+                  no_target: true
+                %}
+              {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="splide__arrows splide__arrows--ltr banner-arrows">
+    <button
+      class="splide__arrow splide__arrow--prev arrow-btn arrow-prev"
+      type="button"
+      aria-label="Previous slide"
+      aria-controls="splide01-track"
+    >
+      <svg width="15" height="25" viewBox="0 0 15 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0.880118 13.456L11.4848 24.3586C11.7301 24.611 12.0575 24.75 12.4066 24.75C12.7558 24.75 13.0832 24.611 13.3285 24.3586L14.1094 23.5559C14.6176 23.0328 14.6176 22.1827 14.1094 21.6604L5.20438 12.5051L14.1193 3.33957C14.3646 3.0872 14.5 2.75077 14.5 2.39204C14.5 2.03291 14.3646 1.69648 14.1193 1.44392L13.3383 0.641399C13.0929 0.389031 12.7656 0.25 12.4165 0.25C12.0674 0.25 11.74 0.389031 11.4947 0.6414L0.880118 11.554C0.634263 11.8071 0.499227 12.1452 0.500002 12.5045C0.499227 12.8652 0.634263 13.203 0.880118 13.456Z" fill="#71717A" />
+      </svg>
+    </button>
+    <button
+      class="splide__arrow splide__arrow--next arrow-btn arrow-next"
+      type="button"
+      aria-label="Next slide"
+      aria-controls="splide01-track"
+    >
+      <svg width="15" height="25" viewBox="0 0 15 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.1199 13.456L3.51517 24.3586C3.26989 24.611 2.94247 24.75 2.59335 24.75C2.24424 24.75 1.91682 24.611 1.67154 24.3586L0.890579 23.5559C0.3824 23.0328 0.382401 22.1827 0.890579 21.6604L9.79562 12.5051L0.8807 3.33957C0.635426 3.0872 0.500002 2.75077 0.500002 2.39204C0.500002 2.03291 0.635426 1.69648 0.8807 1.44392L1.66166 0.641399C1.90713 0.389031 2.23436 0.25 2.58348 0.25C2.93259 0.25 3.26001 0.389031 3.50529 0.6414L14.1199 11.554C14.3657 11.8071 14.5008 12.1452 14.5 12.5045C14.5008 12.8652 14.3657 13.203 14.1199 13.456Z" fill="#71717A" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const splide = document.querySelectorAll('.splide.banner-home');
+    const count = {{ count }};
+    let showArrows = true;
+    count > 1 ? showArrows = true : showArrows = false;
+
+    for (var i = 0; i < splide.length; i++) {
+      new Splide(splide[i], {
+        type: 'slide',
+        perPage: 1,
+        autoplay: true,
+        interval: 5000,
+        speed: 800,
+        pagination: false,
+        arrows: showArrows,
+      }).mount();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Home Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "select",
+          "id": "type_banner",
+          "label": "Select banner type",
+          "default": "image",
+          "options": [
+            {
+              "value": "image",
+              "label": "Image"
+            },
+            {
+              "value": "video",
+              "label": "Video"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image"
+        },
+        {
+          "type": "video",
+          "id": "banner_video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Title",
+          "default": "Your Title Here"
+        },
+        {
+          "type": "richtext",
+          "id": "subheading",
+          "label": "Subtitle"
+        },
+        {
+          "type": "select",
+          "id": "position_text_content",
+          "label": "Position Content",
+          "default": "center",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "flex-end",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Text Alignment",
+          "default": "center",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Button Settings"
+        },
+        {
+          "type": "select",
+          "id": "type_button",
+          "label": "Button Type",
+          "default": "link",
+          "options": [
+            {
+              "value": "button",
+              "label": "Button"
+            },
+            {
+              "value": "link",
+              "label": "Link"
+            },
+            {
+              "value": "anchor",
+              "label": "Anchor"
+            }
+          ]
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button Link"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background Color",
+          "default": "#7ED22A"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text Color",
+          "default": "#1F1F1F"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Banner"
+    }
+  ]
+}
+{% endschema %}

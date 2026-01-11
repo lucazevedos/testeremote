@@ -1,0 +1,31 @@
+<section class="flex flex-col gap-5 py-10">
+    {% if section.settings.title != blank %}<div class="section-title">{{ section.settings.title }}</div>{% endif %}
+    {% if section.settings.subtitle != blank %}<div class="section-subtitle text-2xl font-normal">{{ section.settings.subtitle }}</div>{% endif %}
+</section>
+{% schema %}
+{
+  "name": "Section Titles",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Titles"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "SubTitle"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section Titles",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

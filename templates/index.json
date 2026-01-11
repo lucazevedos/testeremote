@@ -1,0 +1,125 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "section_titles_cdkPkf": {
+      "type": "section-titles",
+      "name": "Section Titles",
+      "settings": {
+        "title": "<h1>We build brands, not stores.</h1>",
+        "subtitle": "<p>A strategic and creative movement for brands that refuse to stand still.<br/><br/><strong>This is where evolution becomes a choice.</strong></p>"
+      }
+    },
+    "mini_banner_agFixc": {
+      "type": "mini-banner",
+      "name": "Mini Banner",
+      "settings": {
+        "image": "shopify://shop_images/brand-strategy-digital-design-workshop.png"
+      }
+    },
+    "what_we_do_axTe3r": {
+      "type": "what-we-do",
+      "name": "What we do",
+      "settings": {
+        "what_we_do_info": "<h2>We help <strong>ambitious brands </strong>turn vision into action, strategy into results, and growth into something real.</h2>",
+        "subtitle": "We partner with brands ready to challenge the status quo and raise the standard of their market."
+      }
+    },
+    "section_multi_blocks_yWpRcM": {
+      "type": "section-multi-blocks",
+      "blocks": {
+        "banner_ydEjzN": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/scalable-ecommerce-platform-and-digital-systems.png",
+            "title": "ecommerce",
+            "width": 60,
+            "link": ""
+          }
+        },
+        "banner_EerfbC": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/digital-marketing-for-scalable-brand-growth.png",
+            "title": "marketing",
+            "width": 40,
+            "link": ""
+          }
+        },
+        "banner_xPDgRr": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/brand-strategy-and-visual-system-design.png",
+            "title": "BRANDING",
+            "width": 50,
+            "link": ""
+          }
+        },
+        "banner_6UFjFd": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/brand-strategy-digital-design-workshop-mobile.png",
+            "title": "AUTOMATIONS",
+            "width": 25,
+            "link": ""
+          }
+        },
+        "banner_qKfyhC": {
+          "type": "banner",
+          "settings": {
+            "image": "shopify://shop_images/artificial-intelligence-digital-strategy.png",
+            "title": "Artificial Intelligence",
+            "width": 25,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_ydEjzN",
+        "banner_EerfbC",
+        "banner_xPDgRr",
+        "banner_6UFjFd",
+        "banner_qKfyhC"
+      ],
+      "name": "Multi Blocks",
+      "settings": {
+        "button_text": "Work with makode",
+        "link": "shopify://pages/contact"
+      }
+    },
+    "section_home_testimonial_bBBfxq": {
+      "type": "section-home-testimonial",
+      "name": "Home Testimonial",
+      "settings": {
+        "testimonial_text": "<p>“The best way to predict the future is to create it.”</p>",
+        "customer_name": "Peter Drucker",
+        "job_title": ""
+      }
+    },
+    "home_contact_us_LHG6gf": {
+      "type": "home-contact-us",
+      "name": "Home Contact Us",
+      "settings": {
+        "contact_info": "<h2>Ready to build what’s next? <strong>Let's talk.</strong></h2>",
+        "subtitle": "Let’s talk about what your brand can become.",
+        "contact_link": "shopify://pages/contact",
+        "link_text": "Get in touch"
+      }
+    }
+  },
+  "order": [
+    "section_titles_cdkPkf",
+    "mini_banner_agFixc",
+    "what_we_do_axTe3r",
+    "section_multi_blocks_yWpRcM",
+    "section_home_testimonial_bBBfxq",
+    "home_contact_us_LHG6gf"
+  ]
+}

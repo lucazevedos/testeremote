@@ -1,0 +1,64 @@
+<header class="flex h-20 items-center justify-between">
+  {% if section.settings.image_logo != blank %}
+    <a class="h-auto" href="/" style="width: {{ section.settings.width_logo }}px;">
+      <img class="w-full" src="{{ section.settings.image_logo | image_url }}" width="84" height="48" alt="{{section.settings.image_logo.alt}}">
+    </a>
+  {% endif %}
+
+  <div class="header__menu">
+    {% for link in section.settings.menu.links %}
+      {{ link.title | link_to: link.url }}
+    {% endfor %}
+  </div>
+
+  <div class="header__icons">
+    <a class="flex items-center gap-0.5 py-3.5 px-5 rounded-full !text-white" href="{{ section.settings.url }}" style="background-color:{{section.settings.color_button}}">
+        {{ section.settings.url_text }}
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6.68049 6.64534V1.39981L7.53252 1.45249L0.980207 8L0 7.02164L6.55231 0.481656L6.62017 1.33208H1.34213V0L8 0.0150517V6.64534H6.68049Z" fill="white"/>
+        </svg>
+    </a>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "new header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "menu"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "URL"
+    },
+    {
+      "type": "color",
+      "id": "color_button",
+      "label": "Color button"
+    },
+    {
+      "type": "text",
+      "id": "url_text",
+      "label": "URL Text",
+      "default": "Get in touch"
+    },
+    {
+      "type": "range",
+      "id": "width_logo",
+      "label": "Width Logo",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "default": 100
+    }
+  ]
+}
+{% endschema %}

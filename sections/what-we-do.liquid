@@ -1,0 +1,36 @@
+<div class="py-10 flex flex-col gap-5">
+    <p class="text-sm text-gray-500 text-center md:text-left">WHAT WE DO</p>
+    <div class="text-center md:text-left px-3 md:px-2 section-title">
+        {{ section.settings.what_we_do_info }}
+    </div>
+    <p class="text-[#999898] font-medium text-2xl text-center md:text-left">{{ section.settings.subtitle }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "What we do",
+  "settings": [
+    {
+      "type": "header",
+      "content": "What we do Settings"
+    },
+    {
+      "type": "richtext",
+      "id": "what_we_do_info",
+      "label": "What We Do Information"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Torem ipsum dolor sit amet, consectetur adipiscing elit."
+    }
+
+  ],
+  "presets": [
+    {
+      "name": "What we do"
+    }
+  ]
+}
+{% endschema %}

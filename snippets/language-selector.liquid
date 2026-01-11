@@ -1,0 +1,84 @@
+{% if localization.available_languages.size > 1 %}
+<div class="absolute bottom-1 right-5 border border-solid py-1 px-2 md:relative md:right-0 md:bottom-0">
+<localization-form>
+    {% form 'localization' %}
+    <div class="relative">
+        <button type="button" class="flex items-center gap-2" aria-expanded="false" aria-controls="LanguageList">
+            {{ localization.language.iso_code | capitalize }}
+            <svg aria-hidden="true" focusable="false" role="presentation" class="w-3" viewBox="0 0 10 6">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"
+                    fill="currentColor">
+            </svg>
+        </button>
+        <ul id="LanguageList" role="list" class="w-52 absolute z-20 bg-white border border-solid bottom-[-5px] right-[130%] py-2" hidden>
+            {% for language in localization.available_languages %}
+            <li class="hover:bg-slate-200 flex " tabindex="-1">
+                <a class="px-4 py-2 w-full" href="#" {% if language.iso_code==localization.language.iso_code %}
+                    aria-current="true" {% endif %} hreflang="{{ language.iso_code }}" lang="{{ language.iso_code }}"
+                    data-value="{{ language.iso_code }}">
+                    {{ language.endonym_name | capitalize }}
+                </a>
+                
+            </li>
+            {% endfor %}
+        </ul>
+
+        <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
+    </div>
+    {% endform %}
+</localization-form>
+</div>
+{% endif %}
+
+<script>
+    class LocalizationForm extends HTMLElement {
+        constructor() {
+            super();
+            this.elements = {
+                input: this.querySelector('input[name="language_code"], input[name="country_code"]'),
+                button: this.querySelector('button'),
+                panel: this.querySelector('ul'),
+            };
+            this.elements.button.addEventListener('click', this.openSelector.bind(this));
+            this.elements.button.addEventListener('focusout', this.closeSelector.bind(this));
+            this.addEventListener('keyup', this.onContainerKeyUp.bind(this));
+
+            this.querySelectorAll('a').forEach(item => item.addEventListener('click', this.onItemClick.bind(this)));
+        }
+
+        hidePanel() {
+            this.elements.button.setAttribute('aria-expanded', 'false');
+            this.elements.panel.setAttribute('hidden', true);
+        }
+
+        onContainerKeyUp(event) {
+            if (event.code.toUpperCase() !== 'ESCAPE') return;
+
+            this.hidePanel();
+            this.elements.button.focus();
+        }
+
+        onItemClick(event) {
+            event.preventDefault();
+            const form = this.querySelector('form');
+            this.elements.input.value = event.currentTarget.dataset.value;
+            if (form) form.submit();
+        }
+
+        openSelector() {
+            this.elements.button.focus();
+            this.elements.panel.toggleAttribute('hidden');
+            this.elements.button.setAttribute('aria-expanded', (this.elements.button.getAttribute('aria-expanded') === 'false').toString());
+        }
+
+        closeSelector(event) {
+            const shouldClose = event.relatedTarget && event.relatedTarget.nodeName === 'BUTTON';
+            if (event.relatedTarget === null || shouldClose) {
+                this.hidePanel();
+            }
+        }
+    }
+
+    customElements.define('localization-form', LocalizationForm);
+</script>

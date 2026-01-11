@@ -1,0 +1,57 @@
+<!-- Start: new-responsive-image.liquid -->
+{%- if image != blank -%}
+  {%- assign image_alt = image.alt | default: 'Imagem sem descrição' | strip_html | escape -%}
+  {%- assign image_width_desktop = width_dektop | default: image.width -%}
+  {%- assign image_width_tablet = width_tablet | default: image_width_desktop -%}
+  {%- assign image_height = image_width_desktop | divided_by: image.aspect_ratio | default: image.height | round -%}
+  {% if responsive_height %}
+  {%- assign responsive_height = image_height |  times: 1.5 -%}
+  {% endif %}
+  {% if image_mobile != blank %}
+    {%- assign image_width_mobile = width_mobile | default: 700 -%}
+  {% else %}
+    {%- assign image_width_mobile = width_mobile | default: image_width_desktop -%}
+  {% endif %}
+
+  <picture class="!h-full">
+    <source 
+      media="(min-width: 1020px)" 
+      {% if responsive_height %}
+        srcset="{{ image | image_url: width: image_width_desktop, height: responsive_height }}" 
+      {% else %}
+        srcset="{{ image | image_url: width: image_width_desktop }}" 
+      {% endif %}
+      type="image/webp"
+    >
+    <source 
+      media="(min-width: 768px) and (max-width: 1019px)" 
+      srcset="{{ image | image_url: width: image_width_tablet }}" 
+      type="image/webp"
+    >
+    <source 
+      media="(max-width: 767px)" 
+      {% if responsive_height %}
+      srcset="{{ image | image_url: crop: crop, width: image_width_mobile, height: responsive_height }}" 
+      {% else %}
+      srcset="{{ image | image_url: crop: crop, width: image_width_mobile }}" 
+      {% endif %}
+      type="image/webp"
+    >
+    <img
+      src="{{ image | image_url: crop: crop, width: image_width_mobile, height: responsive_height }}" 
+      width="{{ image_width_desktop }}"
+      height="{{ image_height }}"
+      class="{{ image_class }}"
+      style="{{ custom_style }}"
+      loading="{% if active_lazy == false %}eager{% else %}lazy{% endif %}"
+      fetchpriority="{% if active_lazy == false %}high{% else %}low{% endif %}"
+      alt="{{ image_alt }}"
+      {{ image_attributes }}
+    >
+  </picture>
+
+{%- else -%}
+  {{ 'image' | placeholder_svg_tag: image_class }}
+{%- endif -%}
+
+<!-- End: new-responsive-image.liquid -->

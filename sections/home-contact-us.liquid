@@ -1,0 +1,54 @@
+<section class="flex flex-col items-center justify-center gap-4 h-[450px] bg-[#F2F2F1] border border-[#999898] rounded-4xl">
+    <div class="text-center text-sm font-semibold text-[#999898]">
+        CONTACT US
+    </div>
+    <div>
+        <div class="text-center section-title">
+            {{ section.settings.contact_info }}
+            <p class="text-[#999898] text-center text-xl">{{ section.settings.subtitle }}</p>
+        </div>
+        {%  render 'home-button-link',
+            button_text: section.settings.link_text,
+            link: section.settings.contact_link
+        %}
+    </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Contact Us Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contact Us Settings"
+    },
+    {
+      "type": "richtext",
+      "id": "contact_info",
+      "label": "Contact Information"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Let’s talk about what your brand can become."
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact Link"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link Text",
+      "default": "Connect with our experts"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Contact Us"
+    }
+  ]
+}
+{% endschema %}

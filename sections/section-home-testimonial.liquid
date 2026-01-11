@@ -1,0 +1,44 @@
+<section class="flex flex-col gap-5 py-10 items-center">
+    <div class="flex flex-col gap-12 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <blockquote class="text-2xl italic text-center text-gray-900">
+            {{ section.settings.testimonial_text }}
+        </blockquote>
+        <div>
+            <p class="mt-4 text-center font-bold text-gray-900">{{ section.settings.customer_name }}</p>
+            <p class="text-center text-gray-600">{{ section.settings.job_title }}</p>
+        </div>
+    </div>
+</section>
+{% schema %}
+{
+  "name": "Home Testimonial Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Testimonial Settings"
+    },
+    {
+      "type": "richtext",
+      "id": "testimonial_text",
+      "label": "Testimonial Text"
+    },
+    {
+      "type": "text",
+      "id": "customer_name",
+      "label": "Customer Name",
+      "default": "JOHN SMITH"
+    },
+    {
+      "type": "text",
+      "id": "job_title",
+      "label": "Job Title",
+      "default": "Head of Data"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Testimonial"
+    }
+  ]
+}  
+{% endschema %}

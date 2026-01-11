@@ -1,0 +1,80 @@
+<section class="py-10">
+  <div class="flex gap-ybr-300 justify-start items-stretch flex-nowrap overflow-x-auto pb-ybr-200 scrollbar md:justify-center md:flex-wrap md:overflow-visible">
+    {% for block in section.blocks %}
+        <div class="p-2.5 relative h-[300px] !w-[300px] shrink-0 md:max-w-[var(--desktop-width)] md:!w-full md:h-auto" style="--desktop-width: {{ block.settings.width }}%;">
+          {% render 'image-responsive',
+            image: block.settings.image
+          %}
+          <div class="absolute left-0 top-0 p-10 w-full h-full flex flex-col justify-between items-start">
+            <h3 class="text-center text-3xl font-semibold uppercase text-white">{{ block.settings.title }}</h3>
+            <a href="{{ block.settings.link }}" class="w-full flex justify-end">
+              <svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28.6991 28.6019V6.02487L32.3594 6.25161L4.21093 34.4324L0 30.2215L28.1484 2.07307L28.44 5.73334H5.76573V0L34.3676 0.0647835V28.6019H28.6991Z" fill="#A257DD"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+    {% endfor %}
+  </div>
+  {%  render 'home-button-link',
+      button_text: section.settings.button_text,
+      link: section.settings.link
+  %}
+</section>
+
+
+{% schema %}
+{
+  "name": "Multi Blocks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Connect with our experts"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "banner",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "label": "Width Percentage",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "default": 100
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL Banner"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi Blocks"
+    }
+  ]
+}
+{% endschema %}

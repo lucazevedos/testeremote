@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <link rel="shortcut icon" href="{{ 'logo.svg' | asset_url }}" type="image/svg+xml">
+    <meta name="theme-color" content="{{- settings.color_accent -}}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    {% # Inlined CSS Variables %}
+    {% render 'fonts' %}
+    {% render 'css-variables' %}
+    {%- render 'lazyload-head' -%}
+
+    {% # Load and preload the base CSS %}
+    <link rel="stylesheet" href="{{ 'base.css' | asset_url }}">
+    <link rel="preload" href="{{ 'tailwind.output.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+      <!-- SLIDER LIB -->
+      <link rel="stylesheet" href="{{ 'splide.min.css' | asset_url }}" media="print" onload="this.media='all'">
+      <script defer src="{{ 'splide.min.js' | asset_url }}"></script>
+      <script defer src="{{ 'splide-extension-auto-scroll.min.js' | asset_url }}"></script>
+
+    {% # Social, title, etc. %}
+    {% render 'meta-tags' %}
+    {%- if request.design_mode -%}
+      {{ content_for_header }}
+    {%- else -%}
+      {{ content_for_header }}
+      <script>
+        var trekkie = [];
+        trekkie.integrations = !0;
+        (window.BOOMR = {}), (window.BOOMR.version = true);
+      </script>
+    {%- endif -%}
+  </head>
+  
+  <body class="{% render 'body-classes' %}">
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main">
+      {{ content_for_layout }}
+    </main>
+    
+    {% sections 'footer-group' %}
+    <script src="{{ 'wnw-optimization.js' | asset_url }}" defer></script>
+  </body>
+  {%- render 'lazyload-body' -%}
+</html>

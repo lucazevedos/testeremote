@@ -1,0 +1,12 @@
+{% if image != blank %}
+  {{
+    image
+    | image_url: width: max_width | default: 1200
+    | image_tag:
+      widths: widths | default: '400, 800, 1200',
+      sizes: sizes | default: '(max-width: 768px) 90vw, 600px',
+      loading: 'lazy',
+      decoding: 'async',
+      alt: image.alt
+  }}
+{% endif %}

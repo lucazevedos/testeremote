@@ -1,0 +1,48 @@
+{%- assign classes = '' -%}
+
+{%- comment -%} Page type {%- endcomment -%}
+{%- assign classes = classes | append: 'template-' | append: request.page_type -%}
+
+{%- comment -%} Template name and suffix {%- endcomment -%}
+{%- if template.name != blank -%}
+  {%- assign classes = classes | append: ' template-' | append: template.name -%}
+{%- endif -%}
+
+{%- if template.suffix != blank -%}
+  {%- assign classes = classes | append: ' template-suffix-' | append: template.suffix -%}
+{%- endif -%}
+
+{%- comment -%} Page handle {%- endcomment -%}
+{%- if request.page_type == 'page' and page.handle != blank -%}
+  {%- assign classes = classes | append: ' page-' | append: page.handle -%}
+{%- endif -%}
+
+{%- comment -%} Product handle {%- endcomment -%}
+{%- if request.page_type == 'product' and product.handle != blank -%}
+  {%- assign classes = classes | append: ' product-' | append: product.handle -%}
+{%- endif -%}
+
+{%- comment -%} Collection handle {%- endcomment -%}
+{%- if request.page_type == 'collection' and collection.handle != blank -%}
+  {%- assign classes = classes | append: ' collection-' | append: collection.handle -%}
+{%- endif -%}
+
+{%- comment -%} Blog handle {%- endcomment -%}
+{%- if request.page_type == 'blog' and blog.handle != blank -%}
+  {%- assign classes = classes | append: ' blog-' | append: blog.handle -%}
+{%- endif -%}
+
+{%- comment -%} Article handle {%- endcomment -%}
+{%- if request.page_type == 'article' and article.handle != blank -%}
+  {%- assign classes = classes | append: ' article-' | append: article.handle -%}
+{%- endif -%}
+
+{%- comment -%} Policies (derive slug from URL) {%- endcomment -%}
+{%- if request.page_type == 'policy' -%}
+  {%- assign policy_slug = request.path | split: '/' | last -%}
+  {%- if policy_slug != blank -%}
+    {%- assign classes = classes | append: ' policy-' | append: policy_slug -%}
+  {%- endif -%}
+{%- endif -%}
+
+{{ classes | strip }}

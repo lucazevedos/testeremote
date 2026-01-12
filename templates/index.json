@@ -21,7 +21,7 @@
       "type": "mini-banner",
       "name": "Mini Banner",
       "settings": {
-        "image": "shopify://shop_images/brand-strategy-digital-design-workshop.png"
+        "image": "shopify://shop_images/logo.png"
       }
     },
     "what_we_do_axTe3r": {
@@ -38,7 +38,6 @@
         "banner_ydEjzN": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/scalable-ecommerce-platform-and-digital-systems.png",
             "title": "ecommerce",
             "width": 60,
             "link": ""
@@ -47,7 +46,6 @@
         "banner_EerfbC": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/digital-marketing-for-scalable-brand-growth.png",
             "title": "marketing",
             "width": 40,
             "link": ""
@@ -56,7 +54,6 @@
         "banner_xPDgRr": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/brand-strategy-and-visual-system-design.png",
             "title": "BRANDING",
             "width": 50,
             "link": ""
@@ -65,7 +62,6 @@
         "banner_6UFjFd": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/brand-strategy-digital-design-workshop-mobile.png",
             "title": "AUTOMATIONS",
             "width": 25,
             "link": ""
@@ -74,7 +70,6 @@
         "banner_qKfyhC": {
           "type": "banner",
           "settings": {
-            "image": "shopify://shop_images/artificial-intelligence-digital-strategy.png",
             "title": "Artificial Intelligence",
             "width": 25,
             "link": ""

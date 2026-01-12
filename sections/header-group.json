@@ -14,10 +14,9 @@
     "header": {
       "type": "new-header",
       "settings": {
-        "image_logo": "shopify://shop_images/makode-logo.svg",
         "menu": "",
         "url": "shopify://pages/contact",
-        "color_button": "#a257dd",
+        "color_button": "#333333",
         "url_text": "Get in touch",
         "width_logo": 110
       }

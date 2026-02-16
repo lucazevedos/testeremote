@@ -1,0 +1,199 @@
+<section class="py-10">
+  <div class="m-auto w-full max-w-6xl">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+      <div class="max-w-xl">
+        <h2 class="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+          Como funciona
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-zinc-600">
+          Um processo simples, com etapas claras e rápidas.
+        </p>
+      </div>
+
+      <ol class="relative grid gap-6 lg:w-[55%]" role="list">
+        <!-- linha -->
+        <div aria-hidden="true" class="absolute left-4 top-2 hidden h-[calc(100%-8px)] w-px bg-zinc-200 sm:block"></div>
+
+        <li class="relative rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+          <div class="flex gap-4">
+            <div class="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white">
+              1
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-zinc-900">Escolha</h3>
+              <p class="mt-1 text-sm leading-relaxed text-zinc-600">
+                Selecione o produto/serviço ideal para você.
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li class="relative rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+          <div class="flex gap-4">
+            <div class="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white">
+              2
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-zinc-900">Preencha</h3>
+              <p class="mt-1 text-sm leading-relaxed text-zinc-600">
+                Informe seus dados de forma rápida e segura.
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li class="relative rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+          <div class="flex gap-4">
+            <div class="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white">
+              3
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-zinc-900">Finalize</h3>
+              <p class="mt-1 text-sm leading-relaxed text-zinc-600">
+                Confirme e acompanhe tudo pelo seu pedido.
+              </p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Step by Step",
+  "tag": "section",
+  "class": "section-step",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_custom_margins_paddings",
+      "label": "Enable Custom Margins and Paddings",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom-margin-top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-margin-bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-padding-top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-padding-bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "How It Works"
+    },
+    {
+      "type": "color",
+      "id": "uvp_background_color",
+      "label": "Background Color",
+      "default": "#313131"
+    },
+    {
+      "type": "select",
+      "id": "type_button",
+      "label": "Button Type",
+      "default": "link",
+      "options": [
+        {
+          "value": "button",
+          "label": "Button"
+        },
+        {
+          "value": "link",
+          "label": "Link"
+        }
+      ],
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button Background Color",
+      "default": "#7ED22A"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text Color",
+      "default": "#1F1F1F"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "This is a step heading."
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "This is a step description."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Step by Step"
+    }
+  ]
+}
+{% endschema %}

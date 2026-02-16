@@ -160,6 +160,12 @@
           "settings": {
             "video": "shopify://files/videos/story13.mp4"
           }
+        },
+        "card_T9Wgxj": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/story12.jpg"
+          }
         }
       },
       "block_order": [
@@ -173,7 +179,8 @@
         "card_wpzfD8",
         "card_mAt94H",
         "card_nTUAXG",
-        "card_dcLF7g"
+        "card_dcLF7g",
+        "card_T9Wgxj"
       ],
       "name": "Section card videos",
       "settings": {

@@ -123,11 +123,11 @@
 
 <section class="testimonials-grid splide">
   <h2 class="section-title">{{ section.settings.title }}</h2>
-  <a href="https://www.instagram.com/delukmodas/" target="_blank" class="section-subtitle">{% render 'instagram-icon' %} {{ section.settings.subtitle }}</a>
+  <a href="https://www.instagram.com/delukmodas/" target="_blank" rel="noopener noreferrer" class="section-subtitle">{% render 'instagram-icon' %} {{ section.settings.subtitle }}</a>
   <div class="splide__track">
     <div class="splide__list">
       {% for block in section.blocks %}
-        <a href="https://www.instagram.com/delukmodas/" target="_blank" class="testimonials-grid__content splide__slide">
+        <a href="https://www.instagram.com/delukmodas/" target="_blank" rel="noopener noreferrer" class="testimonials-grid__content splide__slide">
           
           {% if block.settings.video != blank %}
             {%- assign poster_img = block.settings.poster -%}

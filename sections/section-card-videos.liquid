@@ -1,0 +1,355 @@
+{%- capture css -%}
+<style scoped>
+#shopify-section-{{ section.id }} {
+  {% if section.settings.enable_custom_margins_paddings %}
+    margin-top: {{ section.settings.custom-margin-top }}px;
+    margin-bottom: {{ section.settings.custom-margin-bottom }}px;
+    padding-top: {{ section.settings.custom-padding-top }}px;
+    padding-bottom: {{ section.settings.custom-padding-bottom }}px;
+  {% else %}
+    margin: 40px 0;
+  {% endif %}
+  background-color: {{ section.settings.background_color }};
+  font-family: Montserrat, sans-serif;
+}
+
+.testimonials-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.testimonials-grid .section-title{
+  font-size: 28px!important;
+  font-weight: 700;
+  margin-bottom: 0px;
+  color: #fff;
+  text-align: center;
+}
+.testimonials-grid .section-subtitle {
+  font-size: 20px!important;
+  font-weight: 500;
+  margin-bottom: 40px;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.testimonials-grid .section-subtitle p {
+  background: linear-gradient(90deg, #FFC107, #F44336, #9C27B0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.testimonials-grid .section-subtitle svg {
+  width: 20px;
+  height: 20px;
+}
+.testimonial-card {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  color: white;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.testimonials-grid__content {
+  position: relative;
+  overflow: hidden;
+}
+.testimonials-grid__content .card-video,
+.testimonials-grid__content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.testimonial-content {
+  width: 100%;
+  height: 100%;
+  align-content: end;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  padding: 10px;
+  border-radius: 20px 20px 0 0;
+}
+
+.testimonial-content p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.testimonial-name {
+  font-weight: bold;
+  font-size: 14px;
+  text-align: right;
+}
+.primary-button {
+    display: block;
+    margin: 40px auto 0;
+    width: fit-content;
+    background-color: #34A853;
+    color: white;
+    padding: 12px 30px;
+    font-weight: 700;
+    border-radius: 100px;
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 18px;
+}
+.splide__slide {
+  transition: all 0.3s ease;
+  transform: scale(0.96);
+  opacity: 0.6;
+}
+.splide__slide.is-active {
+  transform: scale(1);
+  opacity: 1; 
+  z-index: 2;
+}
+@media screen and (max-width: 767px) {
+  .primary-button {
+    margin: 40px 0 0 auto;
+  }
+}
+</style>
+{%- endcapture -%}
+{{- css | strip_newlines | replace: '    ', ' ' | replace: '   ', ' ' | replace: '  ', ' ' -}}
+
+<section class="testimonials-grid splide">
+  <h2 class="section-title">{{ section.settings.title }}</h2>
+  <a href="https://www.instagram.com/delukmodas/" target="_blank" class="section-subtitle">{% render 'instagram-icon' %} {{ section.settings.subtitle }}</a>
+  <div class="splide__track">
+    <div class="splide__list">
+      {% for block in section.blocks %}
+        <a href="https://www.instagram.com/delukmodas/" target="_blank" class="testimonials-grid__content splide__slide">
+          
+          {% if block.settings.video != blank %}
+            {%- assign poster_img = block.settings.poster -%}
+            <video
+              class="card-video"
+              muted
+              playsinline
+              loop
+              preload="none"
+              poster="{{ block.settings.video.preview_image | image_url }}"
+              data-autoplay="true"
+              data-loaded="false"
+            >
+              {% for item in block.settings.video.sources %}
+                {% if item.mime_type contains 'video' %}
+                  <source data-src="{{ item.url }}" type="{{ item.mime_type }}">
+                {% endif %}
+              {% endfor %}
+            </video>
+          {% else %}
+            <img
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="{{ block.settings.image.alt | escape }}"
+              loading="lazy"
+              style="width: 100%; height: 100%;"
+            >
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+    {% if section.settings.button_link != blank and section.settings.button_text != blank %}
+      <a href="{{ section.settings.button_link }}" class="primary-button">
+          {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var splide = new Splide('.testimonials-grid.splide', {
+      type: 'loop',
+      perPage: 4,
+      perMove: 1, 
+      padding: '3rem',
+      pagination: false,
+      autoplay: true,
+      arrows: false,
+      interval: 5000,
+      speed: 2000,
+      pauseOnHover: true,
+      pauseOnFocus: false,
+      pauseOnHover: false,
+      focus: 'center',
+      breakpoints: {
+          768: {
+              gap: '0.3rem',
+              perPage: 1,
+          },
+      },
+    });
+    splide.mount();
+  });
+</script>
+<script>
+(function () {
+  var threshold = 200; // px antes de entrar na tela
+  var ticking = false;
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.card-video'));
+
+  function inViewport(el) {
+    var r = el.getBoundingClientRect();
+    return r.top <= (window.innerHeight + threshold) && r.bottom >= -threshold;
+  }
+
+  function loadVideo(video) {
+    if (video.dataset.loaded === 'true') return;
+    var sources = video.querySelectorAll('source[data-src]');
+    sources.forEach(function (s) { s.src = s.dataset.src; s.removeAttribute('data-src'); });
+    video.load();
+    video.dataset.loaded = 'true';
+    if (video.dataset.autoplay === 'true') {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {}); // ignora bloqueios de autoplay
+    }
+  }
+
+  function check() {
+    videos.forEach(function (v) {
+      if (v.dataset.loaded !== 'true' && inViewport(v)) loadVideo(v);
+    });
+    // remove listeners quando terminar
+    if (videos.every(function (v) { return v.dataset.loaded === 'true'; })) {
+      window.removeEventListener('scroll', onScroll, { passive: true });
+      window.removeEventListener('resize', onScroll);
+    }
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(check);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  // roda uma vez após DOM pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', check);
+  } else {
+    check();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Section card videos",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_custom_margins_paddings",
+      "label": "Enable Custom Margins and Paddings",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom-margin-top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-margin-bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-padding-top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-padding-bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#2d2d2d"
+    },
+        {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Take the Quiz"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Poster video"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section card videos"
+    }
+  ]
+}
+{% endschema %}

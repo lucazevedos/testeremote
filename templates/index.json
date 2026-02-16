@@ -24,7 +24,7 @@
           "type": "slide",
           "settings": {
             "type_banner": "video",
-            "banner_video": "shopify://files/videos/FASHION-FILM-MPOLLO-INVERNO-24 (1).mp4",
+            "banner_video": "shopify://files/videos/film_verao25-2.mp4",
             "heading": "",
             "subheading": "",
             "position_text_content": "center",
@@ -32,8 +32,8 @@
             "type_button": "link",
             "link": "",
             "button_text": "Shop Now",
-            "background_color": "#7ED22A",
-            "color_text": "#1F1F1F"
+            "background_color": "#7ed22a",
+            "color_text": "#1f1f1f"
           }
         }
       },
@@ -90,11 +90,110 @@
         "button_background_color": "#7ed22a",
         "color_text": "#1f1f1f"
       }
+    },
+    "section_card_videos_qFMUxm": {
+      "type": "section-card-videos",
+      "blocks": {
+        "card_GAE3cp": {
+          "type": "card",
+          "settings": {
+            "video": "shopify://files/videos/story2.mp4"
+          }
+        },
+        "card_TMd8PF": {
+          "type": "card",
+          "settings": {
+            "video": "shopify://files/videos/story6.mp4"
+          }
+        },
+        "card_VR4MRN": {
+          "type": "card",
+          "settings": {
+            "poster": "shopify://shop_images/story3.jpg",
+            "image": "shopify://shop_images/story3.jpg"
+          }
+        },
+        "card_6jTCW3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/story7.jpg"
+          }
+        },
+        "card_LbeMcF": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/story1.jpg"
+          }
+        },
+        "card_7fLqCd": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/story6.jpg"
+          }
+        },
+        "card_qrK8xR": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/story8.jpg"
+          }
+        },
+        "card_wpzfD8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/story5.jpg"
+          }
+        },
+        "card_mAt94H": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/story11.jpg"
+          }
+        },
+        "card_nTUAXG": {
+          "type": "card",
+          "settings": {
+            "video": "shopify://files/videos/story12.mp4"
+          }
+        },
+        "card_dcLF7g": {
+          "type": "card",
+          "settings": {
+            "video": "shopify://files/videos/story13.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "card_GAE3cp",
+        "card_TMd8PF",
+        "card_VR4MRN",
+        "card_6jTCW3",
+        "card_LbeMcF",
+        "card_7fLqCd",
+        "card_qrK8xR",
+        "card_wpzfD8",
+        "card_mAt94H",
+        "card_nTUAXG",
+        "card_dcLF7g"
+      ],
+      "name": "Section card videos",
+      "settings": {
+        "enable_custom_margins_paddings": true,
+        "custom-margin-top": 0,
+        "custom-margin-bottom": 0,
+        "custom-padding-top": 50,
+        "custom-padding-bottom": 50,
+        "title": "Quem usa Deluk Modas",
+        "subtitle": "<p>delukmodas</p>",
+        "background_color": "#2d2d2d",
+        "button_text": "Take the Quiz",
+        "button_link": ""
+      }
     }
   },
   "order": [
     "section_titles_cdkPkf",
     "banner_main_PXb7n8",
-    "section_step_NzcKzg"
+    "section_step_NzcKzg",
+    "section_card_videos_qFMUxm"
   ]
 }

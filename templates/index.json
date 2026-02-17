@@ -156,22 +156,22 @@
         "step_PnpmD3": {
           "type": "step",
           "settings": {
-            "heading": "This is a step heading.",
-            "description": "This is a step description."
+            "heading": "Escolha",
+            "description": "Selecione o produto ideal para você."
           }
         },
         "step_dfgzkD": {
           "type": "step",
           "settings": {
-            "heading": "This is a step heading.",
-            "description": "This is a step description."
+            "heading": "Preencha",
+            "description": "Informe seus dados de forma rápida e segura."
           }
         },
         "step_hd7HQC": {
           "type": "step",
           "settings": {
-            "heading": "This is a step heading.",
-            "description": "This is a step description."
+            "heading": "Finalize",
+            "description": "Confirme e acompanhe tudo pelo seu pedido."
           }
         }
       },
@@ -187,7 +187,8 @@
         "custom-margin-bottom": 0,
         "custom-padding-top": 0,
         "custom-padding-bottom": 0,
-        "title": "How It Works"
+        "title": "Como funciona",
+        "subtitle": "Um processo simples, com etapas claras e rápidas."
       }
     }
   },

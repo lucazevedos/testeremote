@@ -45,52 +45,6 @@
         "custom_class": ""
       }
     },
-    "section_step_NzcKzg": {
-      "type": "section-step",
-      "blocks": {
-        "step_PnpmD3": {
-          "type": "step",
-          "settings": {
-            "heading": "This is a step heading.",
-            "description": "This is a step description."
-          }
-        },
-        "step_dfgzkD": {
-          "type": "step",
-          "settings": {
-            "heading": "This is a step heading.",
-            "description": "This is a step description."
-          }
-        },
-        "step_hd7HQC": {
-          "type": "step",
-          "settings": {
-            "heading": "This is a step heading.",
-            "description": "This is a step description."
-          }
-        }
-      },
-      "block_order": [
-        "step_PnpmD3",
-        "step_dfgzkD",
-        "step_hd7HQC"
-      ],
-      "name": "Section Step",
-      "settings": {
-        "enable_custom_margins_paddings": false,
-        "custom-margin-top": 0,
-        "custom-margin-bottom": 0,
-        "custom-padding-top": 0,
-        "custom-padding-bottom": 0,
-        "title": "How It Works",
-        "uvp_background_color": "#ffffff",
-        "type_button": "link",
-        "link": "",
-        "button_text": "Shop Now",
-        "button_background_color": "#7ed22a",
-        "color_text": "#1f1f1f"
-      }
-    },
     "section_card_videos_qFMUxm": {
       "type": "section-card-videos",
       "blocks": {
@@ -195,12 +149,58 @@
         "button_text": "Take the Quiz",
         "button_link": ""
       }
+    },
+    "section_step_NzcKzg": {
+      "type": "section-step",
+      "blocks": {
+        "step_PnpmD3": {
+          "type": "step",
+          "settings": {
+            "heading": "This is a step heading.",
+            "description": "This is a step description."
+          }
+        },
+        "step_dfgzkD": {
+          "type": "step",
+          "settings": {
+            "heading": "This is a step heading.",
+            "description": "This is a step description."
+          }
+        },
+        "step_hd7HQC": {
+          "type": "step",
+          "settings": {
+            "heading": "This is a step heading.",
+            "description": "This is a step description."
+          }
+        }
+      },
+      "block_order": [
+        "step_PnpmD3",
+        "step_dfgzkD",
+        "step_hd7HQC"
+      ],
+      "name": "Section Step",
+      "settings": {
+        "enable_custom_margins_paddings": false,
+        "custom-margin-top": 0,
+        "custom-margin-bottom": 0,
+        "custom-padding-top": 0,
+        "custom-padding-bottom": 0,
+        "title": "How It Works",
+        "uvp_background_color": "#ffffff",
+        "type_button": "link",
+        "link": "",
+        "button_text": "Shop Now",
+        "button_background_color": "#7ed22a",
+        "color_text": "#1f1f1f"
+      }
     }
   },
   "order": [
     "section_titles_cdkPkf",
     "banner_main_PXb7n8",
-    "section_step_NzcKzg",
-    "section_card_videos_qFMUxm"
+    "section_card_videos_qFMUxm",
+    "section_step_NzcKzg"
   ]
 }

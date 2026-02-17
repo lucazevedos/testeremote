@@ -187,13 +187,7 @@
         "custom-margin-bottom": 0,
         "custom-padding-top": 0,
         "custom-padding-bottom": 0,
-        "title": "How It Works",
-        "uvp_background_color": "#ffffff",
-        "type_button": "link",
-        "link": "",
-        "button_text": "Shop Now",
-        "button_background_color": "#7ed22a",
-        "color_text": "#1f1f1f"
+        "title": "How It Works"
       }
     }
   },

@@ -1,0 +1,26 @@
+<!-- snippets/product-card.liquid -->
+<div class="flex flex-col h-full gap-1 p-2.5 border border-gray-200 rounded-lg">
+    <a href="{{ product.url }}" class="product-slider__content h-75 w-full overflow-hidden rounded-lg">
+        {% render 'image-hero',
+            image: product.featured_image,
+            img_width: 600
+        %}
+    </a>
+    <div class="flex flex-col flex-1 justify-between">
+        <h3 class="text-base font-semibold">{{ product.title }}</h3>
+        <div class="flex gap-1.5">
+            <p class="text-sm font-semibold">{{ product.price | money }}</p>
+            <p class="text-sm text-gray-500 line-through">{{ product.compare_at_price | money }}</p>
+        </div>
+        <div>
+            <form action="/cart/add" method="post" class="w-full mt-3">
+                <input min="1" type="hidden" id="quantity" name="quantity" value="1">
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                <button class="bg-black text-white h-12 cursor-pointer p-ybr-300 flex gap-1 items-center justify-center w-full rounded-lg" type="submit">
+                    <span>Comprar</span>
+                    <span id="icon-atc" class="pointer-events-none"><svg width="15" class="pointer-events-none" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.78125 0.75H2.01172C2.61328 0.75 3.16016 1.10547 3.40625 1.625H14.6445C15.3555 1.625 15.875 2.30859 15.6836 3.01953L14.5625 7.17578C14.3438 8.05078 13.5508 8.625 12.6758 8.625H4.77344L4.9375 9.41797C4.99219 9.71875 5.26562 9.9375 5.56641 9.9375H13.4688C13.8242 9.9375 14.125 10.2383 14.125 10.5938C14.125 10.9766 13.8242 11.25 13.4688 11.25H5.56641C4.63672 11.25 3.81641 10.5938 3.65234 9.66406L2.23047 2.25391C2.20312 2.14453 2.12109 2.0625 2.01172 2.0625H0.78125C0.398438 2.0625 0.125 1.78906 0.125 1.40625C0.125 1.05078 0.398438 0.75 0.78125 0.75ZM3.70703 2.9375L4.52734 7.3125H12.6758C12.9766 7.3125 13.2227 7.12109 13.3047 6.84766L14.3438 2.9375H3.70703ZM4.9375 14.75C4.44531 14.75 4.03516 14.5039 3.78906 14.0938C3.54297 13.7109 3.54297 13.1914 3.78906 12.7812C4.03516 12.3984 4.44531 12.125 4.9375 12.125C5.40234 12.125 5.8125 12.3984 6.05859 12.7812C6.30469 13.1914 6.30469 13.7109 6.05859 14.0938C5.8125 14.5039 5.40234 14.75 4.9375 14.75ZM14.125 13.4375C14.125 13.9297 13.8516 14.3398 13.4688 14.5859C13.0586 14.832 12.5391 14.832 12.1562 14.5859C11.7461 14.3398 11.5 13.9297 11.5 13.4375C11.5 12.9727 11.7461 12.5625 12.1562 12.3164C12.5391 12.0703 13.0586 12.0703 13.4688 12.3164C13.8516 12.5625 14.125 12.9727 14.125 13.4375Z" fill="white"></path></svg></span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

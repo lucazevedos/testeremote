@@ -1,0 +1,122 @@
+<section class="product-slider splide max-w-300 mx-auto py-10">
+  <h2 class="section-title">{{ section.settings.title }}</h2>
+  <div class="splide__track">
+    <div class="splide__list items-stretch">
+      {% for product in section.settings.product_list %}
+        <div class="splide__slide h-auto flex flex-col gap-4">
+            {% render 'product-card', product: product %}
+        </div>
+      {% endfor %}
+    </div>
+    {% if section.settings.button_link != blank and section.settings.button_text != blank %}
+      <a href="{{ section.settings.button_link }}" class="primary-button">
+          {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var splide = new Splide('.product-slider.splide', {
+      type: 'slide',
+      perPage: 4,
+      perMove: 1, 
+      gap: '3rem',
+      pagination: false,
+      arrows: false,
+      breakpoints: {
+          768: {
+              gap: '0.3rem',
+              perPage: 1,
+          },
+      },
+    });
+    splide.mount();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Section Product Slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_custom_margins_paddings",
+      "label": "Enable Custom Margins and Paddings",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom-margin-top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-margin-bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-padding-top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "custom-padding-bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Take the Quiz"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+        "type": "header",
+        "content": "Coleção de Produtos"
+    },
+    {
+        "type": "product_list",
+        "id": "product_list",
+        "label": "Product List",
+        "limit": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section Product Slider"
+    }
+  ]
+}
+{% endschema %}

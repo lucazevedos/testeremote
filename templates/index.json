@@ -9,23 +9,15 @@
  */
 {
   "sections": {
-    "section_titles_cdkPkf": {
-      "type": "section-titles",
-      "name": "Section Titles",
-      "settings": {
-        "title": "<h1>DELUK MODAS</h1>",
-        "subtitle": "<p>Descubra a exclusividade da coleção de roupas Deluk Modas e destaque-se com estilo.</p>"
-      }
-    },
     "banner_main_PXb7n8": {
       "type": "banner-main",
       "blocks": {
-        "slide_9bBELi": {
+        "slide_EiQzcL": {
           "type": "slide",
           "settings": {
-            "type_banner": "video",
-            "banner_video": "shopify://files/videos/film_verao25-2.mp4",
-            "heading": "",
+            "type_banner": "image",
+            "image_desktop": "shopify://shop_images/ChatGPT_Image_18_de_fev._de_2026_23_02_51.png",
+            "heading": "Your Title Here",
             "subheading": "",
             "position_text_content": "center",
             "text_align": "center",
@@ -38,7 +30,7 @@
         }
       },
       "block_order": [
-        "slide_9bBELi"
+        "slide_EiQzcL"
       ],
       "name": "Main Banner",
       "settings": {
@@ -193,7 +185,6 @@
     }
   },
   "order": [
-    "section_titles_cdkPkf",
     "banner_main_PXb7n8",
     "section_card_videos_qFMUxm",
     "section_step_NzcKzg"

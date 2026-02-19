@@ -5,42 +5,41 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/product
 {% endcomment %}
 
-<div class="product-images">
+<section class="flex flex-col md:flex-row py-8">
+<div class="product-images w-full md:w-1/2">
   {% for image in product.images %}
     {% render 'image', class: 'product-image', image: image %}
   {% endfor %}
 </div>
 
-<div class="product-info">
+<div class="product-info w-full md:w-1/2 px-5">
   <h1>{{ product.title }}</h1>
   <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
+  <div>{{ product.description }}</div>
+
+  <div class="product-form">
+    {% form 'product', product %}
+      {% assign current_variant = product.selected_or_first_available_variant %}
+
+      <select name="id">
+        {% for variant in product.variants %}
+          <option
+            value="{{ variant.id }}"
+            {% if variant == current_variant %}
+              selected="selected"
+            {% endif %}
+          >
+            {{ variant.title }} - {{ variant.price | money }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <input type="text" name="quantity" min="1" value="1">
+      <button class="py-2.5 px-8 w-full bg-black text-white text-2xl cursor-pointer rounded-2xl hidden" type="submit">Add to cart</button>
+    {% endform %}
+  </div>
 </div>
-
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
-
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
-      {% endfor %}
-    </select>
-
-    <input type="text" name="quantity" min="1" value="1">
-
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
-</div>
-
+</section>
 {% schema %}
 {
   "name": "t:general.product",

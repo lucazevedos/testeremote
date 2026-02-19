@@ -1,0 +1,337 @@
+<!-- snippets cart-items-drawer.liquid -->
+<div id="cart-drawer__items" class="flex flex-col h-[90%] justify-between">
+  <div class="docapp-free-gift-progress"></div>
+
+  <ul
+    class="cart-drawer__items list-none m-0 p-0 flex-grow overflow-auto scrollbar"
+    id="cart-drawer__items"
+    role="list"
+    data-total-cart="{{ cart.total_price | money | replace: "$", "" | plus: 0 }}"
+  >
+    {% assign partnerCode = cart.attributes.partnerCode %}
+    {% assign subTotal = 0 %}
+    {% assign differenceValuePerProduct = 0 %}
+
+    {%- if cart.item_count > 0 -%}
+      {% for lineItem in cart.items %}
+        {% for line in lineItem.properties %}
+          {% assign bogo = '' %}
+          {% assign prop = '' %}
+          {% assign title = '' %}
+          {% assign class = '' %}
+          {% assign get = '' %}
+          {% if line[0] contains 'bogo' %}
+            {% assign bogo = 'hidden' %}
+            {% assign class = 'bogo' %}
+            {% assign title = 'Combo Hair perfume + Bisnaga' %}
+            {% assign prop = line[1] %}
+          {% endif %}
+          {% if line[0] contains 'get' %}
+            {% assign get = 'hidden' %}
+            {% assign prop = line[1] %}
+          {% endif %}
+        {% endfor %}
+
+        {% assign subTotal = subTotal | plus: lineItem.product.price %}
+        {% assign diff = lineItem.product.price | minus: lineItem.original_price %}
+        {% assign differenceValuePerProduct = differenceValuePerProduct | plus: diff %}
+
+        {% comment %}
+          {% if partnerCode and partnerCode != '' %}
+            <s class="cart-drawer__item-compare-price text-lg text-b2c-gray-neutral-50">
+              {{- lineItem.product.price | money -}}
+            </s>
+            {% assign differenceValue = lineItem.product.price | minus: lineItem.original_line_price %}
+            {% assign discountTotalValue = discountTotalValue | plus: differenceValue %}
+            {% assign totalWithoutDiscount = totalWithoutDiscount | plus: lineItem.product.price %}
+          {% endif %}
+        {% endcomment %}
+
+        {% assign quantityInStock = lineItem.product.variants[0].inventory_quantity %}
+        {% comment %}
+          {% if lineItem.product.metafields.custom.stocklocal.value > 0 and lineItem.product.metafields.custom.stocklocal.value != blank %}
+            {% assign quantityInStock = lineItem.product.metafields.custom.stocklocal.value %}
+          {% elsif lineItem.product.metafields.custom.stockbrasil.value != blank %}
+            {% assign quantityInStock = lineItem.product.metafields.custom.stockbrasil.value %}
+          {% endif %}
+        {% endcomment %}
+        {% assign available = true %}
+        {% if quantityInStock <= lineItem.quantity %} {% assign available = false %} {% endif %}
+
+        <li
+          class="cart-drawer__item {{class}} flex items-start border-y border-b2c-gray-neutral py-7 pr-1"
+          data-key="{{ lineItem.key }}"
+          data-product-id="{{ lineItem.product_id }}"
+          data-variant-id="{{ lineItem.variant_id }}"
+          role="listitem"
+          data-prop="{{ prop }}"
+          data-price="{{ lineItem.price }}"
+        >
+          <img
+            class="cart-drawer__item-image w-[100px] h-[100px] object-cover mr-4"
+            src="{{ lineItem.image | image_url: width: 130, height: 130 }}"
+            width="100"
+            height="100"
+            alt="{{ lineItem.title }}"
+            lazyload="lazy"
+          >
+          <div class="cart-drawer__item-details flex flex-col flex-1">
+            <h3 class="cart-drawer__item-title font-semibold text-sm">
+              <a href="{{lineItem.url}}">{{- lineItem.title | escape -}}</a>
+            </h3>
+
+            <p class="text-b2c-gray-dark">{{ title }}</p>
+            <div class="flex items-center space-x-2">
+              <p class="cart-drawer__item-price text-lg font-semibold">
+                {% if lineItem.discounted_price > 0 %}
+                  {% if partnerCode and partnerCode != '' %}
+                    {% assign hasPartnerCode = true %}
+                    <s class="cart-drawer__item-compare-price text-lg text-b2c-gray-neutral-50">
+                      {{- lineItem.product.price | money -}}
+                    </s>
+                    {{ lineItem.original_price | money }}
+                  {% else %}
+                    {{ lineItem.original_price | money }}
+                  {% endif %}
+                {% else %}
+                  {{ settings.freemessage_cart_drawer }}
+                {% endif %}
+              </p>
+            </div>
+            <div class="quantity-wrapper {{bogo}} {{get}}">
+              <p class="text-xs font-normal">{{ settings.quantity_cart_drawer }}</p>
+
+              <div class="flex items-center bg-b2c-gray-light w-min rounded-full p-1">
+                <button
+                  class="minus-btn m-0 flex justify-center items-center w-6 h-6 border border-b2c-gray-neutral-50 bg-b2c-secondary rounded-full focus:outline-none focus:ring-2 focus:ring-gray-500"
+                  aria-label="quantity minus"
+                >
+                  &minus;
+                </button>
+                <input
+                  type="text"
+                  value="{{ lineItem.quantity }}"
+                  min="1"
+                  readonly
+                  data-inventory="{{ quantityInStock }}"
+                  class="w-12 text-center rounded-md quantity-input bg-transparent text-sm"
+                  aria-label="Quantidade do produto"
+                >
+                <button
+                  class="plus-btn flex justify-center items-center m-0 w-6 h-6 border border-b2c-gray-neutral-50 bg-b2c-secondary rounded-full focus:outline-none focus:ring-2 focus:ring-gray-500"
+                  aria-label="quantity plus"
+                >
+                  &#43;
+                </button>
+                {% unless available %}
+                  <span class="warning-stock hidden text-xs text-red-600 absolute left-[62%] md:left-[37%]">
+                    {{- settings.max_stock_cart_drawer -}}
+                  </span>
+                {% endunless %}
+              </div>
+            </div>
+          </div>
+          <div class="w-[30px] flex items-start justify-center {{bogo}}">
+            <button
+              class="cart-drawer__item-remove bg-transparent border-none text-red-600 cursor-pointer"
+              aria-label="Remover {{ lineItem.title }}"
+            >
+              {% render 'atom-remove-icon' %}
+            </button>
+            <div class="loading-overlay__spinner justify-center items-center w-6 h-5 px-1 hidden">
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                class="w-6 h-5 animate-rotator"
+                viewBox="0 0 66 66"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle class="animate-dash path stroke-gray-500" fill="none" stroke-width="6" cx="33" cy="33" r="30">
+                </circle>
+              </svg>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+      {% render 'cart-drawer-upsell' %}
+    {% else %}
+      <li class="cart-drawer__item flex flex-col items-start mt-7 mb-12">
+        <h3 class="text-base">{{ settings.cart_empty_cart_drawer }}</h3>
+        <p class="text-left text-sm w-full mt-2 mb-6">
+          {{ settings.lets_add_product_message_cart_drawer }}
+        </p>
+        <a
+          href="{{ routes.root_url }}collections/all"
+          class="border border-b2c-primary text-b2c-primary px-4 py-2 rounded-lg hover:bg-red-100 text-center w-2/4 text-sm"
+        >
+          {{ settings.continue_shopping_cart_drawer }}
+        </a>
+      </li>
+      <div
+        class="w-full flex md:flex-row flex-wrap gap-5 md:gap-10 md:w-full items-center m-auto items-stretch md:pb-12"
+        role="listitem"
+      >
+        {% assign best_sellers = collections['best-sellers'].products | where: 'available' %}
+        {% for product in best_sellers %}
+          <div
+            class="flex flex-col items-center text-left w-[45%] md:w-[28%] justify-between card-product"
+            data-product-id="{{ product.id }}"
+          >
+            <div class="flex flex-col w-full">
+              <div class="flex justify-center">
+                <a href="{{ product.url }}" class="relative">
+                  {% render 'atom-responsive-image',
+                    image: product.featured_image,
+                    width_dektop: 250,
+                    width_mobile: 200,
+                    active_lazy: true,
+                    image_class: 'w-full h-full object-cover aspect-square'
+                  %}
+                  <div class="container-porcentage-discount absolute top-2 left-2 bg-b2c-primary text-xs text-b2c-secondary px-2 py-1 rounded-sm opacity-0 ease-in-out">
+                    <span class="porcentage-discount">33%</span> Off
+                  </div>
+                </a>
+              </div>
+              <div class="mt-1 flex-1 px-1">
+                <h2 class="text-sm font-semibold">
+                  <a href="{{ product.url }}" class="hover:underline h-6 truncate block">
+                    {{ product.title }}
+                  </a>
+                </h2>
+                <p class="text-b2c-gray-dark text-xs">{{ product.vendor }}</p>
+                <div class="flex flex-wrap gap-1">
+                  <s class="card-product__compare_price opacity-0 ease-in-out font-semibold text-b2c-gray-neutral-50 text-base">
+                    {{- product.price | money -}}
+                  </s>
+                  <p class="card-product__price opacity-0 ease-in-out text-base font-bold">
+                    {{ product.price | money }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <form
+              action="/cart/add"
+              method="post"
+              class="w-full mt-3 {% if product.metafields.custom.customizable_combo.value %}hidden{% endif %}"
+            >
+              <input min="1" type="hidden" id="quantity" name="quantity" value="1">
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              <input type="hidden" name="attributes[partnerCode]" value="">
+              <input
+                type="hidden"
+                class="product-influencer-input-code"
+                id="product-influencer-input-code"
+                name="properties[D]"
+                value=""
+              >
+              <button
+                type="submit"
+                class="bg-b2c-primary text-white text-sm font-medium rounded-lg py-3 w-full hover:bg-b2c-primary-hover transition"
+                aria-label="Adicionar {{ product.title }} ao carrinho"
+                role="button"
+              >
+                {{ settings.add_to_bag_best_sellers }}
+              </button>
+            </form>
+            <input type="hidden" class="product_price" value="{{ product.price }}">
+            <input
+              type="hidden"
+              class="influencer_discount"
+              value="{% if product.metafields.custom.influencer_discount != blank %}{{ product.metafields.custom.influencer_discount }}{% else %}0{% endif %}"
+            >
+          </div>
+        {% endfor %}
+      </div>
+    {%- endif -%}
+  </ul>
+
+  {%- if cart.item_count > 0 -%}
+    <footer class="cart-drawer__footer justify-between pt-6">
+      <div class="flex justify-between text-sm text-b2c-gray-dark py-1">
+        <span>{{ settings.sub_total_cart_drawer }}</span>
+        <span class="font-semibold">{{ subTotal | money }}</span>
+      </div>
+
+      {% if hasPartnerCode %}
+        <div class="flex justify-between text-sm text-b2c-gray-dark py-1">
+          <span>{{ settings.influencer_discount_message_cart_drawer }}</span>
+          <span class="font-semibold">{{ differenceValuePerProduct | money }}</span>
+        </div>
+      {% endif %}
+
+      {% if cart.total_discount > 0 %}
+        <div class="flex justify-between text-sm text-b2c-gray-dark py-1">
+          <span>{{ settings.discount_message_cart_drawer }}</span>
+          <span class="font-semibold">{{ cart.total_discount | money }}</span>
+        </div>
+      {% endif %}
+
+      <div class="cart-drawer__total text-lg font-bold flex justify-between">
+        <span>{{ settings.total_cart_drawer }}</span>
+        <strong>{{ cart.total_price | money }}</strong>
+      </div>
+      <div class="text-xs text-b2c-gray-dark py-1">
+        <span>{{ settings.taxes_message_cart_drawer }}</span>
+      </div>
+      <!-- Route Code Edited  9/8/2025 -->
+      {% comment %} <div class="route-div" data-route-remove-inline-style data-allow-multiple-renders></div> {% endcomment %}
+      <style>
+        {% comment %} {% comment %} .flex.gap-4.justify-between.md\:mb-3 {
+          display: flex;
+          flex-wrap: wrap; /* allow wrapping */
+        }
+
+        /* Buttons should share row */
+        .flex.gap-4.justify-between.md\:mb-3 > a {
+          flex: 1 1 48%;    /* ~50% each with some gap */
+          max-width: 48%;
+        }
+
+        /* Force the wrapper (without cash back) to new row */
+        .flex.gap-4.justify-between.md\:mb-3 .preferred-checkout-wrapper {
+          flex: 0 0 100%;   /* full width row */
+          max-width: 100%;
+          text-align: center; /* center the link */
+
+        } {% endcomment %}
+        .flex.gap-4.justify-between.md\:mb-3 { flex-wrap: wrap; }
+        .flex.gap-4.justify-between.md\:mb-3 > a {
+          flex: 0 0 calc(50% - 0.5rem);
+          max-width: calc(50% - 0.5rem);
+        }
+        .flex.gap-4.justify-between.md\:mb-3 .preferred-checkout-wrapper {
+          flex: 0 0 100%;
+          max-width: 100%;
+
+          text-align: center;
+        }
+        .pw-cashback-benefit-route-logo svg {
+          display: inline-flex !important;
+        }
+        .preferred-checkout-wrapper small {
+          margin-top: 0px !important;
+        }
+        a.route-continue-without-coverage-link {
+          padding-bottom: 5px !important;
+        } {% endcomment %}
+      </style>
+      <!-- End Route Code -->
+      <div class="flex gap-4 justify-between md:mb-3">
+        <a
+          href="{{settings.continue_shopping_url}}"
+          class="border border-b2c-primary text-b2c-primary px-4 py-2 rounded-lg hover:bg-red-100 text-sm md:text-base text-center w-2/4"
+        >
+          {{ settings.continue_shopping_cart_drawer }}
+        </a>
+        <a
+          href="/checkout"
+          class="bg-b2c-primary text-white px-4 py-2 rounded-lg hover:bg-b2c-primary-hover text-sm md:text-base text-center w-2/4"
+          route-attribute="checkout"
+        >
+          {{ settings.checkout_cart_drawer }}
+        </a>
+      </div>
+    </footer>
+  {%- endif -%}
+</div>

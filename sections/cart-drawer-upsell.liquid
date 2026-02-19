@@ -1,0 +1,101 @@
+<!-- Start sections cart-drawer-upsell -->
+{% assign cart_items = cart.items %}
+{% assign upsell_products = collections['best-sellers'].products | where: 'available' %}
+{% assign limit_products = limit | default: 2 %}
+
+{% assign cart_product_ids = '' %}
+{% for item in cart_items %}
+  {% assign cart_product_ids = cart_product_ids | append: item.product.id | append: ',' %}
+{% endfor %}
+
+<div id="cart-drawer__upsell" class="py-5">
+  <div class="flex w-full py-5 px-3 gap-3">
+    {% assign control = 1 %}
+    {% for product in upsell_products %}
+      {% unless cart_product_ids contains product.id
+        or control > limit_products
+        or product.metafields.custom.customizable_combo.value
+      %}
+        <div
+          class="flex flex-col items-center justify-between text-left w-1/2 md:w-1/3 card-product"
+          data-product-id="{{ product.id }}"
+        >
+          <div class="flex flex-col w-full">
+            <div class="flex justify-center bg-b2c-gray-light">
+              <a href="{{ product.url }}" class="relative">
+                {% render 'atom-responsive-image',
+                  image: product.featured_image,
+                  width_dektop: 250,
+                  width_mobile: 200,
+                  active_lazy: true,
+                  image_class: 'w-full h-full object-cover aspect-square'
+                %}
+                <div class="container-porcentage-discount absolute top-2 left-2 bg-b2c-primary text-xs text-b2c-secondary px-2 py-1 rounded-sm opacity-0 ease-in-out">
+                  <span class="porcentage-discount">33%</span> Off
+                </div>
+              </a>
+            </div>
+            <div class="mt-1 flex-1 px-1">
+              <h2 class="text-sm font-semibold">
+                <a href="{{ product.url }}" class="hover:underline h-6 truncate block">
+                  {{ product.title }}
+                </a>
+              </h2>
+              <p class="text-b2c-gray-dark text-xs">{{ product.vendor }}</p>
+              <div class="flex flex-wrap gap-1">
+                <s class="card-product__compare_price opacity-0 ease-in-out font-semibold text-b2c-gray-neutral-50 text-base">
+                  {{- product.price | money -}}
+                </s>
+                <p class="card-product__price opacity-0 ease-in-out text-base font-bold">{{ product.price | money }}</p>
+              </div>
+            </div>
+          </div>
+
+          {% assign stockBrazil = product.metafields.custom.stockbrasil.value %}
+          {% assign stockLocation = product.metafields.custom.stocklocal.value %}
+          {% if stockBrazil > 0 and stockLocation <= 0 %}
+            {% assign international = true %}
+            <div class="w-full flex justify-start">
+              {% render 'molecule-international-shipping' with international: true, upsellCard: true %}
+            </div>
+          {% endif %}
+
+          <form action="/cart/add" method="post" class="w-full mt-3">
+            <input min="1" type="hidden" id="quantity" name="quantity" value="1">
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="attributes[partnerCode]" value="">
+            {% if international %}
+              <input
+                type="hidden"
+                class="international-input"
+                id="international-input"
+                name="properties[_Shipping]"
+                value="International"
+              >
+            {% endif %}
+            <input
+              type="hidden"
+              class="product-influencer-input-code"
+              id="product-influencer-input-code"
+              name="properties[D]"
+              value=""
+            >
+            <button
+              type="submit"
+              class="bg-b2c-primary text-white text-sm font-medium rounded-lg py-3 w-full hover:bg-b2c-primary-hover transition"
+            >
+              {{ settings.add_to_bag_upsell }}
+            </button>
+          </form>
+          <input type="hidden" class="product_price" value="{{ product.price }}">
+          <input
+            type="hidden"
+            class="influencer_discount"
+            value="{% if product.metafields.custom.influencer_discount != blank %}{{ product.metafields.custom.influencer_discount }}{% else %}0{% endif %}"
+          >
+        </div>
+        {% assign control = control | plus: 1 %}
+      {% endunless %}
+    {% endfor %}
+  </div>
+</div>

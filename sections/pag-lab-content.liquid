@@ -1,0 +1,223 @@
+<style>
+.custom-section-lab-content {
+    padding: 50px 0;
+    position: relative;
+}
+
+.page-lab-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+}
+
+.page-lab-container__text {
+    width: 49%;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+.page-lab-image {
+    position: sticky;
+    top: 0;
+    width: 49%;
+    height: 100%; 
+}
+
+.page-lab-image img {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    opacity: 0;
+    width: 100%;
+    height: fit-content;
+    object-fit: cover; 
+    transition: opacity 0.3s ease-out; 
+}
+
+.page-lab-image img.active {
+    opacity: 1;
+    z-index: 1; 
+}
+
+.page-lab-content {
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: opacity 0.6s ease, transform 0.6s ease; 
+}
+
+.page-lab-content.visible {
+    opacity: 1;
+    transform: translateY(0); 
+}
+.page-lab-number {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+.page-lab-number:before {
+    content: "";
+    height: .125rem;
+    width: 2.5rem;
+    background: currentColor;
+}
+.content-title {
+    font-size: min(calc(30px + (50 - 30) * ((100vw - 768px) / (1440 - 768))), 50px);
+    padding: 20px 0;
+}
+.content-text *{
+    font-size: min(calc(14px + (16 - 14) * ((100vw - 768px) / (1440 - 768))), 16px);
+    line-height: 1.2;
+    font-weight: 400;
+}
+.page-lab-images-mobile {
+    display: none;
+}
+@media screen and (max-width: 1019px) {
+    .content-title {
+        padding: 10px 0;
+    }
+}
+@media screen and (max-width: 767px) {
+    .page-lab-images-mobile {
+        display: block;
+    }
+    .page-lab-image {
+        display: none;
+    }
+    .page-lab-container__text {
+        width: 100%;
+        gap: 50px;
+    }
+    .page-lab-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .content-title {
+        padding: 0 0 10px;
+        font-size: 26px;
+    }
+    .content-text * {
+        font-size: 14px;
+        margin: 10px 0;
+    }
+}
+</style>
+    
+<div class="page-lab-section wrapper">
+    <div class="page-lab-container__text">
+    {% for block in section.blocks %}
+        <div class="page-lab-content">
+            <div class="page-lab-number">{{ forloop.index }}</div>
+            <div class="page-lab-titles">
+                <h2 class="content-title">{{ block.settings.title }}</h2>
+                <div class="content-text">{{ block.settings.content }}</div>
+            </div>
+            <div class="page-lab-images-mobile">
+                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+    <div class="page-lab-image">
+        {% for block in section.blocks %}
+            <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+        {% endfor %}
+    </div>
+</div>
+<script>
+    document.addEventListener('scroll', () => {
+        const images = document.querySelectorAll('.page-lab-image img');
+        const texts = document.querySelectorAll('.page-lab-content');
+        const scrollPosition = window.scrollY + window.innerHeight / 100;
+    
+        texts.forEach((text, index) => {
+            const rect = text.getBoundingClientRect();
+            const textTop = rect.top + window.scrollY; 
+            const textBottom = textTop + text.offsetHeight; 
+    
+            if (index === 0) {
+                
+                if (scrollPosition >= textTop - window.innerHeight / 2 && scrollPosition <= textBottom) {
+                    text.classList.add('visible');
+                    if (images[index]) {
+                        images[index].classList.add('active');
+                    }
+                } else {
+                    text.classList.remove('visible');
+                    if (images[index]) {
+                        images[index].classList.remove('active');
+                    }
+                }
+                document.querySelector('.page-lab-image').style.height = `${images[index].offsetHeight}px`;
+            } else {
+     
+                const prevText = texts[index - 1];
+                const prevRect = prevText.getBoundingClientRect();
+                const prevMiddle = (prevRect.top + window.scrollY + prevText.offsetHeight / 2);
+    
+                if (scrollPosition >= prevMiddle && scrollPosition <= textBottom) {
+                    text.classList.add('visible');
+                    if (images[index]) {
+                        images[index].classList.add('active');
+                    }
+                } else {
+                    text.classList.remove('visible');
+                    if (images[index]) {
+                        images[index].classList.remove('active');
+                    }
+                }
+                document.querySelector('.page-lab-image').style.height = `${images[index].offsetHeight}px`;
+            }
+        });
+    });
+    
+    
+    
+</script>
+
+{% schema %}
+{
+  "name": "Product Lab Content",
+  "class": "custom-section-lab-content",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class",
+      "info": "Custom class to apply css styles for specific sections"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Content Image",
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lab Content",
+    }
+  ]
+}
+{% endschema %}

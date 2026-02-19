@@ -12,6 +12,22 @@
     "banner_main_PXb7n8": {
       "type": "banner-main",
       "blocks": {
+        "slide_ExYjgx": {
+          "type": "slide",
+          "settings": {
+            "type_banner": "image",
+            "image_desktop": "shopify://shop_images/acolecao-1.jpg",
+            "heading": "Coleção Verão 25 da M.POLLO",
+            "subheading": "<p>Versatilidade Urbana: Do casual ao sofisticado, as peças da coleção acompanham seu ritmo dinâmico, oferecendo versatilidade para seu estilo cotidiano.</p>",
+            "position_text_content": "center",
+            "text_align": "center",
+            "type_button": "link",
+            "link": "",
+            "button_text": "Shop Now",
+            "background_color": "#7ed22a",
+            "color_text": "#1f1f1f"
+          }
+        },
         "slide_EiQzcL": {
           "type": "slide",
           "settings": {
@@ -30,6 +46,7 @@
         }
       },
       "block_order": [
+        "slide_ExYjgx",
         "slide_EiQzcL"
       ],
       "name": "Main Banner",

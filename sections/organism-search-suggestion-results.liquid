@@ -1,0 +1,30 @@
+{%- if predictive_search.performed -%}
+  <div id="predictive-search">
+    {% assign productQuantityResults = predictive_search.resources.products.size %}
+    {%- if predictive_search.resources.products.size > 0 -%}
+      {% assign showButton = false %}
+      <ul id="predictive-search-product-results" class="h-full gap-3 px-5">
+        {% render 'molecule-search-result-text' with id: 'id="products_found"', resultQuantity: predictive_search.resources.products.size, label: ' Product' %}
+
+        {%- for product in predictive_search.resources.products limit: 6 -%}
+          {% render 'molecule-search-result-card' with product: product %}
+        {%- endfor -%}
+      </ul>
+    {%- elsif predictive_search.resources.articles.size > 0 -%}
+      <ul id="predictive-search-article-results" class="h-full gap-3 px-5">
+        {% render 'molecule-search-result-text' with id: 'id="articles_found"', resultQuantity: predictive_search.resources.articles.size, label: 'Article' %}
+
+        {%- for article in predictive_search.resources.articles limit: 3 -%}
+          <li>
+            <span class="text-ybr-text-color text-xs md:text-sm lg:text-base">{{ article.title }}</span>
+            {% render 'molecule-redirect-text' with url: article.url %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {% else %}
+      <span class="mx-5 border-b pb-2 w-full border-b2c-gray-light text-ybr-text-color text-xs md:text-sm lg:text-base"
+        >Sem resultados.</span
+      >
+    {%- endif -%}
+  </div>
+{%- endif -%}

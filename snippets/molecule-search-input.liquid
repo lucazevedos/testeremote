@@ -1,0 +1,10 @@
+<!-- snippets/molecule-search-input.liquid -->
+<input
+  type="text"
+  autocomplete="off"
+  placeholder="{{ placeholder }}"
+  class="w-full px-4 py-2 pl-10 pr-10 placeholder:text-sm placeholder:text-ybr-text-color text-ybr-text-color border border-b2c-gray-neutral rounded-lg shadow-sm focus:outline-none focus:ring-2 ring-ybr-button-background focus:to-b2c-gray-neutral focus:border-b2c-gray-neutral"
+  id="{{ id }}"
+  name="q"
+  value="{{ search.terms | escape }}"
+>

@@ -1,0 +1,48 @@
+<li class="header-menu-list-item capitalize cursor-pointer py-3 group">
+  {% if has_children %}
+    <span
+      class="header-menu-list-title capitalize text-ybr-text-color flex text-sm gap-1 items-center border-b border-transparent hover:border-ybr-button-background-hover hover:text-ybr-text-color-hover"
+    >
+      {{- title -}}
+    </span>
+  {% else %}
+    <a
+      class="header-menu-list-title capitalize text-ybr-text-color flex text-sm gap-1 items-center border-b border-transparent hover:border-ybr-button-background-hover hover:text-ybr-text-color-hover"
+      href="{{ url }}"
+    >
+      {{- title -}}
+    </a>
+  {% endif %}
+
+  {% if has_children %}
+    <div class="header-menu-list-submenu absolute z-20 top-full flex left-0 shadow-md bg-white w-full border-t border-b2c-gray-light transition-opacity duration-b2c-animation-delay ease-in-out z-10 opacity-0 invisible group-hover:opacity-100 group-hover:visible">
+      <ul class="flex justify-start w-full mx-auto px-5 gap-10">
+        {% for childLink in children %}
+          <li class="header-menu-list-submenu-children py-9">
+            <a
+              href="{{ childLink.url }}"
+              class="block {% if childLink.links.size > 0 %} text-sm font-semibold {% endif %} text-ybr-text-color text-sm py-2 hover:text-ybr-text-color-hover"
+            >
+              {{ childLink.title }}
+            </a>
+
+            {% if childLink.links.size > 0 %}
+              <ul class="header-menu-list-submenu-children-list">
+                {% for subChild in childLink.links %}
+                  <li class="max-w-[126px]">
+                    <a
+                      href="{{ subChild.url }}"
+                      class="header-menu-list-submenu-children-list-title block w-full truncate text-sm text-ybr-text-color py-1 hover:text-ybr-text-color-hover text-xxs lg:text-xs xl:text-sm"
+                    >
+                      {{ subChild.title }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</li>

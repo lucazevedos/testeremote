@@ -1,0 +1,85 @@
+<!-- snippets/molecule-menu.liquid -->
+<nav class="menu-desktop flex-1 justify-center px-5 border border-t-b2c-gray-medium hidden lg:flex">
+  <ul class="flex gap-6 list-none p-0 m-0 flex-wrap">
+    {% for link in menu.links %}
+      {% assign haveChildren = false %}
+      {% if link.links.size > 0 %}
+        {% assign haveChildren = true %}
+      {% endif %}
+      {% render 'molecule-menu-item',
+        title: link.title,
+        url: link.url,
+        has_children: haveChildren,
+        children: link.links
+      %}
+    {% endfor %}
+  </ul>
+</nav>
+
+<div class="menu-mobile flex-1 block lg:!hidden">
+  <div
+    id="mobile-menu-overlay"
+    class="fixed inset-0 bg-black/50 opacity-0 invisible transition-opacity duration-b2c-animation-delay ease-in-out z-40"
+  ></div>
+  <div
+    id="mobile-menu"
+    class="fixed max-h-screen overflow-y-scroll max-w-[400px] w-full top-0 left-0 h-full bg-white transform p-4 -translate-x-full transition-transform duration-b2c-animation-delay ease-in-out z-50"
+  >
+    <div class="flex w-full justify-between">
+      <a href="{{ routes.root_url }}" class="inline-flex items-center justify-center">
+          {% render 'atom-logo' with logo: settings.store_logo, width: 170, height: 48, preload: true %}
+      </a>
+      <button
+        id="close-menu"
+        aria-label="Close Menu"
+        class="w-6 h-6 justify-center items-center flex lg:hidden"
+      >
+        {% render 'atom-close-icon' %}
+      </button>
+    </div>
+
+    
+    <div class="flex items-center justify-between bg-b2c-gray-light py-2 px-2 rounded-lg w-full mt-8">
+      <div class="flex items-center gap-2 text-ybr-button-background">
+        {% render 'atom-account-icon' with class: 'text-ybr-button-background' %}
+        <span class="text-sm font-semibold text-ybr-text-color">
+          {% if customer %}
+            {% if customer.first_name != blank  %}
+              {{ section.settings.welcome_message_logged }}, {{ customer.first_name }}
+            {% elsif customer.last_name != blank %}
+              {{ section.settings.welcome_message_logged }}, {{ customer.last_name }}
+            {% endif %}
+          {% else %}
+            {{ section.settings.welcome_message_login }}
+          {% endif %}
+        </span>
+      </div>
+      <a
+        href="{{ routes.account_login_url }}"
+        aria-label="Login"
+        class="bg-ybr-button-background text-sm text-ybr-button-text px-4 py-2 rounded-lg cursor-pointer transition"
+      >
+        {% if customer %}
+          Account
+        {% else %}
+          Login now!
+        {% endif %}
+      </a>
+    </div>
+
+    <ul class="py-2">
+      {% for link in menu_mobile.links %}
+        {% assign haveChildren = false %}
+        {% if link.links.size > 0 %}
+          {% assign haveChildren = true %}
+        {% endif %}
+        {% render 'molecule-menu-item-mobile',
+          title: link.title,
+          url: link.url,
+          has_children: haveChildren,
+          children: link.links
+        %}
+      {% endfor %}
+    </ul>
+  </div>
+</div>

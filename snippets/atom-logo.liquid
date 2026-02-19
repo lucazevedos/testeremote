@@ -1,0 +1,29 @@
+<!-- snippets/atom-logo.liquid -->
+{% comment %} Com preload
+{% render 'atom-logo' with logo: section.settings.store_logo, width: 170, height: 48, preload: true %}
+ {% endcomment %}
+
+{% comment %} Lazy loading (para logos fora do viewport)
+{% render 'atom-logo' with logo: section.settings.store_logo, width: 170, height: 48, loading: 'lazy', fetchpriority: 'low' %}
+{% endcomment %}
+
+{%- liquid
+  assign loading_attr = loading | default: 'eager'
+  assign fetchpriority_attr = fetchpriority | default: 'high'
+  assign decoding_attr = decoding | default: 'async'
+-%}
+
+{%- if preload -%}
+  <link rel="preload" as="image" href="{{ logo | image_url: width: width }}" fetchpriority="high">
+{%- endif -%}
+
+<img 
+  class="{{ class }}" 
+  src="{{ logo | image_url: width: width }}" 
+  width="{{ width }}" 
+  height="{{ height }}" 
+  alt="{{ logo.alt | default: 'Logo' | escape }}"
+  loading="{{ loading_attr }}"
+  fetchpriority="{{ fetchpriority_attr }}"
+  decoding="{{ decoding_attr }}"
+>

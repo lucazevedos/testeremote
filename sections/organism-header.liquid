@@ -1,0 +1,143 @@
+<!-- sections/organism-header.liquid -->
+<header id="site-header" class="w-full shadow-md bg-white z-50 relative">
+
+  <div class="flex items-center justify-between px-5 py-5 bg-white relative">
+    {% render 'molecule-search' with id: "id='search-molecule'" class: "hidden lg:flex" %}   
+
+    <div class="flex-1 text-center items-center flex justify-start lg:justify-center">
+      <a href="{{ routes.root_url }}" class="inline-flex items-center justify-center">
+        {% render 'atom-logo' with logo: settings.store_logo, width: 170, height: 48, preload: true %}
+      </a>
+    </div>
+
+    {% render 'molecule-header-actions' %}
+  </div>
+
+  {% render 'molecule-menu',
+    menu: section.settings['header-menu'],
+    menu_mobile: section.settings['header-menu-mobile']
+  %}
+
+  <!-- Mobile Search Container - appears below header -->
+  <div
+    id="search-mobile-container"
+    class="lg:hidden w-full bg-white overflow-hidden transition-all duration-300 ease-in-out"
+    style="max-height: 0;"
+  >
+    <div class="px-4 py-3 border-t border-gray-100">
+      {% render 'molecule-search-mobile' %}
+    </div>
+    <div
+      id="search-results-list-mobile"
+      class="w-full bg-white pb-4 opacity-0 hidden transition-opacity duration-300 ease-in-out max-h-[60vh] overflow-y-auto"
+    ></div>
+  </div>
+
+  <!-- Desktop Search Results -->
+  <div
+    id="search-results-list"
+    class="shadow-md opacity-0 hidden absolute z-20 left-0 top-full bg-white w-full pb-4 lg:max-w-2xl lg:left-1/2 lg:right-1/2 lg:-translate-x-1/2 transition-opacity duration-b2c-animation-delay ease-in-out"
+  ></div>
+</header>
+
+<script>
+  (function() {
+    const header = document.getElementById('site-header');
+    let headerTop = header.offsetTop;
+    let headerHeight = header.offsetHeight;
+    let isFixed = false;
+    
+    function updateHeaderState() {
+      const scrollY = window.scrollY;
+      
+      if (scrollY > headerTop && !isFixed) {
+        isFixed = true;
+        header.style.position = 'fixed';
+        header.style.top = '0';
+        header.style.left = '0';
+        header.style.right = '0';
+        document.body.style.paddingTop = headerHeight + 'px';
+      } else if (scrollY <= headerTop && isFixed) {
+        isFixed = false;
+        header.style.position = '';
+        header.style.top = '';
+        header.style.left = '';
+        header.style.right = '';
+        document.body.style.paddingTop = '';
+      }
+    }
+    
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+    window.addEventListener('resize', () => {
+      if (!isFixed) {
+        headerTop = header.offsetTop;
+      }
+      headerHeight = header.offsetHeight;
+      if (isFixed) {
+        document.body.style.paddingTop = headerHeight + 'px';
+      }
+    });
+  })();
+</script>
+
+<script src="{{ 'header-menu-mobile.js' | asset_url }}" defer></script>
+<script src="{{ 'header-menu.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "header-menu",
+      "label": "Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "header-menu-mobile",
+      "label": "Menu Mobile"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder Text",
+      "default": "What are you looking for today?"
+    },
+    {
+      "type": "text",
+      "id": "welcome_message_logged",
+      "label": "Message Show Logged",
+      "default": "Welcome,"
+    },
+    {
+      "type": "text",
+      "id": "welcome_message_login",
+      "label": "Message Show Login",
+      "default": "Welcome, Visitor"
+    },
+    {
+      "type": "text",
+      "id": "language_title",
+      "label": "Language Selector Title",
+      "default": "Change language"
+    },
+    {
+      "type": "text",
+      "id": "language_content",
+      "label": "Language Selector Text",
+      "default": "Select the language you'd like to use. Make your experience even better!"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_multilingual_support",
+      "label": "Enable Multilingual Support"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Header"
+    }
+  ]
+}
+{% endschema %}

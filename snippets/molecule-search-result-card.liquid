@@ -1,0 +1,29 @@
+<!-- snippets/molecule-search-result-card.liquid -->
+
+<li class="w-full my-2 pr-2 lg:inline-flex">
+  <a href="{{ product.url }}" class="search-result-card flex items-center"
+    ><img
+      src="{{ product.featured_image | image_url: width: 200, height: 200 }}"
+      class="mr-3 object-contain w-12 h-12 md:w-16 md:h-16"
+      loading="lazy"
+      width="100"
+      height="100"
+    >
+    <div class="search-result-card-infos w-full">
+      <span class="block text-xs font-semibold">{{ product.title }}</span>
+      <span class="block text-ybr-text-color text-xxs">{{ product.vendor }}</span>
+      <s class="card-product__compare_price opacity-0 duration-b2c-animation-delay ease-in-out text-xs font-semibold text-b2c-gray-neutral-50">
+        {{- product.price | money -}}
+      </s>
+      <span class="card-product__price opacity-0 duration-b2c-animation-delay ease-in-out text-xs font-semibold text-b2c-black">
+        {{- product.price | money -}}
+      </span>
+    </div>
+    <input type="hidden" class="product_price" value="{{ product.price }}">
+    <input
+      type="hidden"
+      class="influencer_discount"
+      value="{% if product.metafields.custom.influencer_discount != blank %}{{ product.metafields.custom.influencer_discount }}{% else %}0{% endif %}"
+    >
+  </a>
+</li>

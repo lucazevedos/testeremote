@@ -1,0 +1,21 @@
+<!-- snippets/molecule-search.liquid -->
+<div
+  id="search-bar"
+  class="search-input text-ybr-text-color flex-1 order-0 hidden lg:flex items-center {{ class }}"
+>
+  <form
+    class="search-bar-container relative w-full lg:max-w-64 flex-1"
+    action="{{ routes.search_url }}"
+    method="get"
+    id="form-search"
+  >
+    {% comment %}
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[unavailable_products]" value="last">
+      <input type="hidden" name="options[prefix]" value="last">
+    {% endcomment %}
+    {% render 'molecule-search-input' with placeholder: section.settings.search_placeholder, id: 'search-input' %}
+    {% render 'atom-search-icon' with id:'id="search-action"', class: 'class="absolute left-2 top-1/2 bottom-1/2 -translate-y-1/2 cursor-pointer"' %}
+    {% comment %} {% render 'atom-close-icon'  with class: 'class="absolute right-2 top-1/2 bottom-1/2 -translate-y-1/2 cursor-pointer"', id: 'id="close-search"' %} {% endcomment %}
+  </form>
+</div>

@@ -1,0 +1,11 @@
+<!-- snippets/molecule-search-result-text.liquid -->
+
+<li
+  {{ id }}
+  class="block w-full border-b pb-2 border-b2c-gray-light text-left text-ybr-text-color my-2 text-sm"
+>
+  Suggested
+  {{- label -}}
+  {%- if resultQuantity > 1 %}s{% endif -%}
+  .
+</li>

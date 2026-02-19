@@ -267,19 +267,15 @@
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const splide = document.querySelectorAll('.splide.banner-home');
-    const count = {{ count }};
-    let showArrows = true;
-    count > 1 ? showArrows = true : showArrows = false;
-
     for (var i = 0; i < splide.length; i++) {
       new Splide(splide[i], {
-        type: 'slide',
+        type: 'loop',
         perPage: 1,
         autoplay: true,
         interval: 5000,
         speed: 800,
         pagination: false,
-        arrows: showArrows,
+        arrows: false,
       }).mount();
     }
   });

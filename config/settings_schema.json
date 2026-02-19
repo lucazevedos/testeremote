@@ -1,11 +1,99 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Makode",
+    "theme_name": "Deluk",
     "theme_version": "1.0",
-    "theme_author": "Makode",
+    "theme_author": "Lucas Azevedo",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Store Info",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Store Media"
+      },
+      {
+        "type": "image_picker",
+        "id": "store_logo",
+        "label": "Store Logo"
+      },
+      {
+        "type": "header",
+        "content": "GENERAL CONTACTS"
+      },
+      {
+        "type": "text",
+        "id": "text_email",
+        "label": "Email",
+        "default": "name@example.com"
+      },
+      {
+        "type": "text",
+        "id": "text_tel",
+        "label": "Phone",
+        "default": "(000) 000-0000"
+      },
+      {
+        "type": "header",
+        "content": "SOCIAL MEDIAS"
+      },
+      {
+        "type": "text",
+        "id": "link-facebook",
+        "label": "Facebook",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-instagram",
+        "label": "Instagram",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-twitter",
+        "label": "Twitter",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-youtube",
+        "label": "Youtube",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-pinterest",
+        "label": "Pinterest",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-snapchat",
+        "label": "Snapchat",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-tumblr",
+        "label": "Tumblr",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-vimeo",
+        "label": "Vimeo",
+        "placeholder": "Profile link"
+      },
+      {
+        "type": "text",
+        "id": "link-tiktok",
+        "label": "TikTok",
+        "placeholder": "Profile link"
+      }
+    ]
   },
   {
     "name": "t:general.layout",

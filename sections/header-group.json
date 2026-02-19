@@ -14,12 +14,12 @@
     "header": {
       "type": "new-header",
       "settings": {
-        "image_logo": "shopify://shop_images/logo_deluk_modas_dark.png",
+        "image_logo": "shopify://shop_images/delukmodaslogo.png",
         "menu": "",
         "url": "shopify://pages/contact",
         "color_button": "#333333",
         "url_text": "Get in touch",
-        "width_logo": 180
+        "width_logo": 130
       }
     }
   },

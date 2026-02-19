@@ -13,14 +13,7 @@
   "sections": {
     "header": {
       "type": "organism-header",
-      "settings": {
-        "image_logo": "shopify://shop_images/delukmodaslogo_a8e8f303-804e-475a-9bd4-744630a903bd.png",
-        "menu": "",
-        "url": "shopify://pages/contact",
-        "color_button": "#333333",
-        "url_text": "Get in touch",
-        "width_logo": 130
-      }
+      "settings": {}
     }
   },
   "order": [

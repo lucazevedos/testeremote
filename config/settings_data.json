@@ -8,5 +8,8 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "store_logo": "shopify://shop_images/delukmodaslogo_39c2781e-f9a6-4b6b-a1b8-425799f57795.png",
+    "content_for_index": []
+  }
 }

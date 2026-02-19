@@ -5,16 +5,49 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/product
 {% endcomment %}
 
-<section class="flex flex-col md:flex-row py-8">
-<div class="product-images w-full md:w-1/2">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
+<section class="flex flex-col gap-3 md:flex-row py-8 max-w-7xl mx-auto px-5">
+
+<div class="product-images w-full md:w-1/2 flex flex-col gap-3">
+  <div id="main-slider" class="splide">
+    <div class="splide__track">
+      <ul class="splide__list">
+        {% for image in product.images %}
+          <li class="splide__slide">
+            {% render 'image',
+                class: 'product__image',
+                image: product.featured_image,
+                width: 1200,
+                height: 1200,
+             %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% if product.images.size > 1 %}
+    <div id="thumbnail-slider" class="splide">
+      <div class="splide__track">
+        <ul class="splide__list">
+          {% for image in product.images %}
+            <li class="splide__slide">
+                {% render 'image',
+                  class: 'product__image',
+                  image: product.featured_image,
+                  width: 120,
+                  height: 120,
+                  crop: 'center',
+                %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
 </div>
 
-<div class="product-info w-full md:w-1/2 px-5">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
+<div class="product-info w-full md:w-1/2 md:px-5">
+  <h1 class="text-5xl font-bold">{{ product.title }}</h1>
+  <div class="flex gap-1"><span class="text-lg font-semibold">{{ product.price | money }}</span><span class="text-lg line-through text-gray-400">{{ product.compare_at_price | money }}</span></div>
   <div>{{ product.description }}</div>
 
   <div class="product-form">

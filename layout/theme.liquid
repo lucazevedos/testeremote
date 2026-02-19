@@ -42,6 +42,9 @@
     </main>
     
     {% sections 'footer-group' %}
+    {% if template contains 'product' %}
+      <script src="{{ 'product.js' | asset_url }}" defer></script>
+    {% endif %}
     <script src="{{ 'wnw-optimization.js' | asset_url }}" defer></script>
   </body>
   {%- render 'lazyload-body' -%}

@@ -36,30 +36,13 @@
         {% assign diff = lineItem.product.price | minus: lineItem.original_price %}
         {% assign differenceValuePerProduct = differenceValuePerProduct | plus: diff %}
 
-        {% comment %}
-          {% if partnerCode and partnerCode != '' %}
-            <s class="cart-drawer__item-compare-price text-lg text-b2c-gray-neutral-50">
-              {{- lineItem.product.price | money -}}
-            </s>
-            {% assign differenceValue = lineItem.product.price | minus: lineItem.original_line_price %}
-            {% assign discountTotalValue = discountTotalValue | plus: differenceValue %}
-            {% assign totalWithoutDiscount = totalWithoutDiscount | plus: lineItem.product.price %}
-          {% endif %}
-        {% endcomment %}
-
         {% assign quantityInStock = lineItem.product.variants[0].inventory_quantity %}
-        {% comment %}
-          {% if lineItem.product.metafields.custom.stocklocal.value > 0 and lineItem.product.metafields.custom.stocklocal.value != blank %}
-            {% assign quantityInStock = lineItem.product.metafields.custom.stocklocal.value %}
-          {% elsif lineItem.product.metafields.custom.stockbrasil.value != blank %}
-            {% assign quantityInStock = lineItem.product.metafields.custom.stockbrasil.value %}
-          {% endif %}
-        {% endcomment %}
+
         {% assign available = true %}
         {% if quantityInStock <= lineItem.quantity %} {% assign available = false %} {% endif %}
 
         <li
-          class="cart-drawer__item {{class}} flex items-start border-y border-b2c-gray-neutral py-7 pr-1"
+          class="cart-drawer__item {{class}} flex items-start border-y border-gray-500 py-7 pr-1"
           data-key="{{ lineItem.key }}"
           data-product-id="{{ lineItem.product_id }}"
           data-variant-id="{{ lineItem.variant_id }}"
@@ -80,13 +63,13 @@
               <a href="{{lineItem.url}}">{{- lineItem.title | escape -}}</a>
             </h3>
 
-            <p class="text-b2c-gray-dark">{{ title }}</p>
+            <p class="text-gray-700">{{ title }}</p>
             <div class="flex items-center space-x-2">
               <p class="cart-drawer__item-price text-lg font-semibold">
                 {% if lineItem.discounted_price > 0 %}
                   {% if partnerCode and partnerCode != '' %}
                     {% assign hasPartnerCode = true %}
-                    <s class="cart-drawer__item-compare-price text-lg text-b2c-gray-neutral-50">
+                    <s class="cart-drawer__item-compare-price text-lg text-gray-500">
                       {{- lineItem.product.price | money -}}
                     </s>
                     {{ lineItem.original_price | money }}
@@ -101,9 +84,9 @@
             <div class="quantity-wrapper {{bogo}} {{get}}">
               <p class="text-xs font-normal">{{ settings.quantity_cart_drawer }}</p>
 
-              <div class="flex items-center bg-b2c-gray-light w-min rounded-full p-1">
+              <div class="flex items-center bg-gray-200 w-min rounded-full p-1">
                 <button
-                  class="minus-btn m-0 flex justify-center items-center w-6 h-6 border border-b2c-gray-neutral-50 bg-b2c-secondary rounded-full focus:outline-none focus:ring-2 focus:ring-gray-500"
+                  class="minus-btn m-0 flex justify-center items-center w-6 h-6 border border-gray-400 bg-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-gray-500"
                   aria-label="quantity minus"
                 >
                   &minus;
@@ -118,7 +101,7 @@
                   aria-label="Quantidade do produto"
                 >
                 <button
-                  class="plus-btn flex justify-center items-center m-0 w-6 h-6 border border-b2c-gray-neutral-50 bg-b2c-secondary rounded-full focus:outline-none focus:ring-2 focus:ring-gray-500"
+                  class="plus-btn flex justify-center items-center m-0 w-6 h-6 border border-gray-400 bg-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-gray-500"
                   aria-label="quantity plus"
                 >
                   &#43;
@@ -162,7 +145,7 @@
         </p>
         <a
           href="{{ routes.root_url }}collections/all"
-          class="border border-b2c-primary text-b2c-primary px-4 py-2 rounded-lg hover:bg-red-100 text-center w-2/4 text-sm"
+          class="border border-blue-500 text-blue-500 px-4 py-2 rounded-lg hover:bg-blue-100 text-center w-2/4 text-sm"
         >
           {{ settings.continue_shopping_cart_drawer }}
         </a>
@@ -180,14 +163,11 @@
             <div class="flex flex-col w-full">
               <div class="flex justify-center">
                 <a href="{{ product.url }}" class="relative">
-                  {% render 'atom-responsive-image',
-                    image: product.featured_image,
-                    width_dektop: 250,
-                    width_mobile: 200,
-                    active_lazy: true,
-                    image_class: 'w-full h-full object-cover aspect-square'
+                  {% render 'image-hero',
+                      image: product.featured_image,
+                      img_width: 300
                   %}
-                  <div class="container-porcentage-discount absolute top-2 left-2 bg-b2c-primary text-xs text-b2c-secondary px-2 py-1 rounded-sm opacity-0 ease-in-out">
+                  <div class="container-porcentage-discount absolute top-2 left-2 bg-blue-500 text-xs text-white px-2 py-1 rounded-sm opacity-0 ease-in-out">
                     <span class="porcentage-discount">33%</span> Off
                   </div>
                 </a>
@@ -198,9 +178,9 @@
                     {{ product.title }}
                   </a>
                 </h2>
-                <p class="text-b2c-gray-dark text-xs">{{ product.vendor }}</p>
+                <p class="text-gray-700 text-xs">{{ product.vendor }}</p>
                 <div class="flex flex-wrap gap-1">
-                  <s class="card-product__compare_price opacity-0 ease-in-out font-semibold text-b2c-gray-neutral-50 text-base">
+                  <s class="card-product__compare_price opacity-0 ease-in-out font-semibold text-gray-400 text-base">
                     {{- product.price | money -}}
                   </s>
                   <p class="card-product__price opacity-0 ease-in-out text-base font-bold">
@@ -227,7 +207,7 @@
               >
               <button
                 type="submit"
-                class="bg-b2c-primary text-white text-sm font-medium rounded-lg py-3 w-full hover:bg-b2c-primary-hover transition"
+                class="bg-blue-500 text-white text-sm font-medium rounded-lg py-3 w-full hover:bg-blue-600 transition"
                 aria-label="Adicionar {{ product.title }} ao carrinho"
                 role="button"
               >
@@ -248,20 +228,20 @@
 
   {%- if cart.item_count > 0 -%}
     <footer class="cart-drawer__footer justify-between pt-6">
-      <div class="flex justify-between text-sm text-b2c-gray-dark py-1">
+      <div class="flex justify-between text-sm text-gray-700 py-1">
         <span>{{ settings.sub_total_cart_drawer }}</span>
         <span class="font-semibold">{{ subTotal | money }}</span>
       </div>
 
       {% if hasPartnerCode %}
-        <div class="flex justify-between text-sm text-b2c-gray-dark py-1">
+        <div class="flex justify-between text-sm text-gray-700 py-1">
           <span>{{ settings.influencer_discount_message_cart_drawer }}</span>
           <span class="font-semibold">{{ differenceValuePerProduct | money }}</span>
         </div>
       {% endif %}
 
       {% if cart.total_discount > 0 %}
-        <div class="flex justify-between text-sm text-b2c-gray-dark py-1">
+        <div class="flex justify-between text-sm text-gray-700 py-1">
           <span>{{ settings.discount_message_cart_drawer }}</span>
           <span class="font-semibold">{{ cart.total_discount | money }}</span>
         </div>
@@ -271,7 +251,7 @@
         <span>{{ settings.total_cart_drawer }}</span>
         <strong>{{ cart.total_price | money }}</strong>
       </div>
-      <div class="text-xs text-b2c-gray-dark py-1">
+      <div class="text-xs text-gray-700 py-1">
         <span>{{ settings.taxes_message_cart_drawer }}</span>
       </div>
       <!-- Route Code Edited  9/8/2025 -->
@@ -320,13 +300,13 @@
       <div class="flex gap-4 justify-between md:mb-3">
         <a
           href="{{settings.continue_shopping_url}}"
-          class="border border-b2c-primary text-b2c-primary px-4 py-2 rounded-lg hover:bg-red-100 text-sm md:text-base text-center w-2/4"
+          class="border border-blue-500 text-blue-500 px-4 py-2 rounded-lg hover:bg-blue-100 text-sm md:text-base text-center w-2/4"
         >
           {{ settings.continue_shopping_cart_drawer }}
         </a>
         <a
           href="/checkout"
-          class="bg-b2c-primary text-white px-4 py-2 rounded-lg hover:bg-b2c-primary-hover text-sm md:text-base text-center w-2/4"
+          class="bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 text-sm md:text-base text-center w-2/4"
           route-attribute="checkout"
         >
           {{ settings.checkout_cart_drawer }}

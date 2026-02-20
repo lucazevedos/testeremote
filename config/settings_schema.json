@@ -96,6 +96,140 @@
     ]
   },
   {
+    "name": "Cart Drawer Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General Settings"
+      },
+      {
+        "type": "text",
+        "id": "title_cart_drawer",
+        "label": "Title Cart Drawer",
+        "default": "Your Cart"
+      },
+      {
+        "type": "text",
+        "id": "freemessage_cart_drawer",
+        "label": "Free Product Message Cart Drawer",
+        "default": "FREE"
+      },
+      {
+        "type": "text",
+        "id": "quantity_cart_drawer",
+        "label": "Quantity Text Cart Drawer",
+        "default": "Quantity:"
+      },
+      {
+        "type": "text",
+        "id": "max_stock_cart_drawer",
+        "label": "Max Of Stock Text Cart Drawer",
+        "default": "Max Of Stock"
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_cart_drawer",
+        "label": "Cart Empty Message Cart Drawer",
+        "default": "Your cart is empty"
+      },
+      {
+        "type": "text",
+        "id": "lets_add_product_message_cart_drawer",
+        "label": "Let's Start Adding Product Message Cart Drawer",
+        "default": "Looks like you haven’t added anything yet, let’s get you started!"
+      },
+      {
+        "type": "text",
+        "id": "bogo_message_cart_drawer",
+        "label": "Bogo Message",
+        "default": "Compre 1 Leve 2"
+      },
+      {
+        "type": "text",
+        "id": "sub_total_cart_drawer",
+        "label": "Sub Total Message",
+        "default": "Subtotal"
+      },
+      {
+        "type": "text",
+        "id": "influencer_discount_message_cart_drawer",
+        "label": "Influencer Discount Message",
+        "default": "Influencer Discount"
+      },
+      {
+        "type": "text",
+        "id": "discount_message_cart_drawer",
+        "label": "Discount Message",
+        "default": "Discount code"
+      },
+      {
+        "type": "text",
+        "id": "total_cart_drawer",
+        "label": "Total Message",
+        "default": "Total"
+      },
+      {
+        "type": "text",
+        "id": "taxes_message_cart_drawer",
+        "label": "Taxex Message",
+        "default": "Taxes, discounts and shipping calculated at checkout."
+      },
+      {
+        "type": "text",
+        "id": "view_cart_cart_drawer",
+        "label": "View Cart Message",
+        "default": "View cart"
+      },
+      {
+        "type": "text",
+        "id": "checkout_cart_drawer",
+        "label": "Checkout Message",
+        "default": "Check out"
+      },
+      {
+        "type": "text",
+        "id": "continue_shopping_cart_drawer",
+        "label": "Continue Shopping Message",
+        "default": "Continue Shopping"
+      },
+      {
+        "type": "url",
+        "id": "continue_shopping_url",
+        "label": "Continue Shopping Url"
+      },
+      {
+        "type": "header",
+        "content": "Best Sellers Settings"
+      },
+      {
+        "type": "text",
+        "id": "add_to_bag_best_sellers",
+        "label": "Add To Bag Text",
+        "default": "Add to Bag"
+      },
+      {
+        "type": "header",
+        "content": "Upsell Settings"
+      },
+      {
+        "type": "text",
+        "id": "add_to_bag_upsell",
+        "label": "Add To Bag Text Upsell",
+        "default": "Add to Bag"
+      },
+      {
+        "type": "header",
+        "content": "Product Card"
+      },
+      {
+        "type": "text",
+        "id": "product_card_shipping_international_text",
+        "label": "Product Card Shipping International Text",
+        "default": "Ships from Brazil"
+      },
+    ],
+  },
+  {
     "name": "t:general.layout",
     "settings": [
       {

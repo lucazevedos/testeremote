@@ -1,0 +1,270 @@
+<div
+  class="cart-drawer__overlay fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-b2c-animation-delay ease-in-out"
+  tabindex="-1"
+></div>
+
+<div
+  class="fixed top-0 right-0 max-w-[390px] z-[900000] overflow-hidden md:max-w-[720px] w-full bg-white shadow-lg translate-x-full transition-transform duration-b2c-animation-delay ease-in-out p-3 pb-10 md:p-8 h-full"
+  id="cart-drawer"
+>
+  <div class="flex flex-col h-full" role="dialog" aria-labelledby="cart-title" aria-describedby="cart-description">
+    <header class="flex justify-between items-center relative">
+      <h2
+        id="cart-title"
+        class="font-bold text-2xl after:content-[''] after:relative after:left-0 after:bottom-0 after:border-b-2 after:border-ybr-button-border after:w-full after:block"
+      >
+        {{ settings.title_cart_drawer }}
+      </h2>
+      <button class="cart-drawer__close text-xl bg-transparent border-none cursor-pointer" aria-label="Fechar carrinho">
+        &times;
+      </button>
+    </header>
+    {% render 'molecule-cart-progress-bar' %}
+    <div class="cart-drawer__body h-full">
+      {% render 'cart-items-drawer' %}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartDrawerOverlay = document.querySelector('.cart-drawer__overlay');
+    const closeButton = document.querySelector('.cart-drawer__close');
+    const applyDiscount = document.querySelector('.discount-wrapper button');
+
+    function openCartDrawer() {
+      cartDrawer.classList.remove('translate-x-full');
+      cartDrawerOverlay.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.add('translate-x-full');
+      cartDrawerOverlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.add('translate-x-full');
+      cartDrawerOverlay.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    cartDrawerOverlay.addEventListener('click', function (event) {
+      if (event.target === cartDrawerOverlay) {
+        closeCartDrawer();
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function waitForJQuery(callback) {
+      if (typeof jQuery !== 'undefined') {
+        callback();
+      } else {
+        setTimeout(() => waitForJQuery(callback), 100);
+      }
+    }
+    removeBogo();
+
+    function triggerEventQuantityProductForm() {
+      const quantityInput = document.querySelector('#product-form #product-form-quantity');
+
+      if (quantityInput) {
+        quantityInput.value = 1;
+        const event = new Event('input', {
+          bubbles: true,
+          cancelable: true,
+        });
+        quantityInput.dispatchEvent(event);
+      }
+    }
+
+    CartDrawerAPI.cartDrawer.on('click', '.minus-btn, .plus-btn', async function (e) {
+      const $item = $(this).closest('.cart-drawer__item');
+      const itemKey = $item.data('key');
+      const $inventory = parseInt($item.find('.quantity-input').data('inventory'));
+      const $quantityElement = $item.find('.quantity-input');
+      let quantity = parseInt($quantityElement.val(), 10);
+
+      if ($(this).hasClass('minus-btn')) {
+        if (quantity <= 1) {
+          loading($item, true);
+          quantity = 0;
+          loading($item, false);
+        } else {
+          quantity -= parseInt($(this).val(), 10);
+        }
+      } else if ($(this).hasClass('plus-btn')) {
+        if (quantity == $inventory) {
+          console.log('Max of stock', $('.warning-stock'));
+          $item.find('.warning-stock').removeClass('hidden');
+        } else {
+          quantity += parseInt($(this).val(), 10);
+        }
+      }
+
+      try {
+        await FormEvents.updateQuantityItem(itemKey, quantity);
+        await CartDrawerAPI.buildCart();
+        await removeBogo();
+        if (window.location.pathname.includes('/products/')) {
+          triggerEventQuantityProductForm();
+        }
+      } catch (error) {
+        handleError(error);
+      }
+    });
+
+    CartDrawerAPI.cartDrawer.on('click', '.cart-drawer__item-remove', async function () {
+      const $item = $(this).closest('.cart-drawer__item');
+      const itemKey = $item.data('key');
+      const bogoStatus = $item.data('bogo');
+      const variantId = $item.data('variant-id');
+
+      const isBogo = bogoStatus === true || String(bogoStatus) === 'true';
+
+      try {
+        if (isBogo && variantId !== undefined) {
+          const $bogoItems = $(`.cart-drawer__item[data-variant-id='${variantId}']`);
+          const updates = {};
+
+          $bogoItems.each(function () {
+            const $bogoItem = $(this);
+            const bogoItemKey = $bogoItem.data('key');
+            updates[bogoItemKey] = 0;
+            loading($bogoItem, true);
+          });
+
+          try {
+            await $.ajax({
+              type: 'POST',
+              url: '/cart/update.js',
+              data: { updates },
+              dataType: 'json',
+            });
+            await CartDrawerAPI.buildCart();
+          } catch (err) {
+            console.error('Erro ao atualizar a quantidade dos itens BOGO:', err);
+            throw err;
+          } finally {
+            $bogoItems.each(function () {
+              loading($(this), false);
+            });
+          }
+        } else {
+          loading($item, true);
+          await FormEvents.updateQuantityItem(itemKey, 0);
+          await CartDrawerAPI.buildCart();
+          loading($item, false);
+          await removeBogo();
+        }
+
+        if (window.location.pathname.includes('/products/')) {
+          triggerEventQuantityProductForm();
+        }
+      } catch (error) {
+        handleError(error);
+      }
+    });
+    function loading(item, isLoading) {
+      if (isLoading) {
+        item.find('.cart-drawer__item-remove').addClass('hidden');
+        item.find('.loading-overlay__spinner').removeClass('hidden');
+      } else {
+        item.find('.cart-drawer__item-remove').removeClass('hidden');
+        item.find('.loading-overlay__spinner').addClass('hidden');
+      }
+    }
+    async function removeBogo() {
+      const $lineItems = $('.cart-drawer__item');
+
+      const cartItems = Array.from($lineItems).map((item) => {
+        const $item = $(item);
+        return {
+          el: $item,
+          variantId: $item.data('variant-id'),
+          itemKey: $item.data('key'),
+          price: $item.data('price'),
+          groupId: $item.data('prop'),
+        };
+      });
+
+      const actions = [];
+
+      for (const item of cartItems) {
+        if (item.price === 0 && item.groupId) {
+          const hasBaseProduct = cartItems.some((other) => other.groupId === item.groupId && other.price > 0);
+
+          if (!hasBaseProduct) {
+            actions.push(
+              fetch(`/cart/change.js`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: item.itemKey, quantity: 0 }),
+              })
+            );
+            await Promise.all(actions);
+            await CartDrawerAPI.buildCart();
+          }
+        }
+      }
+    }
+
+    function handleError(error) {
+      console.error(error);
+    }
+  });
+</script>
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Progress Bar"
+    },
+    {
+      "type": "text",
+      "id": "title_before_progress_bar",
+      "label": "Title before progress bar",
+      "default": "Add more products to your cart and get a discount!"
+    },
+    {
+      "type": "text",
+      "id": "title_after_progress_bar",
+      "label": "Title after progress bar",
+      "default": "unlocked a discount!"
+    },
+    {
+      "type": "text",
+      "id": "congratulations_text",
+      "label": "Title Congratulations progress bar",
+      "default": "Congratulations! You've unlocked a discount!"
+    },
+    {
+      "type": "number",
+      "id": "minimum_value",
+      "label": "Minimum value"
+    },
+    {
+      "type": "text",
+      "id": "start_at",
+      "label": "Initial Date (EST)",
+      "info": "Format: Month/DD/YYYY HH:MM AM or PM"
+    },
+    {
+      "type": "text",
+      "id": "end_at",
+      "label": "End Date (EST)",
+      "info": "Format: Month/DD/YYYY HH:MM AM or PM"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart Drawer",
+      "category": "Cart"
+    }
+  ]
+}
+{% endschema %}

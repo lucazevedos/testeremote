@@ -1,0 +1,56 @@
+<!-- snippets molecule-cart-progress-bar.liquid -->
+{%- assign current_date = 'now' | date: '%s' | plus: 0 -%}
+{%- assign start_at = section.settings.start_at | date: '%Y-%m-%d %H:%M:%S' | date: '%s' | plus: 0 -%}
+{%- assign end_at = section.settings.end_at | date: '%Y-%m-%d %H:%M:%S' | date: '%s' | plus: 0 -%}
+{%- assign title_before_progress_bar = section.settings.title_before_progress_bar -%}
+{%- assign title_after_progress_bar = section.settings.title_after_progress_bar -%}
+{%- assign congratulations_text = section.settings.congratulations_text -%}
+{%- assign cart_total = cart.total_price | money | replace: '$', '' | plus: 0 -%}
+{%- assign width_progress_bar = cart_total | divided_by: section.settings.minimum_value | times: 100 | floor -%}
+
+{%- if start_at < current_date and current_date < end_at -%}
+  <div class="mt-2">
+    <div class="px-5 py-4 bg-gray-100 rounded-lg flex flex-col gap-1 items-center">
+      <div class="shipping-bar-progress w-full bg-white relative h-2 rounded-full overflow-hidden">
+        <div
+          class="shipping-bar-progress-fill absolute top-0 left-0 h-full rounded-full bg-ybr-button-background transition-all duration-500 ease-in-out"
+          id="progress-bar-fill"
+        ></div>
+      </div>
+      <div class="progress-bar-message text-sm text-center md:text-base">
+        {{ title_before_progress_bar }}
+        {{ section.settings.minimum_value | minus: cart_total | times: 100 | money }}
+        {{ title_after_progress_bar }}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+        const valuePromo = {{ section.settings.minimum_value }}
+        const titleAfterPromo = "{{ congratulations_text }}"
+        const origalTitle = "{{title_before_progress_bar}}"
+        const origalTitleAfter = "{{title_after_progress_bar}}"
+        
+        document.addEventListener('buildCart', function() {
+            const totalCart = document.querySelector('.cart-drawer__items').getAttribute('data-total-cart');
+            const progressBarFill = document.querySelector('#progress-bar-fill');
+            const progressBarMessage = document.querySelector('.progress-bar-message');
+
+            const valuePromoLeft = ((totalCart - valuePromo) * -1).toFixed(2);
+
+            let widthBar = ((totalCart / valuePromo) * 100).toFixed(1);
+                widthBar = Math.max(0, widthBar);
+                widthBar = Math.min(widthBar, 100);
+                
+            if (widthBar >= 100) {
+                 progressBarMessage.textContent = titleAfterPromo;
+            } else {
+                progressBarMessage.textContent = `${origalTitle} $${valuePromoLeft} ${origalTitleAfter}`;
+            }
+
+            progressBarFill.style.width = widthBar + '%';
+        })
+    });
+  </script>
+{%- endif -%}

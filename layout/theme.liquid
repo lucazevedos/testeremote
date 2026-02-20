@@ -35,7 +35,19 @@
   </head>
   
   <body class="{% render 'body-classes' %}">
+    <script>
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        cart_url: '{{ routes.cart_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}',
+        root_url: '{{ routes.root_url }}',
+        add_to_cart_text: '{{ settings.add_to_cart_text }}',
+      };
+    </script>
     {% sections 'header-group' %}
+    {% section 'cart-drawer' %}
 
     <main id="MainContent" role="main">
       {{ content_for_layout }}
@@ -45,6 +57,8 @@
     {% if template contains 'product' %}
       <script src="{{ 'product.js' | asset_url }}" defer></script>
     {% endif %}
+    <script defer src="{{ 'jquery.min.js' | asset_url }}"></script>
+    <script defer src="{{ 'global-scripts.js' | asset_url }}"></script>
     <script src="{{ 'wnw-optimization.js' | asset_url }}" defer></script>
   </body>
   {%- render 'lazyload-body' -%}

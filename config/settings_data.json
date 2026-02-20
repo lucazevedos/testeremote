@@ -10,6 +10,25 @@
 {
   "current": {
     "store_logo": "shopify://shop_images/delukmodaslogo_39c2781e-f9a6-4b6b-a1b8-425799f57795.png",
+    "title_cart_drawer": "Seu Carrinho",
+    "quantity_cart_drawer": "Quantidade:",
+    "cart_empty_cart_drawer": "Seu carrinho está vazio",
+    "view_cart_cart_drawer": "Ver Carrinho",
+    "checkout_cart_drawer": "Checkout",
+    "continue_shopping_cart_drawer": "Continue comprando",
+    "continue_shopping_url": "shopify://collections",
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "title_before_progress_bar": "Add more products to your cart and get a discount!",
+          "title_after_progress_bar": "unlocked a discount!",
+          "congratulations_text": "Congratulations! You've unlocked a discount!",
+          "start_at": "",
+          "end_at": ""
+        }
+      }
+    },
     "content_for_index": []
   }
 }

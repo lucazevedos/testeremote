@@ -1,0 +1,119 @@
+<!-- sections/organism-collection-list.liquid -->
+<section class="pb-12">
+  <h2 class="text-2xl font-semibold text-center font-b2c-heading my-6 md:text-3xl">{{ section.settings.title }}</h2>
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-{{ section.blocks | size }}">
+    {% for block in section.blocks %}
+      {{ block.type }}
+      {% if block.type == 'collection' %}
+        {%
+          render 'molecule-collection-card'
+          with
+          collection: block.settings.collection,
+          image: block.settings.collection_image,
+          image_mobile: block.settings.collection_image_mobile,
+          loading: section.settings.loading_banner
+        %}
+      {% elsif block.type == 'video' %}
+        {%
+          render 'molecule-collection-video',
+          video: block.settings.video,
+          vendor_logo: block.settings.vendor_logo,
+        %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection List",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title Section",
+      "default": "Title Section"
+    },
+    {
+      "type": "select",
+      "id": "button_position",
+      "label": "Button position",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "loading_banner",
+      "label": "Loading priority",
+      "default": "lazy",
+      "options": [
+        {
+          "value": "lazy",
+          "label": "Lazy"
+        },
+        {
+          "value": "eager",
+          "label": "Eager"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "Collection Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image_mobile",
+          "label": "Mobile Collection Image"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "html",
+          "id": "vendor_logo",
+          "label": "Marca Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection List"
+    }
+  ]
+}
+{% endschema %}

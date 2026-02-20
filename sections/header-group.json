@@ -14,8 +14,8 @@
     "header": {
       "type": "organism-header",
       "settings": {
-        "header-menu": "main-menu",
-        "header-menu-mobile": "main-menu",
+        "header-menu": "",
+        "header-menu-mobile": "",
         "search_placeholder": "What are you looking for today?",
         "welcome_message_logged": "Welcome,",
         "welcome_message_login": "Welcome, Visitor",

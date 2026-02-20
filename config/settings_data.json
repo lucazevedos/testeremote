@@ -10,9 +10,14 @@
 {
   "current": {
     "store_logo": "shopify://shop_images/delukmodaslogo_39c2781e-f9a6-4b6b-a1b8-425799f57795.png",
+    "text_email": "deluk.modas@gmail.com",
+    "text_tel": "(77) 99987-4353",
+    "link-instagram": "https://www.instagram.com/delukmodas/",
     "title_cart_drawer": "Seu Carrinho",
     "quantity_cart_drawer": "Quantidade:",
     "cart_empty_cart_drawer": "Seu carrinho está vazio",
+    "lets_add_product_message_cart_drawer": "",
+    "taxes_message_cart_drawer": "",
     "view_cart_cart_drawer": "Ver Carrinho",
     "checkout_cart_drawer": "Checkout",
     "continue_shopping_cart_drawer": "Continue comprando",

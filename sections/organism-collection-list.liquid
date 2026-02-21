@@ -14,7 +14,7 @@
   {% assign custom_padding_bottom = section.settings.custom_padding_bottom %}
 {% endif %}
 
-<section class="collection-list max-w-7xl mx-auto px-5 {{ splide }}" style="padding-top: {{ custom_padding_top }}px; padding-bottom: {{ custom_padding_bottom }}px;">
+<section class="collection-list max-w-7xl mx-auto px-3 md:px-5 {{ splide }}" style="padding-top: {{ custom_padding_top }}px; padding-bottom: {{ custom_padding_bottom }}px;">
   <h2 class="text-2xl font-semibold text-center font-b2c-heading my-6 md:text-3xl">{{ section.settings.title }}</h2>
   <div class="{{ splide_track }}">
     <div class="grid md:grid-cols-2 grid-cols-1 {{ gap }} {{ splide_list }} md:grid-cols-{{ section.blocks | size }}">

@@ -1,21 +1,15 @@
 <!-- sections/molecule-collection-video.liquid -->
  {% if section.settings.button_position == "top"%}{%  assign position = 'top-5' %}{%  assign item = 'items-baseline' %}{% elsif section.settings.button_position == "center"%}{%  assign position = '' %}{%  assign item = 'items-center' %}{% else %}{%  assign position = 'bottom-5' %}{%  assign item = 'items-end' %}{% endif %}
-<a href="{{ collection.url }}" class="relative flex {{item}} justify-items-center  overflow-hidden group">
-  <picture class="w-full">
-    <source media="(max-width: 490px)" srcset="{{ image_mobile | image_url: width: 425 }} 490w">
-    <source media="(max-width: 767px)" srcset="{{ image_mobile | image_url: width: 768 }} 768w">
-    <source media="(min-width: 768px)" src="{{ image | image_url: width: 1440 }}">
-    <img
-      src="{{ image | image_url }}"
-      width="{{ image.width }}"
-      height="{{ image.height }}"
-      alt="{{ image.alt | default: 'Collection image' }}"
-      class="w-full object-cover object-bottom transition-transform duration-b2c-animation-delay transition-all group-hover:scale-105"
-      loading="{{ loading }}"
-    >
-  </picture>
+<a href="{{ collection.url }}" class="relative flex {{item}} justify-items-center  overflow-hidden h-full aspect-square md:aspect-auto">
+  <video class="object-cover" autoplay loop muted playsinline>
+    {% for item in video.sources %}
+      {% if item.mime_type contains 'video' %}
+        <source src="{{ item.url }}" type="{{ item.mime_type }}">
+      {% endif %}
+    {% endfor %}
+  </video>
 
-  <span class="absolute {{position}} py-2 opacity-95 rounded-full left-1/2 right-1/2 -translate-x-1/2 max-w-40 w-full text-center text-ybr-button-text bg-ybr-button-background transition-all  duration-b2c-animation-delay group-hover:opacity-100 group-hover:bg-ybr-button-background-hover">
+  <span class="absolute {{position}} py-2 opacity-95 rounded-full left-1/2 right-1/2 -translate-x-1/2 max-w-40 w-full text-center text-ybr-button-text bg-ybr-button-background transition-all  duration-b2c-animation-delay">
     {{- collection.title -}}
   </span>
 </a>

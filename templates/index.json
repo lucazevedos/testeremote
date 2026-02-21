@@ -54,6 +54,90 @@
         "custom_class": ""
       }
     },
+    "organism_collection_list_PQVxMR": {
+      "type": "organism-collection-list",
+      "blocks": {
+        "collection_GMhQzT": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "collection_image": "shopify://shop_images/625267960_18554487217012867_7895473577564557561_n.jpg"
+          }
+        },
+        "collection_fcwTiE": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "collection_image": "shopify://shop_images/636669711_18561933466041545_7883207273992418662_n.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "collection_GMhQzT",
+        "collection_fcwTiE"
+      ],
+      "name": "Collection List",
+      "settings": {
+        "enable_custom_margins_paddings": true,
+        "custom_padding_top": 20,
+        "custom_padding_bottom": 0,
+        "title": "",
+        "button_position": "center",
+        "loading_banner": "lazy",
+        "enable_slider": false
+      }
+    },
+    "organism_collection_list_LTeGjx": {
+      "type": "organism-collection-list",
+      "blocks": {
+        "video_wfPbyn": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Dominance define o inverno através de formas precisas, matérias imponentes e silhuetas que suste.mp4",
+            "vendor_logo": "",
+            "collection": ""
+          }
+        },
+        "collection_AB84D9": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "collection_image": "shopify://shop_images/625488993_18554962228012867_3800929129964574126_n.jpg"
+          }
+        },
+        "video_yahajp": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/mpollo2.mp4",
+            "vendor_logo": "",
+            "collection": ""
+          }
+        },
+        "collection_jm3YDJ": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "collection_image": "shopify://shop_images/634486269_1347621170737171_2880275515679652872_n.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "video_wfPbyn",
+        "collection_AB84D9",
+        "video_yahajp",
+        "collection_jm3YDJ"
+      ],
+      "name": "Collection List",
+      "settings": {
+        "enable_custom_margins_paddings": true,
+        "custom_padding_top": 0,
+        "custom_padding_bottom": 40,
+        "title": "",
+        "button_position": "center",
+        "loading_banner": "lazy",
+        "enable_slider": true
+      }
+    },
     "section_card_videos_qFMUxm": {
       "type": "section-card-videos",
       "blocks": {
@@ -158,52 +242,12 @@
         "button_text": "Take the Quiz",
         "button_link": ""
       }
-    },
-    "section_step_NzcKzg": {
-      "type": "section-step",
-      "blocks": {
-        "step_PnpmD3": {
-          "type": "step",
-          "settings": {
-            "heading": "Escolha",
-            "description": "Selecione o produto ideal para você."
-          }
-        },
-        "step_dfgzkD": {
-          "type": "step",
-          "settings": {
-            "heading": "Preencha",
-            "description": "Informe seus dados de forma rápida e segura."
-          }
-        },
-        "step_hd7HQC": {
-          "type": "step",
-          "settings": {
-            "heading": "Finalize",
-            "description": "Confirme e acompanhe tudo pelo seu pedido."
-          }
-        }
-      },
-      "block_order": [
-        "step_PnpmD3",
-        "step_dfgzkD",
-        "step_hd7HQC"
-      ],
-      "name": "Section Step",
-      "settings": {
-        "enable_custom_margins_paddings": false,
-        "custom-margin-top": 0,
-        "custom-margin-bottom": 0,
-        "custom-padding-top": 0,
-        "custom-padding-bottom": 0,
-        "title": "Como funciona",
-        "subtitle": "Um processo simples, com etapas claras e rápidas."
-      }
     }
   },
   "order": [
     "banner_main_PXb7n8",
-    "section_card_videos_qFMUxm",
-    "section_step_NzcKzg"
+    "organism_collection_list_PQVxMR",
+    "organism_collection_list_LTeGjx",
+    "section_card_videos_qFMUxm"
   ]
 }

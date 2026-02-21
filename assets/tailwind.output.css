@@ -568,6 +568,9 @@
   .max-w-300 {
     max-width: calc(var(--spacing) * 300);
   }
+  .max-w-360 {
+    max-width: calc(var(--spacing) * 360);
+  }
   .max-w-\[126px\] {
     max-width: 126px;
   }
@@ -1588,6 +1591,11 @@
   .md\:p-8 {
     @media (width >= 48rem) {
       padding: calc(var(--spacing) * 8);
+    }
+  }
+  .md\:px-0 {
+    @media (width >= 48rem) {
+      padding-inline: calc(var(--spacing) * 0);
     }
   }
   .md\:px-2 {

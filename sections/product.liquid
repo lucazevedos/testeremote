@@ -1,82 +1,356 @@
 {% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
+  Seção de produto focada em conversão.
+  Estrutura modular — cada parte é um snippet independente:
+    - product-gallery
+    - product-info-header
+    - product-form
+    - product-trust-badges
+    - product-accordions
 {% endcomment %}
 
-<section class="flex flex-col gap-3 md:flex-row py-8 max-w-7xl mx-auto px-5">
+{% assign current_variant = product.selected_or_first_available_variant %}
 
-<div class="product-images w-full md:w-1/2 flex flex-col gap-3">
-  <div id="main-slider" class="splide">
-    <div class="splide__track">
-      <ul class="splide__list">
-        {% for image in product.images %}
-          <li class="splide__slide">
-            {% render 'image',
-                class: 'product__image',
-                image: product.featured_image,
-                width: 1200,
-                height: 1200,
-             %}
-          </li>
-        {% endfor %}
-      </ul>
+{%- comment -%} Serializa variantes para JS {%- endcomment -%}
+{%- capture variants_json -%}[
+  {%- for variant in product.variants -%}
+    {
+      "id": {{ variant.id }},
+      "title": {{ variant.title | json }},
+      "price": {{ variant.price }},
+      "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+      "available": {{ variant.available }},
+      "option1": {{ variant.option1 | json }},
+      "option2": {{ variant.option2 | json }},
+      "option3": {{ variant.option3 | json }},
+      "featured_image": {% if variant.featured_image %}{{ variant.featured_image.position | minus: 1 }}{% else %}null{% endif %}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]{%- endcapture -%}
+
+<span
+  id="product-page-meta"
+  data-money-format="{{ shop.money_format | escape }}"
+  hidden
+></span>
+
+<section class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+
+  <nav class="text-sm text-gray-500 mb-6 flex items-center gap-1 flex-wrap">
+    <a href="/" class="hover:text-black transition-colors">Home</a>
+    <span>/</span>
+    {% if collection %}
+      <a href="{{ collection.url }}" class="hover:text-black transition-colors">{{ collection.title }}</a>
+      <span>/</span>
+    {% endif %}
+    <span class="text-gray-900 font-medium truncate max-w-xs">{{ product.title }}</span>
+  </nav>
+
+  <div class="flex flex-col md:flex-row gap-8 lg:gap-14">
+
+    {% render 'product-gallery', product: product %}
+
+    <div class="product-info w-full md:w-1/2 flex flex-col gap-4">
+
+      {% render 'product-info-header', product: product, current_variant: current_variant %}
+
+      <hr class="border-gray-200">
+
+      {% render 'product-form', product: product, current_variant: current_variant %}
+
+      {% render 'product-trust-badges' %}
+
     </div>
   </div>
-  {% if product.images.size > 1 %}
-    <div id="thumbnail-slider" class="splide">
-      <div class="splide__track">
-        <ul class="splide__list">
-          {% for image in product.images %}
-            <li class="splide__slide">
-                {% render 'image',
-                  class: 'product__image',
-                  image: product.featured_image,
-                  width: 120,
-                  height: 120,
-                  crop: 'center',
-                %}
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-  {% endif %}
-</div>
 
-<div class="product-info w-full md:w-1/2 md:px-5">
-  <h1 class="text-5xl font-bold">{{ product.title }}</h1>
-  <div class="flex gap-1"><span class="text-lg font-semibold">{{ product.price | money }}</span><span class="text-lg line-through text-gray-400">{{ product.compare_at_price | money }}</span></div>
-  <div>{{ product.description }}</div>
+  {% render 'product-accordions', product: product %}
 
-  <div class="product-form">
-    {% form 'product', product %}
-      {% assign current_variant = product.selected_or_first_available_variant %}
-
-      <select name="id">
-        {% for variant in product.variants %}
-          <option
-            value="{{ variant.id }}"
-            {% if variant == current_variant %}
-              selected="selected"
-            {% endif %}
-          >
-            {{ variant.title }} - {{ variant.price | money }}
-          </option>
-        {% endfor %}
-      </select>
-
-      <input type="text" name="quantity" min="1" value="1">
-      <button class="py-2.5 px-8 w-full bg-black text-white text-2xl cursor-pointer rounded-2xl hidden" type="submit">Add to cart</button>
-    {% endform %}
-  </div>
-</div>
 </section>
+
+<script>
+(function () {
+  // ── Dados do produto ────────────────────────────────────────────────
+  var variants = {{ variants_json }};
+
+  // Lê money_format via data-attr para evitar que Liquid processe
+  // os placeholders {{amount_with_comma_separator}} como expressões.
+  var moneyFormat = document.getElementById('product-page-meta').dataset.moneyFormat;
+
+  function formatMoney(cents) {
+    var placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+    var match = moneyFormat.match(placeholderRegex);
+    if (!match) return String(cents);
+
+    var value;
+    switch (match[1]) {
+      case 'amount':
+        value = (cents / 100).toFixed(2);
+        break;
+      case 'amount_no_decimals':
+        value = String(Math.round(cents / 100));
+        break;
+      case 'amount_with_comma_separator':
+        value = (cents / 100).toFixed(2).replace('.', ',');
+        break;
+      case 'amount_no_decimals_with_comma_separator':
+        value = String(Math.round(cents / 100));
+        break;
+      case 'amount_with_apostrophe_separator':
+        value = (cents / 100).toFixed(2).replace('.', "'");
+        break;
+      default:
+        value = (cents / 100).toFixed(2);
+    }
+
+    return moneyFormat.replace(placeholderRegex, value);
+  }
+
+  // ── Estado das opções selecionadas ──────────────────────────────────
+  var selectedOptions = {};
+  document.querySelectorAll('.variant-btn.border-black').forEach(function (btn) {
+    selectedOptions[btn.dataset.optionPosition] = btn.dataset.optionValue;
+  });
+
+  function findVariant() {
+    return variants.find(function (v) {
+      return Object.keys(selectedOptions).every(function (pos) {
+        return v['option' + pos] === selectedOptions[pos];
+      });
+    }) || null;
+  }
+
+  function updateUI(variant) {
+    if (!variant) return;
+
+    // Preço
+    document.getElementById('product-price').textContent = formatMoney(variant.price);
+
+    var compareEl = document.getElementById('product-compare-price');
+    var discountEl = document.getElementById('product-discount');
+
+    if (variant.compare_at_price > variant.price) {
+      compareEl.textContent = formatMoney(variant.compare_at_price);
+      compareEl.classList.remove('hidden');
+      var pct = Math.round((variant.compare_at_price - variant.price) * 100 / variant.compare_at_price);
+      discountEl.textContent = '-' + pct + '%';
+      discountEl.classList.remove('hidden');
+    } else {
+      compareEl.classList.add('hidden');
+      discountEl.classList.add('hidden');
+    }
+
+    // Variant ID + disponibilidade
+    document.getElementById('variant-id-input').value = variant.id;
+
+    var atcBtn = document.getElementById('add-to-cart-btn');
+    var atcText = document.getElementById('atc-text');
+    var buyNow = document.getElementById('buy-now-btn');
+
+    atcBtn.disabled = !variant.available;
+    atcText.textContent = variant.available ? 'Adicionar ao carrinho' : 'Esgotado';
+
+    if (buyNow) {
+      var qty = parseInt(document.getElementById('qty-input').value, 10) || 1;
+      buyNow.href = '/checkout?variant=' + variant.id + '&quantity=' + qty;
+    }
+
+    // Imagem da variante
+    if (variant.featured_image !== null && window._mainSplide) {
+      window._mainSplide.go(variant.featured_image);
+    }
+  }
+
+  // ── Seletor de variantes ────────────────────────────────────────────
+  document.querySelectorAll('.variant-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pos = btn.dataset.optionPosition;
+      selectedOptions[pos] = btn.dataset.optionValue;
+
+      document.querySelectorAll('.variant-btn[data-option-position="' + pos + '"]').forEach(function (b) {
+        var active = b.dataset.optionValue === selectedOptions[pos];
+        b.classList.toggle('border-black', active);
+        b.classList.toggle('bg-black', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-gray-300', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-gray-700', !active);
+      });
+
+      var label = document.getElementById('label-option-' + pos);
+      if (label) label.textContent = selectedOptions[pos];
+
+      updateUI(findVariant());
+    });
+  });
+
+  // ── Quantidade ──────────────────────────────────────────────────────
+  var qtyInput = document.getElementById('qty-input');
+
+  document.getElementById('qty-minus').addEventListener('click', function () {
+    var v = parseInt(qtyInput.value, 10) || 1;
+    if (v > 1) { qtyInput.value = v - 1; syncBuyNow(); }
+  });
+
+  document.getElementById('qty-plus').addEventListener('click', function () {
+    qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + 1;
+    syncBuyNow();
+  });
+
+  qtyInput.addEventListener('change', syncBuyNow);
+
+  function syncBuyNow() {
+    var buyNow = document.getElementById('buy-now-btn');
+    if (!buyNow) return;
+    buyNow.href = '/checkout?variant=' + document.getElementById('variant-id-input').value
+      + '&quantity=' + (parseInt(qtyInput.value, 10) || 1);
+  }
+
+  // ── Accordion ───────────────────────────────────────────────────────
+  document.querySelectorAll('.accordion-trigger').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var content = btn.nextElementSibling;
+      var icon = btn.querySelector('.accordion-icon');
+      var isOpen = !content.classList.contains('hidden');
+      content.classList.toggle('hidden', isOpen);
+      icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+    });
+  });
+
+  // ── Splide – galeria principal + thumbnails ─────────────────────────
+  document.addEventListener('DOMContentLoaded', function () {
+    var thumbEl = document.getElementById('thumbnail-slider');
+
+    var main = new Splide('#main-slider', {
+      type: 'fade',
+      rewind: true,
+      pagination: !thumbEl,
+      arrows: !thumbEl,
+    });
+
+    window._mainSplide = main;
+
+    if (thumbEl) {
+      var thumb = new Splide('#thumbnail-slider', {
+        fixedWidth: 72,
+        fixedHeight: 72,
+        gap: 8,
+        rewind: true,
+        pagination: false,
+        arrows: false,
+        isNavigation: true,
+      });
+      main.sync(thumb);
+      main.mount();
+      thumb.mount();
+    } else {
+      main.mount();
+    }
+  });
+
+})();
+</script>
+
 {% schema %}
 {
   "name": "t:general.product",
-  "settings": [],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Avaliações"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Exibir avaliação",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Texto da avaliação",
+      "default": "4.9 · 128 avaliações"
+    },
+    {
+      "type": "header",
+      "content": "Botões"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_buy_now",
+      "label": "Exibir botão Comprar agora",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Selos de confiança"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_badges",
+      "label": "Exibir selos",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_1_icon",
+      "label": "Ícone do selo 1 (emoji)",
+      "default": "🚚"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "Texto do selo 1",
+      "default": "Frete grátis acima de R$199"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_icon",
+      "label": "Ícone do selo 2 (emoji)",
+      "default": "🔒"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "Texto do selo 2",
+      "default": "Pagamento seguro"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_icon",
+      "label": "Ícone do selo 3 (emoji)",
+      "default": "↩️"
+    },
+    {
+      "type": "text",
+      "id": "badge_3_text",
+      "label": "Texto do selo 3",
+      "default": "30 dias para troca"
+    },
+    {
+      "type": "header",
+      "content": "Abas de informação"
+    },
+    {
+      "type": "text",
+      "id": "tab_2_title",
+      "label": "Título da aba 2",
+      "default": "Especificações"
+    },
+    {
+      "type": "richtext",
+      "id": "tab_2_content",
+      "label": "Conteúdo da aba 2"
+    },
+    {
+      "type": "text",
+      "id": "tab_3_title",
+      "label": "Título da aba 3"
+    },
+    {
+      "type": "richtext",
+      "id": "tab_3_content",
+      "label": "Conteúdo da aba 3"
+    }
+  ],
   "disabled_on": {
     "groups": ["header", "footer"]
   }

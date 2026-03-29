@@ -1,0 +1,36 @@
+{% comment %}
+  Cabeçalho do produto: vendor, título, rating e preço.
+  Parâmetros: product, current_variant
+{% endcomment %}
+
+{% if product.vendor != blank %}
+  <span class="text-xs font-semibold text-gray-400 uppercase tracking-widest">{{ product.vendor }}</span>
+{% endif %}
+
+<h1 class="text-3xl md:text-4xl font-bold leading-tight">{{ product.title }}</h1>
+
+{% if section.settings.show_rating %}
+  <div class="flex items-center gap-2">
+    <div class="flex text-yellow-400 text-base leading-none">★★★★★</div>
+    <span class="text-sm text-gray-500">{{ section.settings.rating_text }}</span>
+  </div>
+{% endif %}
+
+<div class="flex items-center gap-3 flex-wrap">
+  <span class="text-2xl font-bold" id="product-price">{{ current_variant.price | money }}</span>
+  {% if current_variant.compare_at_price > current_variant.price %}
+    <span class="text-lg text-gray-400 line-through" id="product-compare-price">
+      {{ current_variant.compare_at_price | money }}
+    </span>
+    <span class="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full" id="product-discount">
+      -{{ current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price }}%
+    </span>
+  {% else %}
+    <span class="hidden" id="product-compare-price"></span>
+    <span class="hidden" id="product-discount"></span>
+  {% endif %}
+</div>
+
+{% if product.metafields.custom.short_description != blank %}
+  <p class="text-gray-600 text-sm leading-relaxed">{{ product.metafields.custom.short_description }}</p>
+{% endif %}

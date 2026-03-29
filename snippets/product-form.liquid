@@ -1,0 +1,73 @@
+{% comment %}
+  Formulário do produto: seletor de variantes, quantidade e botões CTA.
+  Parâmetros: product, current_variant
+{% endcomment %}
+
+{% form 'product', product, id: 'product-form' %}
+  <input type="hidden" name="id" id="variant-id-input" value="{{ current_variant.id }}">
+
+  {% unless product.has_only_default_variant %}
+    {% for option in product.options_with_values %}
+      <div class="flex flex-col gap-2 mb-4">
+        <div class="flex items-center gap-1.5 text-sm">
+          <span class="font-semibold uppercase tracking-wide">{{ option.name }}:</span>
+          <span class="text-gray-600" id="label-option-{{ option.position }}">{{ option.selected_value }}</span>
+        </div>
+        <div class="flex flex-wrap gap-2" data-option-position="{{ option.position }}">
+          {% for value in option.values %}
+            <button
+              type="button"
+              class="variant-btn px-4 py-2 border rounded-lg text-sm font-medium transition-all duration-150
+                {% if value == option.selected_value %}
+                  border-black bg-black text-white
+                {% else %}
+                  border-gray-300 bg-white text-gray-700 hover:border-gray-500
+                {% endif %}"
+              data-option-position="{{ option.position }}"
+              data-option-value="{{ value | escape }}"
+            >{{ value }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  {% endunless %}
+
+  <div class="flex flex-col gap-2 mb-5">
+    <span class="text-sm font-semibold uppercase tracking-wide">Quantidade:</span>
+    <div class="flex items-center border border-gray-300 rounded-xl w-fit overflow-hidden">
+      <button type="button" id="qty-minus" aria-label="Diminuir"
+        class="w-11 h-11 flex items-center justify-center text-xl font-light hover:bg-gray-100 transition-colors select-none">−</button>
+      <input
+        type="number" name="quantity" id="qty-input"
+        value="1" min="1" aria-label="Quantidade"
+        class="w-12 h-11 text-center text-base font-semibold border-0 outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+      >
+      <button type="button" id="qty-plus" aria-label="Aumentar"
+        class="w-11 h-11 flex items-center justify-center text-xl font-light hover:bg-gray-100 transition-colors select-none">+</button>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-3">
+    <button
+      id="add-to-cart-btn"
+      type="submit"
+      class="w-full py-4 bg-black text-white text-base font-bold rounded-xl cursor-pointer transition-all duration-150 border-2 border-white hover:border-black active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed"
+      {% unless current_variant.available %}disabled{% endunless %}
+    >
+      <span id="atc-text">
+        {% if current_variant.available %}Adicionar ao carrinho{% else %}Esgotado{% endif %}
+      </span>
+    </button>
+
+    {% if section.settings.show_buy_now %}
+      <a
+        href="/checkout?variant={{ current_variant.id }}&quantity=1"
+        id="buy-now-btn"
+        class="w-full hidden py-4 border-2 border-black text-black text-base font-bold rounded-xl text-center transition-all duration-150 hover:bg-gray-50 active:scale-[0.98]"
+      >
+        Comprar agora
+      </a>
+    {% endif %}
+  </div>
+
+{% endform %}

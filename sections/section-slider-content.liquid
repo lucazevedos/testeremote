@@ -1,0 +1,227 @@
+<!-- sections/section-slider-content.liquid -->
+{% assign section_id = 'slider-content-' | append: section.id %}
+
+{% if section.settings.enable_custom_margins_paddings %}
+  {% assign custom_padding_top = section.settings.custom_padding_top %}
+  {% assign custom_padding_bottom = section.settings.custom_padding_bottom %}
+{% else %}
+  {% assign custom_padding_top = 40 %}
+  {% assign custom_padding_bottom = 40 %}
+{% endif %}
+
+<section
+  id="{{ section_id }}"
+  class="{{ section_id }} splide max-w-360 mx-auto px-3 md:px-0"
+  style="padding-top: {{ custom_padding_top }}px; padding-bottom: {{ custom_padding_bottom }}px;"
+>
+  {% if section.settings.title != blank %}
+    <h2 class="text-2xl font-semibold text-center font-b2c-heading mb-6 md:text-3xl">
+      {{ section.settings.title }}
+    </h2>
+  {% endif %}
+
+  <div class="splide__track">
+    <div class="splide__list items-stretch">
+      {% for block in section.blocks %}
+
+        {% if block.type == 'product' %}
+          {% assign product = block.settings.product %}
+          <div class="splide__slide h-auto flex flex-col" {{ block.shopify_attributes }}>
+            {% render 'product-card', product: product %}
+          </div>
+
+        {% elsif block.type == 'collection' %}
+          {% assign col = block.settings.collection %}
+          {% assign col_image = block.settings.collection_image | default: col.image %}
+          <div class="splide__slide" {{ block.shopify_attributes }}>
+            <a href="{{ col.url }}" class="relative flex flex-col h-full items-center justify-center overflow-hidden group aspect-square w-full rounded-lg">
+              {% if col_image %}
+                <img
+                  src="{{ col_image | image_url: width: 600 }}"
+                  width="{{ col_image.width }}"
+                  height="{{ col_image.height }}"
+                  alt="{{ col_image.alt | default: col.title }}"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="{{ section.settings.loading_images }}"
+                >
+              {% else %}
+                <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                  <span class="text-gray-400 text-sm">{{ col.title }}</span>
+                </div>
+              {% endif %}
+              <span class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-5 py-2 rounded-full text-sm font-semibold opacity-95 text-ybr-button-text bg-ybr-button-background transition-all duration-300 group-hover:bg-ybr-button-background-hover group-hover:opacity-100">
+                {{ col.title }}
+              </span>
+            </a>
+          </div>
+        {% endif %}
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var splide = new Splide('#{{ section_id }}', {
+      type: 'loop',
+      perPage: {{ section.settings.per_page_desktop }},
+      perMove: 1,
+      gap: '20px',
+      pagination: {{ section.settings.show_pagination }},
+      arrows: {{ section.settings.show_arrows }},
+      autoplay: {{ section.settings.autoplay }},
+      interval: ({{ section.settings.autoplay_interval }}) * 10,
+      speed: 600,
+      breakpoints: {
+        768: {
+          perPage: {{ section.settings.per_page_mobile }},
+          gap: '12px',
+          padding: {right: '60px' },
+        },
+      },
+    });
+    splide.mount();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Slider de Conteúdo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título da seção",
+      "default": "Nossos destaques"
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "range",
+      "id": "per_page_desktop",
+      "label": "Itens por página (desktop)",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "per_page_mobile",
+      "label": "Itens por página (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Mostrar setas de navegação",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Mostrar paginação (bolinhas)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "label": "Intervalo do autoplay",
+      "min": 200,
+      "max": 1000,
+      "step": 200,
+      "default": 400
+    },
+    {
+      "type": "header",
+      "content": "Espaçamento"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_margins_paddings",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "custom_padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding superior",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "custom_padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding inferior",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Imagens"
+    },
+    {
+      "type": "select",
+      "id": "loading_images",
+      "label": "Prioridade de carregamento",
+      "default": "lazy",
+      "options": [
+        { "value": "lazy", "label": "Lazy" },
+        { "value": "eager", "label": "Eager" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Produto",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produto"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "Coleção",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Coleção"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "Imagem personalizada (opcional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slider de Conteúdo"
+    }
+  ]
+}
+{% endschema %}

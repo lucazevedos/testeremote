@@ -14,7 +14,6 @@
           <span>{{ section.settings.welcome_message_logged }}, {{ customer.last_name }}</span>
         {% endif %}
       {% else %}
-        <span>{{ section.settings.welcome_message_login }}</span>
         {% render 'atom-account-icon' with class: 'class="fill-current group-hover/account:fill-current"' %}
       {% endif %}
     </button>
@@ -44,12 +43,11 @@
     </div>
   </div>
 
-  <button aria-label="Search" id="search-icon" class="group text-lg text-ybr-text-color hover:text-ybr-text-color-hover flex lg:hidden">
+  <button aria-label="Search" id="search-icon" class="group cursor-pointer text-lg text-ybr-text-color hover:text-ybr-text-color-hover flex">
     {% render 'atom-search-icon' with class: 'class="fill-current group-hover:fill-current"' %}
   </button>
 
-  <button aria-label="Cart Icon" id="header-cart-icon" class="group gap-1  text-sm items-center text-ybr-text-color hover:text-ybr-text-color-hover flex h-5 relative">
-    <span class="hidden lg:block">Carrinho</span>
+  <button aria-label="Cart Icon" id="header-cart-icon" class="group gap-1 cursor-pointer text-sm items-center text-ybr-text-color hover:text-ybr-text-color-hover flex h-5 relative">
     <span class="relative">
       {% render 'atom-bag-icon' with class: 'class="fill-current group-hover:fill-current"' %}
       <span 

@@ -9,7 +9,6 @@
     {% # Inlined CSS Variables %}
     {% render 'fonts' %}
     {% render 'css-variables' %}
-    {%- render 'lazyload-head' -%}
 
     {% # Load and preload the base CSS %}
     <link rel="stylesheet" href="{{ 'base.css' | asset_url }}">
@@ -59,7 +58,5 @@
     {% endif %}
     <script defer src="{{ 'jquery.min.js' | asset_url }}"></script>
     <script defer src="{{ 'global-scripts.js' | asset_url }}"></script>
-    <script src="{{ 'wnw-optimization.js' | asset_url }}" defer></script>
   </body>
-  {%- render 'lazyload-body' -%}
 </html>

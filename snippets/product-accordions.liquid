@@ -1,0 +1,45 @@
+{% comment %}
+  Accordions de informação do produto.
+  Aba 1: descrição do produto (sempre visível).
+  Abas 2 e 3: configuráveis no editor (tab_N_title + tab_N_content).
+  Parâmetros: product
+{% endcomment %}
+
+<div class="mt-14 max-w-2xl">
+
+  <div class="border-t border-gray-200">
+    <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left">
+      <span class="font-semibold text-base">Descrição</span>
+      <span class="accordion-icon text-xl leading-none transition-transform duration-200">+</span>
+    </button>
+    <div class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed">
+      {{ product.description }}
+    </div>
+  </div>
+
+  {% if section.settings.tab_2_title != blank %}
+    <div class="border-t border-gray-200">
+      <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left">
+        <span class="font-semibold text-base">{{ section.settings.tab_2_title }}</span>
+        <span class="accordion-icon text-xl leading-none transition-transform duration-200">+</span>
+      </button>
+      <div class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed">
+        {{ section.settings.tab_2_content }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if section.settings.tab_3_title != blank %}
+    <div class="border-t border-gray-200">
+      <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left">
+        <span class="font-semibold text-base">{{ section.settings.tab_3_title }}</span>
+        <span class="accordion-icon text-xl leading-none transition-transform duration-200">+</span>
+      </button>
+      <div class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed">
+        {{ section.settings.tab_3_content }}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="border-b border-gray-200"></div>
+</div>

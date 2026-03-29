@@ -1,0 +1,21 @@
+{% comment %}
+  Selos de confiança do produto.
+  Usa configurações da seção: show_trust_badges, badge_N_icon, badge_N_text.
+{% endcomment %}
+
+{% if section.settings.show_trust_badges %}
+  <div class="grid grid-cols-3 gap-2 mt-1">
+    <div class="flex flex-col items-center gap-1 text-center p-3 bg-gray-50 rounded-xl">
+      <span class="text-xl">{{ section.settings.badge_1_icon }}</span>
+      <span class="text-xs text-gray-600 font-medium leading-tight">{{ section.settings.badge_1_text }}</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-center p-3 bg-gray-50 rounded-xl">
+      <span class="text-xl">{{ section.settings.badge_2_icon }}</span>
+      <span class="text-xs text-gray-600 font-medium leading-tight">{{ section.settings.badge_2_text }}</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-center p-3 bg-gray-50 rounded-xl">
+      <span class="text-xl">{{ section.settings.badge_3_icon }}</span>
+      <span class="text-xs text-gray-600 font-medium leading-tight">{{ section.settings.badge_3_text }}</span>
+    </div>
+  </div>
+{% endif %}

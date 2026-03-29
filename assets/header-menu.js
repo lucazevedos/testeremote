@@ -133,13 +133,7 @@ const toggleMobileSearch = () => {
 };
 
 const toggleSearch = () => {
-    const isMobile = window.innerWidth < 1024;
-    
-    if (isMobile) {
-        toggleMobileSearch();
-    } else {
-        searchElements.input.focus();
-    }
+    toggleMobileSearch();
 };
 
 const validateAndSubmitSearch = (event) => {

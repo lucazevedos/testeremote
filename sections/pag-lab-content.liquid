@@ -117,66 +117,64 @@
                 <div class="content-text">{{ block.settings.content }}</div>
             </div>
             <div class="page-lab-images-mobile">
-                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+                <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title }}" loading="lazy" decoding="async">
             </div>
         </div>
     {% endfor %}
     </div>
     <div class="page-lab-image">
         {% for block in section.blocks %}
-            <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.title }}">
+            <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.title }}" loading="lazy" decoding="async">
         {% endfor %}
     </div>
 </div>
 <script>
-    document.addEventListener('scroll', () => {
+    (function () {
         const images = document.querySelectorAll('.page-lab-image img');
         const texts = document.querySelectorAll('.page-lab-content');
-        const scrollPosition = window.scrollY + window.innerHeight / 100;
-    
-        texts.forEach((text, index) => {
-            const rect = text.getBoundingClientRect();
-            const textTop = rect.top + window.scrollY; 
-            const textBottom = textTop + text.offsetHeight; 
-    
-            if (index === 0) {
-                
-                if (scrollPosition >= textTop - window.innerHeight / 2 && scrollPosition <= textBottom) {
-                    text.classList.add('visible');
-                    if (images[index]) {
-                        images[index].classList.add('active');
-                    }
+        const labImageContainer = document.querySelector('.page-lab-image');
+
+        if (!images.length || !texts.length) return;
+
+        let ticking = false;
+
+        function updateLabSection() {
+            const scrollPosition = window.scrollY + window.innerHeight / 100;
+
+            texts.forEach((text, index) => {
+                const rect = text.getBoundingClientRect();
+                const textTop = rect.top + window.scrollY;
+                const textBottom = textTop + text.offsetHeight;
+                let isActive = false;
+
+                if (index === 0) {
+                    isActive = scrollPosition >= textTop - window.innerHeight / 2 && scrollPosition <= textBottom;
                 } else {
-                    text.classList.remove('visible');
-                    if (images[index]) {
-                        images[index].classList.remove('active');
+                    const prevText = texts[index - 1];
+                    const prevRect = prevText.getBoundingClientRect();
+                    const prevMiddle = prevRect.top + window.scrollY + prevText.offsetHeight / 2;
+                    isActive = scrollPosition >= prevMiddle && scrollPosition <= textBottom;
+                }
+
+                text.classList.toggle('visible', isActive);
+                if (images[index]) {
+                    images[index].classList.toggle('active', isActive);
+                    if (isActive && labImageContainer) {
+                        labImageContainer.style.height = `${images[index].offsetHeight}px`;
                     }
                 }
-                document.querySelector('.page-lab-image').style.height = `${images[index].offsetHeight}px`;
-            } else {
-     
-                const prevText = texts[index - 1];
-                const prevRect = prevText.getBoundingClientRect();
-                const prevMiddle = (prevRect.top + window.scrollY + prevText.offsetHeight / 2);
-    
-                if (scrollPosition >= prevMiddle && scrollPosition <= textBottom) {
-                    text.classList.add('visible');
-                    if (images[index]) {
-                        images[index].classList.add('active');
-                    }
-                } else {
-                    text.classList.remove('visible');
-                    if (images[index]) {
-                        images[index].classList.remove('active');
-                    }
-                }
-                document.querySelector('.page-lab-image').style.height = `${images[index].offsetHeight}px`;
+            });
+
+            ticking = false;
+        }
+
+        document.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateLabSection);
+                ticking = true;
             }
-        });
-    });
-    
-    
-    
+        }, { passive: true });
+    })();
 </script>
 
 {% schema %}

@@ -187,8 +187,8 @@
                 alt="{{ block.settings.image_desktop.alt | default: 'Imagem do banner' | escape }}"
                 class="slide-img"
                 role="img"
-                loading="lazy"
-                fetchpriority="high"
+                {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                decoding="async"
               >
             </picture>
 

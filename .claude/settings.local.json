@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(ls D:/SHOPIFY/shopify-theme/assets/*.js)"
+      "Bash(ls D:/SHOPIFY/shopify-theme/assets/*.js)",
+      "Bash(wc -c /d/SHOPIFY/shopify-theme/assets/*.css /d/SHOPIFY/shopify-theme/assets/*.js)",
+      "Bash(grep -rn \"loading=\" /d/SHOPIFY/shopify-theme/sections/*.liquid)",
+      "Bash(grep:*)",
+      "Bash(wc:*)"
     ]
   }
 }

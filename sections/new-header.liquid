@@ -5,7 +5,7 @@
 
 
       
-        <img class="w-full" src="{{ section.settings.image_logo | image_url }}" width="84" height="48" alt="{{section.settings.image_logo.alt}}">
+        <img class="w-full" src="{{ section.settings.image_logo | image_url }}" width="84" height="48" alt="{{section.settings.image_logo.alt}}" loading="eager" fetchpriority="high" decoding="sync">
       </a>
     {% endif %}
 

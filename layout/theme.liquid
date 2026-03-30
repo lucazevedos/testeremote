@@ -19,8 +19,9 @@
     {% render 'css-variables' %}
 
     {% # Load and preload the base CSS %}
-    <link rel="stylesheet" href="{{ 'base.css' | asset_url }}">
+    <style>{{ 'base.css' | inline_asset_content }}</style>
     <link rel="preload" href="{{ 'tailwind.output.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}

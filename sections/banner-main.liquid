@@ -1,274 +1,219 @@
+{%- liquid
+  assign first_block = section.blocks | first
+  assign has_first_image = false
+  if first_block and first_block.settings.type_banner != 'video' and first_block.settings.image_desktop != blank
+    assign has_first_image = true
+  endif
+-%}
+
+{%- comment -%} ── Preload LCP: first slide image ── {%- endcomment -%}
+{%- if has_first_image -%}
+  {%- assign lcp_desktop = first_block.settings.image_desktop -%}
+  {%- assign lcp_mobile = first_block.settings.image_mobile | default: lcp_desktop -%}
+  <link
+    rel="preload"
+    as="image"
+    imagesrcset="
+      {{ lcp_desktop | image_url: width: 800 }} 800w,
+      {{ lcp_desktop | image_url: width: 1200 }} 1200w,
+      {{ lcp_desktop | image_url: width: 1920 }} 1920w
+    "
+    imagesizes="100vw"
+    media="(min-width: 768px)"
+    fetchpriority="high"
+  >
+  <link
+    rel="preload"
+    as="image"
+    imagesrcset="
+      {{ lcp_mobile | image_url: width: 400 }} 400w,
+      {{ lcp_mobile | image_url: width: 600 }} 600w,
+      {{ lcp_mobile | image_url: width: 750 }} 750w
+    "
+    imagesizes="100vw"
+    media="(max-width: 767px)"
+    fetchpriority="high"
+  >
+{%- endif -%}
+
+{%- comment -%} ── Critical CSS (minimal, inline for first paint) ── {%- endcomment -%}
 <style>
-  .main-content{
-    max-width: 100%!important;
-    width: 100%!important;
-    padding: 0!important;
-  }
-  .slide-container {
+  .banner-home { position: relative; width: 100%; }
+  .banner-home .splide__track,
+  .banner-home .splide__list { height: 100%; }
+
+  .banner-slide {
     position: relative;
     width: 100%;
-    height: 600px;
+    height: clamp(400px, 50vw, 600px);
+    overflow: hidden;
   }
-
-  .slide-link {
+  .banner-slide__media {
     position: absolute;
     inset: 0;
-    z-index: 10;
   }
-
-  .slide-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-  }
-
-  .slide-picture {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-  .slide-img {
+  .banner-slide__media img,
+  .banner-slide__media video {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-
-  .slide-content {
+  .banner-slide__content {
     position: absolute;
     inset: 0;
-    z-index: 20;
+    z-index: 2;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: left;
     padding: 20px 20px 60px 60px;
-    width: 100%;
-    font-family: Montserrat, sans-serif;
   }
-  .box-content {
-    width: 60%;
-  }
-  .slide-title {
-    font-size: min(calc(48px + (72 - 48) * ((100vw - 768px) / (1440 - 768))), 72px) !important;
+  .banner-slide__box { width: 60%; }
+  .banner-slide__title {
+    font-size: clamp(36px, 5vw, 72px);
     line-height: 1.2;
     font-weight: 700;
-    color: white;
-    margin-bottom: 0;
+    color: #fff;
+    margin: 0;
   }
-  .text-black .slide-title,
-  .text-black .slide-subtitle * {
-    color: #000;
-  }
-  .rounded-full .molecule-button {
-    border-radius: 9999px!important;
-  }
-  .slide-subtitle * {
-    width: 100%;
-    height: 100%;
-    font-size: min(calc(18px + (26 - 18) * ((100vw - 768px) / (1440 - 768))), 26px) !important;
+  .banner-slide__subtitle * {
+    font-size: clamp(16px, 2vw, 26px);
     font-weight: 400;
-    color: white;
+    color: #fff;
     margin-top: 0.5rem;
   }
-  .banner-button {
+  .banner-slide--text-dark .banner-slide__title,
+  .banner-slide--text-dark .banner-slide__subtitle * { color: #000; }
+
+  .banner-slide .banner-button {
     margin-top: 1.25rem;
-    background-color: white;
-    color: black;
-    font-weight: 500;
+    display: inline-block;
     padding: 0.75rem 1.5rem;
     border-radius: 0.375rem;
-    transition: all 0.3s ease;
-    display: inline-block;
+    font-weight: 500;
     text-decoration: none;
+    transition: opacity 0.3s ease;
   }
-  .banner-button:hover {
-    background-color: #e5e5e5;
-  }
-  .banner-arrows {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 30;
-    display: flex;
-    gap: 1.5rem;
-  }
+  .banner-slide .banner-button:hover { opacity: 0.85; }
 
-  .arrow-btn {
-    background: white;
-    border-radius: 9999px;
-    padding: 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    transition: background 0.3s ease;
-  }
-  .arrow-btn:hover {
-    background: #e5e5e5;
-  }
   @media (max-width: 767px) {
-    .slide-content {
-      width: 100%;
+    .banner-slide__content {
       padding: 20px;
       text-align: center;
       justify-content: center;
+      align-items: center;
     }
-    .box-content {
-      width: 100%;  
-    }
-    .slide-title {
-      font-size: 36px !important;
-    }
-    .slide-subtitle * {
-      font-size: 18px !important;
-      height: auto;
-      width: 100%;
-    }
+    .banner-slide__box { width: 100%; }
   }
 </style>
 
-{% assign count = 0 %}
-<section class="banner-home splide {{ section.settings.custom_class }}">
+<section class="banner-home splide {{ section.settings.custom_class }}" aria-label="Banner principal">
   <div class="splide__track">
     <div class="splide__list">
-      {% for block in section.blocks %}
-        {% assign count = count | plus: 1 %}
-        <div class="slide-container splide__slide">
-          {% if block.settings.type_banner == 'video' and block.settings.banner_video != blank %}
-            <video class="slide-video" autoplay loop muted playsinline>
-              {% for item in block.settings.banner_video.sources %}
-                {% if item.mime_type contains 'video' %}
-                  <source src="{{ item.url }}" type="{{ item.mime_type }}">
-                {% endif %}
-              {% endfor %}
-            </video>
-          {% else %}
-            <picture class="slide-picture">
-              {% assign default_image = block.settings.image_desktop %}
-              {% assign desktop_widths = '1920,1500,1200,1000,800' | split: ',' %}
-              {% assign mobile_widths = '750,600,500,400' | split: ',' %}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign is_video = false
+          if block.settings.type_banner == 'video' and block.settings.banner_video != blank
+            assign is_video = true
+          endif
+        -%}
 
-              <!-- Image Desktop -->
-              <source
-                media="(min-width: 768px)"
-                srcset="
-                  {%- for desktop_width in desktop_widths -%}
-                    {{ default_image | image_url: width: desktop_width }} {{ desktop_width }}w,
-                  {%- endfor -%}
-                "
-                sizes="(min-width: 1200px) 80vw, (min-width: 768px) 100vw"
-                type="image/webp"
+        <div class="banner-slide splide__slide {{ block.settings.custom_class }}" {{ block.shopify_attributes }}>
+
+          {%- comment -%} ── Media: image or video ── {%- endcomment -%}
+          <div class="banner-slide__media">
+            {%- if is_video -%}
+              <video
+                {% if forloop.first %}autoplay{% else %}data-autoplay{% endif %}
+                loop muted playsinline
+                preload="{% if forloop.first %}metadata{% else %}none{% endif %}"
               >
+                {%- for source in block.settings.banner_video.sources -%}
+                  {%- if source.mime_type contains 'video' -%}
+                    <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                  {%- endif -%}
+                {%- endfor -%}
+              </video>
+            {%- else -%}
+              {%- assign img_desktop = block.settings.image_desktop -%}
+              {%- assign img_mobile = block.settings.image_mobile | default: img_desktop -%}
 
-              {% if block.settings.image_mobile != blank %}
-                {% assign default_image = block.settings.image_mobile %}
+              <picture>
+                {%- if img_mobile != img_desktop -%}
+                  <source
+                    media="(max-width: 767px)"
+                    srcset="
+                      {{ img_mobile | image_url: width: 400 }} 400w,
+                      {{ img_mobile | image_url: width: 600 }} 600w,
+                      {{ img_mobile | image_url: width: 750 }} 750w
+                    "
+                    sizes="100vw"
+                  >
+                {%- endif -%}
                 <source
-                  media="(max-width: 767px)"
+                  media="(min-width: 768px)"
                   srcset="
-                    {%- for mobile_width in mobile_widths -%}
-                      {{ default_image | image_url: width: mobile_width }} {{ mobile_width }}w,
-                    {%- endfor -%}
+                    {{ img_desktop | image_url: width: 800 }} 800w,
+                    {{ img_desktop | image_url: width: 1200 }} 1200w,
+                    {{ img_desktop | image_url: width: 1500 }} 1500w,
+                    {{ img_desktop | image_url: width: 1920 }} 1920w
                   "
-                  sizes="(max-width: 767px) 100vw"
-                  type="image/webp"
+                  sizes="100vw"
                 >
-              {% endif %}
+                <img
+                  src="{{ img_desktop | image_url: width: 1500 }}"
+                  alt="{{ img_desktop.alt | default: block.settings.heading | escape }}"
+                  width="{{ img_desktop.width | default: 1920 }}"
+                  height="{{ img_desktop.height | default: 600 }}"
+                  {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
+                >
+              </picture>
+            {%- endif -%}
+          </div>
 
-              <img
-                width="{{ block.settings.image_desktop.width | default: '1920' }}"
-                height="600"
-                src="{{ block.settings.image_desktop | image_url }}"
-                alt="{{ block.settings.image_desktop.alt | default: 'Imagem do banner' | escape }}"
-                class="slide-img"
-                role="img"
-                {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
-                decoding="async"
-              >
-            </picture>
+          {%- comment -%} ── Content overlay ── {%- endcomment -%}
+          {%- if block.settings.heading != blank or block.settings.subheading != blank or block.settings.button_text != blank -%}
+            <div
+              class="banner-slide__content"
+              style="align-items: {{ block.settings.position_text_content | default: 'center' }};"
+            >
+              <div class="banner-slide__box" style="text-align: {{ block.settings.text_align | default: 'center' }};">
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="banner-slide__title">{{ block.settings.heading }}</h2>
+                {%- endif -%}
 
-            <!-- Conteúdo do Banner -->
-            <div class="slide-content" style="align-items: {{ block.settings.position_text_content }};">
-              <div class="box-content" style="text-align: {{ block.settings.text_align }};">
-              <h2 class="slide-title">
-                {{ block.settings.heading }}
-              </h2>
-              <div class="slide-subtitle">
-                {{ block.settings.subheading }}
-              </div>
-              {% if block.settings.button_text != blank and block.settings.type_button == 'button' %}
-                {%
-                  render 'molecule-button',
-                  link: ,
-                  title: block.settings.button_text,
-                  color: block.settings.color_text,
-                  background: block.settings.background_color,
-                  classes: 'banner-button',
-                  type: block.settings.type_button
-                %}
-              {% elsif block.settings.link != blank and block.settings.type_button == 'link' %}
-                {%
-                  render 'molecule-button',
-                  link: block.settings.link,
-                  title: block.settings.button_text,
-                  color: block.settings.color_text,
-                  background: block.settings.background_color,
-                  classes: 'banner-button',
-                  type: block.settings.type_button
-                %}
-              {% elsif block.settings.type_button == 'anchor' %}
-                {%
-                  render 'molecule-button',
-                  link: block.settings.link,
-                  title: block.settings.button_text,
-                  color: block.settings.color_text,
-                  background: block.settings.background_color,
-                  classes: 'banner-button',
-                  type: block.settings.type_button,
-                  no_target: true
-                %}
-              {% endif %}
+                {%- if block.settings.subheading != blank -%}
+                  <div class="banner-slide__subtitle">{{ block.settings.subheading }}</div>
+                {%- endif -%}
+
+                {%- if block.settings.button_text != blank and block.settings.link != blank -%}
+                  {%- render 'molecule-button',
+                    link: block.settings.link,
+                    title: block.settings.button_text,
+                    color: block.settings.color_text,
+                    background: block.settings.background_color,
+                    classes: 'banner-button',
+                    type: block.settings.type_button,
+                    no_target: block.settings.type_button == 'anchor'
+                  -%}
+                {%- endif -%}
               </div>
             </div>
-          {% endif %}
+          {%- endif -%}
+
         </div>
-      {% endfor %}
+      {%- endfor -%}
     </div>
-  </div>
-  <div class="splide__arrows splide__arrows--ltr banner-arrows">
-    <button
-      class="splide__arrow splide__arrow--prev arrow-btn arrow-prev"
-      type="button"
-      aria-label="Previous slide"
-      aria-controls="splide01-track"
-    >
-      <svg width="15" height="25" viewBox="0 0 15 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0.880118 13.456L11.4848 24.3586C11.7301 24.611 12.0575 24.75 12.4066 24.75C12.7558 24.75 13.0832 24.611 13.3285 24.3586L14.1094 23.5559C14.6176 23.0328 14.6176 22.1827 14.1094 21.6604L5.20438 12.5051L14.1193 3.33957C14.3646 3.0872 14.5 2.75077 14.5 2.39204C14.5 2.03291 14.3646 1.69648 14.1193 1.44392L13.3383 0.641399C13.0929 0.389031 12.7656 0.25 12.4165 0.25C12.0674 0.25 11.74 0.389031 11.4947 0.6414L0.880118 11.554C0.634263 11.8071 0.499227 12.1452 0.500002 12.5045C0.499227 12.8652 0.634263 13.203 0.880118 13.456Z" fill="#71717A" />
-      </svg>
-    </button>
-    <button
-      class="splide__arrow splide__arrow--next arrow-btn arrow-next"
-      type="button"
-      aria-label="Next slide"
-      aria-controls="splide01-track"
-    >
-      <svg width="15" height="25" viewBox="0 0 15 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14.1199 13.456L3.51517 24.3586C3.26989 24.611 2.94247 24.75 2.59335 24.75C2.24424 24.75 1.91682 24.611 1.67154 24.3586L0.890579 23.5559C0.3824 23.0328 0.382401 22.1827 0.890579 21.6604L9.79562 12.5051L0.8807 3.33957C0.635426 3.0872 0.500002 2.75077 0.500002 2.39204C0.500002 2.03291 0.635426 1.69648 0.8807 1.44392L1.66166 0.641399C1.90713 0.389031 2.23436 0.25 2.58348 0.25C2.93259 0.25 3.26001 0.389031 3.50529 0.6414L14.1199 11.554C14.3657 11.8071 14.5008 12.1452 14.5 12.5045C14.5008 12.8652 14.3657 13.203 14.1199 13.456Z" fill="#71717A" />
-      </svg>
-    </button>
   </div>
 </section>
 
+{%- comment -%} ── JS: deferred init after first paint ── {%- endcomment -%}
+{%- if section.blocks.size > 1 -%}
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const splide = document.querySelectorAll('.splide.banner-home');
-    for (var i = 0; i < splide.length; i++) {
-      new Splide(splide[i], {
+  (function () {
+    function initBannerSlider() {
+      var el = document.querySelector('.banner-home.splide');
+      if (!el || typeof Splide === 'undefined') return;
+
+      var slider = new Splide(el, {
         type: 'loop',
         perPage: 1,
         autoplay: true,
@@ -276,10 +221,35 @@
         speed: 800,
         pagination: false,
         arrows: false,
-      }).mount();
+        lazyLoad: false,
+      });
+
+      slider.on('moved', function (newIndex, prevIndex) {
+        var slides = el.querySelectorAll('.splide__slide');
+        var next = slides[newIndex];
+        if (!next) return;
+        var video = next.querySelector('video[data-autoplay]');
+        if (video) {
+          video.play().catch(function () {});
+        }
+        var prev = slides[prevIndex];
+        if (prev) {
+          var prevVideo = prev.querySelector('video');
+          if (prevVideo) prevVideo.pause();
+        }
+      });
+
+      slider.mount();
     }
-  });
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(initBannerSlider, { timeout: 2000 });
+    } else {
+      window.addEventListener('load', initBannerSlider);
+    }
+  })();
 </script>
+{%- endif -%}
 
 {% schema %}
 {

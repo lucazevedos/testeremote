@@ -1,169 +1,226 @@
 {%- liquid
+  comment
+    ════════════════════════════════════════════════════════════════════
+    Banner Principal — LCP-first architecture
+    ────────────────────────────────────────────────────────────────────
+    1. First slide paints with ZERO JavaScript — pure HTML/CSS
+    2. <link rel="preload"> for the LCP image (desktop + mobile)
+    3. Splide mounts only after first paint via requestIdleCallback
+    4. Videos on non-active slides use preload="none"
+    5. Minimal critical CSS inline — no external stylesheet dependency
+    ════════════════════════════════════════════════════════════════════
+  endcomment
+
   assign first_block = section.blocks | first
-  assign has_first_image = false
-  if first_block and first_block.settings.type_banner != 'video' and first_block.settings.image_desktop != blank
-    assign has_first_image = true
+  assign slide_count = section.blocks.size
+  assign has_multiple = false
+  if slide_count > 1
+    assign has_multiple = true
   endif
 -%}
 
-{%- comment -%} ── Preload LCP: first slide image ── {%- endcomment -%}
-{%- if has_first_image -%}
-  {%- assign lcp_desktop = first_block.settings.image_desktop -%}
-  {%- assign lcp_mobile = first_block.settings.image_mobile | default: lcp_desktop -%}
+{%- comment -%} ═══ 1. PRELOAD LCP IMAGE ═══ {%- endcomment -%}
+{%- if first_block.settings.type_banner != 'video' and first_block.settings.image_desktop != blank -%}
+  {%- assign lcp_img = first_block.settings.image_desktop -%}
+  {%- assign lcp_mob = first_block.settings.image_mobile | default: lcp_img -%}
   <link
     rel="preload"
     as="image"
-    imagesrcset="
-      {{ lcp_desktop | image_url: width: 800 }} 800w,
-      {{ lcp_desktop | image_url: width: 1200 }} 1200w,
-      {{ lcp_desktop | image_url: width: 1920 }} 1920w
-    "
+    imagesrcset="{{ lcp_img | image_url: width: 800 }} 800w, {{ lcp_img | image_url: width: 1200 }} 1200w, {{ lcp_img | image_url: width: 1920 }} 1920w"
     imagesizes="100vw"
     media="(min-width: 768px)"
     fetchpriority="high"
   >
-  <link
-    rel="preload"
-    as="image"
-    imagesrcset="
-      {{ lcp_mobile | image_url: width: 400 }} 400w,
-      {{ lcp_mobile | image_url: width: 600 }} 600w,
-      {{ lcp_mobile | image_url: width: 750 }} 750w
-    "
-    imagesizes="100vw"
-    media="(max-width: 767px)"
-    fetchpriority="high"
-  >
+  {%- if lcp_mob != lcp_img -%}
+    <link
+      rel="preload"
+      as="image"
+      imagesrcset="{{ lcp_mob | image_url: width: 400 }} 400w, {{ lcp_mob | image_url: width: 600 }} 600w, {{ lcp_mob | image_url: width: 750 }} 750w"
+      imagesizes="100vw"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    >
+  {%- endif -%}
 {%- endif -%}
 
-{%- comment -%} ── Critical CSS (minimal, inline for first paint) ── {%- endcomment -%}
+{%- comment -%} ═══ 2. CRITICAL CSS — only what the first paint needs ═══ {%- endcomment -%}
 <style>
-  .banner-home { position: relative; width: 100%; }
-  .banner-home .splide__track,
-  .banner-home .splide__list { height: 100%; }
-
-  .banner-slide {
+  .hero-banner {
     position: relative;
     width: 100%;
-    height: clamp(400px, 50vw, 600px);
     overflow: hidden;
+    contain: layout style;
   }
-  .banner-slide__media {
+  .hero-banner,
+  .hero-banner .splide__track,
+  .hero-banner .splide__list,
+  .hero-banner .splide__slide {
+    height: auto;
+  }
+
+  /* ── Slide ── */
+  .hero-slide {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 6;
+  }
+  @media (max-width: 767px) {
+    .hero-slide { aspect-ratio: 3 / 4; }
+  }
+
+  /* ── Media layer ── */
+  .hero-slide__media {
     position: absolute;
     inset: 0;
+    z-index: 0;
   }
-  .banner-slide__media img,
-  .banner-slide__media video {
+  .hero-slide__media img,
+  .hero-slide__media video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .banner-slide__content {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
+
+  /* ── Content overlay ── */
+  .hero-slide__content {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    padding: 20px 20px 60px 60px;
+    height: 100%;
+    padding: clamp(24px, 4vw, 60px);
   }
-  .banner-slide__box { width: 60%; }
-  .banner-slide__title {
-    font-size: clamp(36px, 5vw, 72px);
-    line-height: 1.2;
+  .hero-slide__inner {
+    max-width: 640px;
+  }
+  .hero-slide__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(28px, 5vw, 72px);
     font-weight: 700;
-    color: #fff;
+    line-height: 1.15;
     margin: 0;
   }
-  .banner-slide__subtitle * {
-    font-size: clamp(16px, 2vw, 26px);
-    font-weight: 400;
-    color: #fff;
-    margin-top: 0.5rem;
+  .hero-slide__subtitle {
+    font-size: clamp(14px, 1.8vw, 24px);
+    line-height: 1.5;
+    margin-top: 0.75rem;
   }
-  .banner-slide--text-dark .banner-slide__title,
-  .banner-slide--text-dark .banner-slide__subtitle * { color: #000; }
-
-  .banner-slide .banner-button {
-    margin-top: 1.25rem;
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.375rem;
-    font-weight: 500;
+  .hero-slide__subtitle * {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+  }
+  .hero-slide__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.875rem 2rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-body-family);
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: 600;
     text-decoration: none;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.2s ease;
   }
-  .banner-slide .banner-button:hover { opacity: 0.85; }
+  .hero-slide__cta:hover {
+    opacity: 0.85;
+  }
 
-  @media (max-width: 767px) {
-    .banner-slide__content {
-      padding: 20px;
-      text-align: center;
-      justify-content: center;
-      align-items: center;
-    }
-    .banner-slide__box { width: 100%; }
+  /* ── Alignment helpers ── */
+  .hero-slide--align-left .hero-slide__content { align-items: flex-start; }
+  .hero-slide--align-center .hero-slide__content { align-items: center; }
+  .hero-slide--align-center .hero-slide__inner { text-align: center; }
+  .hero-slide--align-right .hero-slide__content { align-items: flex-end; }
+  .hero-slide--align-right .hero-slide__inner { text-align: right; }
+
+  .hero-slide--valign-start .hero-slide__content { justify-content: flex-start; }
+  .hero-slide--valign-center .hero-slide__content { justify-content: center; }
+  .hero-slide--valign-end .hero-slide__content { justify-content: flex-end; }
+
+  /* ── Before Splide mounts: hide non-first slides to prevent CLS ── */
+  .hero-banner:not(.is-mounted) .splide__slide:not(:first-child) {
+    display: none;
   }
 </style>
 
-<section class="banner-home splide {{ section.settings.custom_class }}" aria-label="Banner principal">
-  <div class="splide__track">
-    <div class="splide__list">
+{%- comment -%} ═══ 3. HTML ═══ {%- endcomment -%}
+<section
+  class="hero-banner {% if has_multiple %}splide{% endif %} {{ section.settings.custom_class }}"
+  aria-label="{{ section.settings.aria_label | default: 'Banner principal' }}"
+>
+  <div class="{% if has_multiple %}splide__track{% endif %}">
+    <div class="{% if has_multiple %}splide__list{% endif %}">
+
       {%- for block in section.blocks -%}
         {%- liquid
+          assign is_first = forloop.first
           assign is_video = false
           if block.settings.type_banner == 'video' and block.settings.banner_video != blank
             assign is_video = true
           endif
+
+          assign align_class = 'hero-slide--align-center'
+          case block.settings.text_align
+            when 'left'
+              assign align_class = 'hero-slide--align-left'
+            when 'right'
+              assign align_class = 'hero-slide--align-right'
+          endcase
+
+          assign valign_class = 'hero-slide--valign-center'
+          case block.settings.position_text_content
+            when 'flex-start'
+              assign valign_class = 'hero-slide--valign-start'
+            when 'flex-end'
+              assign valign_class = 'hero-slide--valign-end'
+          endcase
         -%}
 
-        <div class="banner-slide splide__slide {{ block.settings.custom_class }}" {{ block.shopify_attributes }}>
+        <div
+          class="hero-slide {% if has_multiple %}splide__slide{% endif %} {{ align_class }} {{ valign_class }}"
+          {{ block.shopify_attributes }}
+        >
 
-          {%- comment -%} ── Media: image or video ── {%- endcomment -%}
-          <div class="banner-slide__media">
+          {%- comment -%} ── Media ── {%- endcomment -%}
+          <div class="hero-slide__media">
             {%- if is_video -%}
               <video
-                {% if forloop.first %}autoplay{% else %}data-autoplay{% endif %}
+                {% if is_first %}autoplay{% endif %}
                 loop muted playsinline
-                preload="{% if forloop.first %}metadata{% else %}none{% endif %}"
+                preload="{% if is_first %}auto{% else %}none{% endif %}"
+                {% unless is_first %}data-defer-video{% endunless %}
               >
                 {%- for source in block.settings.banner_video.sources -%}
                   {%- if source.mime_type contains 'video' -%}
-                    <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                    <source data-src="{{ source.url }}" {% if is_first %}src="{{ source.url }}"{% endif %} type="{{ source.mime_type }}">
                   {%- endif -%}
                 {%- endfor -%}
               </video>
             {%- else -%}
-              {%- assign img_desktop = block.settings.image_desktop -%}
-              {%- assign img_mobile = block.settings.image_mobile | default: img_desktop -%}
+              {%- assign img_d = block.settings.image_desktop -%}
+              {%- assign img_m = block.settings.image_mobile | default: img_d -%}
 
               <picture>
-                {%- if img_mobile != img_desktop -%}
+                {%- if img_m != img_d -%}
                   <source
                     media="(max-width: 767px)"
-                    srcset="
-                      {{ img_mobile | image_url: width: 400 }} 400w,
-                      {{ img_mobile | image_url: width: 600 }} 600w,
-                      {{ img_mobile | image_url: width: 750 }} 750w
-                    "
+                    srcset="{{ img_m | image_url: width: 400 }} 400w, {{ img_m | image_url: width: 600 }} 600w, {{ img_m | image_url: width: 750 }} 750w"
                     sizes="100vw"
                   >
                 {%- endif -%}
                 <source
                   media="(min-width: 768px)"
-                  srcset="
-                    {{ img_desktop | image_url: width: 800 }} 800w,
-                    {{ img_desktop | image_url: width: 1200 }} 1200w,
-                    {{ img_desktop | image_url: width: 1500 }} 1500w,
-                    {{ img_desktop | image_url: width: 1920 }} 1920w
-                  "
+                  srcset="{{ img_d | image_url: width: 800 }} 800w, {{ img_d | image_url: width: 1200 }} 1200w, {{ img_d | image_url: width: 1920 }} 1920w"
                   sizes="100vw"
                 >
                 <img
-                  src="{{ img_desktop | image_url: width: 1500 }}"
-                  alt="{{ img_desktop.alt | default: block.settings.heading | escape }}"
-                  width="{{ img_desktop.width | default: 1920 }}"
-                  height="{{ img_desktop.height | default: 600 }}"
-                  {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
+                  src="{{ img_d | image_url: width: 1500 }}"
+                  alt="{{ img_d.alt | default: block.settings.heading | default: shop.name | escape }}"
+                  width="{{ img_d.width | default: 1920 }}"
+                  height="{{ img_d.height | default: 720 }}"
+                  {%- if is_first %} loading="eager" fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}
                 >
               </picture>
             {%- endif -%}
@@ -171,29 +228,34 @@
 
           {%- comment -%} ── Content overlay ── {%- endcomment -%}
           {%- if block.settings.heading != blank or block.settings.subheading != blank or block.settings.button_text != blank -%}
-            <div
-              class="banner-slide__content"
-              style="align-items: {{ block.settings.position_text_content | default: 'center' }};"
-            >
-              <div class="banner-slide__box" style="text-align: {{ block.settings.text_align | default: 'center' }};">
+            <div class="hero-slide__content">
+              <div class="hero-slide__inner">
                 {%- if block.settings.heading != blank -%}
-                  <h2 class="banner-slide__title">{{ block.settings.heading }}</h2>
+                  <h2
+                    class="hero-slide__title"
+                    style="color: {{ block.settings.text_color | default: '#ffffff' }};"
+                  >
+                    {{- block.settings.heading -}}
+                  </h2>
                 {%- endif -%}
 
                 {%- if block.settings.subheading != blank -%}
-                  <div class="banner-slide__subtitle">{{ block.settings.subheading }}</div>
+                  <div
+                    class="hero-slide__subtitle"
+                    style="color: {{ block.settings.text_color | default: '#ffffff' }};"
+                  >
+                    {{- block.settings.subheading -}}
+                  </div>
                 {%- endif -%}
 
                 {%- if block.settings.button_text != blank and block.settings.link != blank -%}
-                  {%- render 'molecule-button',
-                    link: block.settings.link,
-                    title: block.settings.button_text,
-                    color: block.settings.color_text,
-                    background: block.settings.background_color,
-                    classes: 'banner-button',
-                    type: block.settings.type_button,
-                    no_target: block.settings.type_button == 'anchor'
-                  -%}
+                  <a
+                    href="{{ block.settings.link }}"
+                    class="hero-slide__cta"
+                    style="background: {{ block.settings.background_color | default: '#ffffff' }}; color: {{ block.settings.color_text | default: '#000000' }};"
+                  >
+                    {{- block.settings.button_text | escape -}}
+                  </a>
                 {%- endif -%}
               </div>
             </div>
@@ -201,51 +263,71 @@
 
         </div>
       {%- endfor -%}
+
     </div>
   </div>
 </section>
 
-{%- comment -%} ── JS: deferred init after first paint ── {%- endcomment -%}
-{%- if section.blocks.size > 1 -%}
+{%- comment -%} ═══ 4. JAVASCRIPT — deferred, only when needed ═══ {%- endcomment -%}
+{%- if has_multiple -%}
 <script>
   (function () {
-    function initBannerSlider() {
-      var el = document.querySelector('.banner-home.splide');
+    var SECTION = '.hero-banner.splide';
+
+    function mount() {
+      var el = document.querySelector(SECTION);
       if (!el || typeof Splide === 'undefined') return;
 
-      var slider = new Splide(el, {
-        type: 'loop',
+      var splide = new Splide(el, {
+        type   : 'loop',
         perPage: 1,
-        autoplay: true,
-        interval: 5000,
-        speed: 800,
-        pagination: false,
-        arrows: false,
-        lazyLoad: false,
+        speed  : 600,
+        autoplay : {{ section.settings.autoplay | default: true }},
+        interval : {{ section.settings.autoplay_speed | default: 5 | times: 1000 }},
+        pauseOnHover: true,
+        pagination: {{ section.settings.show_pagination | default: false }},
+        arrows    : {{ section.settings.show_arrows | default: false }},
+        lazyLoad  : false,
       });
 
-      slider.on('moved', function (newIndex, prevIndex) {
+      /* Lazy-play videos only on active slide */
+      splide.on('moved', function (newIdx, prevIdx) {
         var slides = el.querySelectorAll('.splide__slide');
-        var next = slides[newIndex];
-        if (!next) return;
-        var video = next.querySelector('video[data-autoplay]');
-        if (video) {
-          video.play().catch(function () {});
-        }
-        var prev = slides[prevIndex];
+
+        /* Pause previous video */
+        var prev = slides[prevIdx];
         if (prev) {
-          var prevVideo = prev.querySelector('video');
-          if (prevVideo) prevVideo.pause();
+          var pv = prev.querySelector('video');
+          if (pv) pv.pause();
+        }
+
+        /* Activate next video */
+        var next = slides[newIdx];
+        if (!next) return;
+        var nv = next.querySelector('video[data-defer-video]');
+        if (nv) {
+          /* Swap data-src → src on first activation */
+          nv.querySelectorAll('source[data-src]').forEach(function (s) {
+            if (!s.src) { s.src = s.dataset.src; }
+          });
+          nv.load();
+          nv.play().catch(function () {});
+          nv.removeAttribute('data-defer-video');
+        } else {
+          var v = next.querySelector('video');
+          if (v) v.play().catch(function () {});
         }
       });
 
-      slider.mount();
+      splide.mount();
+      el.classList.add('is-mounted');
     }
 
+    /* Schedule after first paint so LCP is not blocked */
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(initBannerSlider, { timeout: 2000 });
+      requestIdleCallback(mount, { timeout: 3000 });
     } else {
-      window.addEventListener('load', initBannerSlider);
+      window.addEventListener('load', mount);
     }
   })();
 </script>
@@ -253,12 +335,51 @@
 
 {% schema %}
 {
-  "name": "Home Banner",
+  "name": "Main Banner",
+  "class": "hero-banner-section",
   "settings": [
     {
       "type": "text",
       "id": "custom_class",
       "label": "Custom Class"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Aria Label",
+      "default": "Banner principal"
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (seconds)",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination",
+      "default": false
     }
   ],
   "blocks": [
@@ -269,17 +390,11 @@
         {
           "type": "select",
           "id": "type_banner",
-          "label": "Select banner type",
+          "label": "Banner type",
           "default": "image",
           "options": [
-            {
-              "value": "image",
-              "label": "Image"
-            },
-            {
-              "value": "video",
-              "label": "Video"
-            }
+            { "value": "image", "label": "Image" },
+            { "value": "video", "label": "Video" }
           ]
         },
         {
@@ -298,6 +413,10 @@
           "label": "Video"
         },
         {
+          "type": "header",
+          "content": "Content"
+        },
+        {
           "type": "text",
           "id": "heading",
           "label": "Title",
@@ -309,90 +428,58 @@
           "label": "Subtitle"
         },
         {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#ffffff"
+        },
+        {
           "type": "select",
           "id": "position_text_content",
-          "label": "Position Content",
+          "label": "Vertical position",
           "default": "center",
           "options": [
-            {
-              "value": "flex-start",
-              "label": "Left"
-            },
-            {
-              "value": "center",
-              "label": "Center"
-            },
-            {
-              "value": "flex-end",
-              "label": "Right"
-            }
+            { "value": "flex-start", "label": "Top" },
+            { "value": "center", "label": "Center" },
+            { "value": "flex-end", "label": "Bottom" }
           ]
         },
         {
           "type": "select",
           "id": "text_align",
-          "label": "Text Alignment",
+          "label": "Horizontal alignment",
           "default": "center",
           "options": [
-            {
-              "value": "left",
-              "label": "Left"
-            },
-            {
-              "value": "center",
-              "label": "Center"
-            },
-            {
-              "value": "right",
-              "label": "Right"
-            }
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
           ]
         },
         {
           "type": "header",
-          "content": "Button Settings"
-        },
-        {
-          "type": "select",
-          "id": "type_button",
-          "label": "Button Type",
-          "default": "link",
-          "options": [
-            {
-              "value": "button",
-              "label": "Button"
-            },
-            {
-              "value": "link",
-              "label": "Link"
-            },
-            {
-              "value": "anchor",
-              "label": "Anchor"
-            }
-          ]
+          "content": "Button"
         },
         {
           "type": "url",
           "id": "link",
-          "label": "Button Link"
+          "label": "Button link"
         },
         {
           "type": "text",
           "id": "button_text",
-          "label": "Button Text",
+          "label": "Button text",
           "default": "Shop Now"
         },
         {
           "type": "color",
           "id": "background_color",
-          "label": "Background Color",
+          "label": "Button background",
           "default": "#7ED22A"
         },
         {
           "type": "color",
           "id": "color_text",
-          "label": "Text Color",
+          "label": "Button text color",
           "default": "#1F1F1F"
         }
       ]

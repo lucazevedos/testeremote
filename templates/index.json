@@ -17,6 +17,7 @@
           "settings": {
             "type_banner": "image",
             "image_desktop": "shopify://shop_images/acolecao-1.jpg",
+            "image_mobile": "shopify://shop_images/acolecao-1.jpg",
             "heading": "Coleção Verão 26 da M.POLLO",
             "subheading": "<p>Versatilidade Urbana: Do casual ao sofisticado, as peças da coleção acompanham seu ritmo dinâmico, oferecendo versatilidade para seu estilo cotidiano.</p>",
             "position_text_content": "center",
@@ -33,6 +34,7 @@
           "settings": {
             "type_banner": "image",
             "image_desktop": "shopify://shop_images/ilicito.jpg",
+            "image_mobile": "shopify://shop_images/ilicito.jpg",
             "heading": "Elegância que revela seu estilo",
             "subheading": "<p>As peças da nova coleção já estão disponíveis</p>",
             "position_text_content": "center",

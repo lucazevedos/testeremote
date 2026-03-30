@@ -152,6 +152,26 @@
     </div>
   {% endif %}
 
+  {% comment %} ── Links internos SEO ── {% endcomment %}
+  {% if request.page_type == 'index' %}
+    <div class="border-t border-white/10">
+      <nav class="max-w-7xl mx-auto px-6 py-6" aria-label="Links populares">
+        <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Navegue pela loja</h3>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-400">
+          <li><a href="{{ routes.root_url }}" class="hover:text-white transition-colors">Início</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}" class="hover:text-white transition-colors">Todos os Produtos</a></li>
+          {% for collection in collections limit: 8 %}
+            <li><a href="{{ collection.url }}" class="hover:text-white transition-colors">{{ collection.title }}</a></li>
+          {% endfor %}
+          {% if shop.customer_accounts_enabled %}
+            <li><a href="{{ routes.account_url }}" class="hover:text-white transition-colors">Minha Conta</a></li>
+          {% endif %}
+          <li><a href="{{ routes.search_url }}" class="hover:text-white transition-colors">Buscar</a></li>
+        </ul>
+      </nav>
+    </div>
+  {% endif %}
+
   {% comment %} ── Barra inferior ── {% endcomment %}
   <div class="border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">

@@ -231,12 +231,21 @@
             <div class="hero-slide__content">
               <div class="hero-slide__inner">
                 {%- if block.settings.heading != blank -%}
-                  <h2
-                    class="hero-slide__title"
-                    style="color: {{ block.settings.text_color | default: '#ffffff' }};"
-                  >
-                    {{- block.settings.heading -}}
-                  </h2>
+                  {%- if is_first and request.page_type == 'index' -%}
+                    <h1
+                      class="hero-slide__title"
+                      style="color: {{ block.settings.text_color | default: '#ffffff' }};"
+                    >
+                      {{- block.settings.heading -}}
+                    </h1>
+                  {%- else -%}
+                    <h2
+                      class="hero-slide__title"
+                      style="color: {{ block.settings.text_color | default: '#ffffff' }};"
+                    >
+                      {{- block.settings.heading -}}
+                    </h2>
+                  {%- endif -%}
                 {%- endif -%}
 
                 {%- if block.settings.subheading != blank -%}

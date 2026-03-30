@@ -5,6 +5,8 @@
     {% if image_mobile != blank %}
       <source media="(max-width: 490px)" srcset="{{ image_mobile | image_url: width: 425 }} 490w">
       <source media="(max-width: 767px)" srcset="{{ image_mobile | image_url: width: 768 }} 768w">
+    {% else %}
+      <source media="(max-width: 767px)" srcset="{{ image | image_url: width: 768 }} 768w">
     {% endif %}
     <source media="(min-width: 768px)" src="{{ image | image_url: width: 1440 }}">
     <img

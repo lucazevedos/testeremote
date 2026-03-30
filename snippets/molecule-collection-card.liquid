@@ -2,8 +2,10 @@
  {% if section.settings.button_position == "top"%}{%  assign position = 'top-5' %}{%  assign item = 'items-baseline' %}{% elsif section.settings.button_position == "center"%}{%  assign position = '' %}{%  assign item = 'items-center' %}{% else %}{%  assign position = 'bottom-5' %}{%  assign item = 'items-end' %}{% endif %}
 <a href="{{ collection.url }}" class="relative flex {{item}} justify-items-center  overflow-hidden group h-full aspect-square md:aspect-auto max-h-125 w-full">
   <picture class="w-full">
-    <source media="(max-width: 490px)" srcset="{{ image_mobile | image_url: width: 425 }} 490w">
-    <source media="(max-width: 767px)" srcset="{{ image_mobile | image_url: width: 768 }} 768w">
+    {% if image_mobile != blank %}
+      <source media="(max-width: 490px)" srcset="{{ image_mobile | image_url: width: 425 }} 490w">
+      <source media="(max-width: 767px)" srcset="{{ image_mobile | image_url: width: 768 }} 768w">
+    {% endif %}
     <source media="(min-width: 768px)" src="{{ image | image_url: width: 1440 }}">
     <img
       src="{{ image | image_url }}"

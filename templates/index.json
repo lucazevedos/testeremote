@@ -20,9 +20,9 @@
             "image_mobile": "shopify://shop_images/acolecao-1.jpg",
             "heading": "Coleção Verão 26 da M.POLLO",
             "subheading": "<p>Versatilidade Urbana: Do casual ao sofisticado, as peças da coleção acompanham seu ritmo dinâmico, oferecendo versatilidade para seu estilo cotidiano.</p>",
+            "text_color": "#ffffff",
             "position_text_content": "center",
             "text_align": "center",
-            "type_button": "link",
             "link": "",
             "button_text": "Shop Now",
             "background_color": "#7ed22a",
@@ -31,15 +31,16 @@
         },
         "slide_EiQzcL": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "type_banner": "image",
             "image_desktop": "shopify://shop_images/ilicito.jpg",
             "image_mobile": "shopify://shop_images/ilicito.jpg",
             "heading": "Elegância que revela seu estilo",
             "subheading": "<p>As peças da nova coleção já estão disponíveis</p>",
+            "text_color": "#ffffff",
             "position_text_content": "center",
             "text_align": "center",
-            "type_button": "link",
             "link": "",
             "button_text": "Shop Now",
             "background_color": "#7ed22a",
@@ -53,7 +54,12 @@
       ],
       "name": "Main Banner",
       "settings": {
-        "custom_class": ""
+        "custom_class": "",
+        "aria_label": "Banner principal",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "show_arrows": false,
+        "show_pagination": false
       }
     },
     "organism_collection_list_PQVxMR": {

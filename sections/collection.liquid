@@ -1,53 +1,132 @@
 {% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+  Collection page section — renders the collection header, optional filters,
+  and a responsive product grid with pagination.
 {% endcomment %}
 
-<h1>{{ collection.title }}</h1>
-
-{% if collection.description != blank %}
-  <div class="collection-description">
-    {{ collection.description }}
-  </div>
-{% endif %}
-
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
+<section class="max-w-7xl mx-auto px-6 py-10">
+  {%- comment -%} Collection Header {%- endcomment -%}
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold mb-2">{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="text-gray-500 text-base max-w-2xl">
+        {{ collection.description }}
       </div>
-    {% endfor %}
+    {% endif %}
+  </div>
 
-    {{ paginate | default_pagination }}
+  {%- comment -%} Sorting & Count {%- endcomment -%}
+  {% if section.settings.show_sort %}
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+      <p class="text-sm text-gray-500">
+        {{ collection.products_count }}
+        {{ collection.products_count | pluralize: 'produto', 'produtos' }}
+      </p>
+      <div class="relative">
+        <label for="sort-by-{{ section.id }}" class="sr-only">Ordenar por</label>
+        <select
+          id="sort-by-{{ section.id }}"
+          class="border border-gray-200 rounded-lg px-4 py-2 text-sm bg-white cursor-pointer appearance-none pr-8"
+          onchange="window.location.href = this.value"
+        >
+          {%- for option in collection.sort_options -%}
+            <option
+              value="{{ option.url }}"
+              {% if option.value == collection.sort_by %}selected{% endif %}
+            >
+              {{ option.name }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+  {% endif %}
+
+  {%- comment -%} Product Grid {%- endcomment -%}
+  {% paginate collection.products by section.settings.products_per_page %}
+    {% if collection.products.size > 0 %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-{{ section.settings.columns }} gap-5">
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-20">
+        <p class="text-lg text-gray-500">Nenhum produto encontrado nesta cole&ccedil;&atilde;o.</p>
+      </div>
+    {% endif %}
+
+    {%- comment -%} Pagination {%- endcomment -%}
+    {% if paginate.pages > 1 %}
+      <nav class="flex items-center justify-center gap-2 mt-10" aria-label="Pagina&ccedil;&atilde;o">
+        {% if paginate.previous %}
+          <a
+            href="{{ paginate.previous.url }}"
+            class="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+            aria-label="P&aacute;gina anterior"
+          >
+            &larr;
+          </a>
+        {% endif %}
+
+        {% for part in paginate.parts %}
+          {% if part.is_link %}
+            <a
+              href="{{ part.url }}"
+              class="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+            >
+              {{ part.title }}
+            </a>
+          {% elsif part.title == paginate.current_page %}
+            <span class="px-4 py-2 bg-black text-white rounded-lg text-sm">
+              {{ part.title }}
+            </span>
+          {% else %}
+            <span class="px-4 py-2 text-sm text-gray-400">{{ part.title }}</span>
+          {% endif %}
+        {% endfor %}
+
+        {% if paginate.next %}
+          <a
+            href="{{ paginate.next.url }}"
+            class="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+            aria-label="Pr&oacute;xima p&aacute;gina"
+          >
+            &rarr;
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
   {% endpaginate %}
-</div>
-
-{% stylesheet %}
-  .collection-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
-  }
-{% endstylesheet %}
+</section>
 
 {% schema %}
 {
-  "name": "t:general.collection",
-  "settings": []
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Produtos por p\u00e1gina",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Colunas (desktop)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Mostrar ordena\u00e7\u00e3o",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

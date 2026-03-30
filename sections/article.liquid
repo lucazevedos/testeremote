@@ -6,16 +6,25 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/article
 {% endcomment %}
 
-{% if article.image %}
-  {{ article.image | image_url: width: 1000 | image_tag: loading: 'lazy', decoding: 'async' }}
-{% endif %}
+<article itemscope itemtype="https://schema.org/BlogPosting">
+  {% if article.image %}
+    {{ article.image | image_url: width: 1000 | image_tag: loading: 'lazy', decoding: 'async' }}
+  {% endif %}
 
-<h1>{{ article.title }}</h1>
+  <h1 itemprop="headline">{{ article.title }}</h1>
 
-{% assign date = article.published_at | time_tag: format: 'date' %}
-<p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
+  {% assign date = article.published_at | time_tag: format: 'date' %}
+  <p>
+    <time itemprop="datePublished" datetime="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ date }}</time>
+    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+      <span itemprop="name">{{ article.author }}</span>
+    </span>
+  </p>
 
-{{ article.content }}
+  <div itemprop="articleBody">
+    {{ article.content }}
+  </div>
+</article>
 
 {% if blog.comments_enabled? %}
   <h2>{{ 'blog.article_comments' | t }}</h2>

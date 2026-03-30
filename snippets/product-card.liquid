@@ -1,6 +1,6 @@
 <!-- snippets/product-card.liquid -->
 <div class="flex flex-col h-full gap-1 p-2.5 border border-gray-200 rounded-lg">
-    <a href="{{ product.url }}" class="product-slider__content h-75 w-full overflow-hidden rounded-lg">
+    <a href="{{ product.url }}" class="product-slider__content h-75 w-full overflow-hidden rounded-lg" aria-label="{{ product.title | escape }}">
         {% render 'image-hero',
             image: product.featured_image,
             img_width: 600

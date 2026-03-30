@@ -8,22 +8,22 @@
 <div class="mt-14 max-w-2xl">
 
   <div class="border-t border-gray-200">
-    <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left">
+    <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" aria-expanded="false" aria-controls="accordion-description">
       <span class="font-semibold text-base">Descrição</span>
-      <span class="accordion-icon text-xl leading-none transition-transform duration-200">+</span>
+      <span class="accordion-icon text-xl leading-none transition-transform duration-200" aria-hidden="true">+</span>
     </button>
-    <div class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed">
+    <div id="accordion-description" class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed" role="region" aria-label="Descrição">
       {{ product.description }}
     </div>
   </div>
 
   {% if section.settings.tab_2_title != blank %}
     <div class="border-t border-gray-200">
-      <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left">
+      <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" aria-expanded="false" aria-controls="accordion-tab-2">
         <span class="font-semibold text-base">{{ section.settings.tab_2_title }}</span>
-        <span class="accordion-icon text-xl leading-none transition-transform duration-200">+</span>
+        <span class="accordion-icon text-xl leading-none transition-transform duration-200" aria-hidden="true">+</span>
       </button>
-      <div class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed">
+      <div id="accordion-tab-2" class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed" role="region" aria-label="{{ section.settings.tab_2_title }}">
         {{ section.settings.tab_2_content }}
       </div>
     </div>
@@ -31,11 +31,11 @@
 
   {% if section.settings.tab_3_title != blank %}
     <div class="border-t border-gray-200">
-      <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left">
+      <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" aria-expanded="false" aria-controls="accordion-tab-3">
         <span class="font-semibold text-base">{{ section.settings.tab_3_title }}</span>
-        <span class="accordion-icon text-xl leading-none transition-transform duration-200">+</span>
+        <span class="accordion-icon text-xl leading-none transition-transform duration-200" aria-hidden="true">+</span>
       </button>
-      <div class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed">
+      <div id="accordion-tab-3" class="accordion-content hidden pb-5 text-gray-600 text-sm leading-relaxed" role="region" aria-label="{{ section.settings.tab_3_title }}">
         {{ section.settings.tab_3_content }}
       </div>
     </div>

@@ -3,24 +3,20 @@
   <head>
     <link rel="shortcut icon" href="{{ 'favicon.png' | asset_url }}" type="image/svg+xml">
     <meta name="theme-color" content="{{- settings.color_accent -}}">
-    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cdn.shopify.com">
-    <link rel="dns-prefetch" href="https://fonts.shopifycdn.com">
-
-    <!-- SLIDER LIB -->
-    <link rel="preload" href="{{ 'splide.min.js' | asset_url }}" as="script">
-    <link rel="stylesheet" href="{{ 'splide.min.css' | asset_url }}" media="print" onload="this.media='all'">
-    <script defer src="{{ 'splide.min.js' | asset_url }}"></script>
-    <script defer src="{{ 'splide-extension-auto-scroll.min.js' | asset_url }}"></script>
 
     {% # Inlined CSS Variables %}
     {% render 'fonts' %}
     {% render 'css-variables' %}
 
     {% # Load and preload the base CSS %}
-    <link rel="stylesheet" href="{{ 'base.css' | asset_url }}">
+    <style>{{ 'base.css' | inline_asset_content }}</style>
     <link rel="preload" href="{{ 'tailwind.output.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- SLIDER LIB -->
+    <link rel="preload" href="{{ 'splide.min.js' | asset_url }}" as="script">
+    <link rel="stylesheet" href="{{ 'splide.min.css' | asset_url }}" media="print" onload="this.media='all'">
+    <script defer src="{{ 'splide.min.js' | asset_url }}"></script>
+    <script defer src="{{ 'splide-extension-auto-scroll.min.js' | asset_url }}"></script>
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}

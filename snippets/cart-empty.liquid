@@ -1,0 +1,36 @@
+{%- comment -%}
+  Empty cart state with CTA and collection links for SEO.
+{%- endcomment -%}
+
+<div id="cart-empty" class="text-center py-20">
+  <svg class="mx-auto mb-6 text-gray-300" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+  </svg>
+  <p class="text-xl text-gray-600 font-medium mb-2">Seu carrinho está vazio</p>
+  <p class="text-gray-400 mb-8">Que tal explorar nossos produtos?</p>
+  <a
+    href="{{ routes.all_products_collection_url }}"
+    class="inline-block bg-black text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-gray-800 transition-colors"
+  >
+    Ver Produtos
+  </a>
+
+  {%- if collections.size > 0 -%}
+    <nav class="mt-14 max-w-2xl mx-auto" aria-label="Coleções populares">
+      <h2 class="text-lg font-semibold mb-4">Coleções Populares</h2>
+      <ul class="flex flex-wrap justify-center gap-3">
+        {%- for collection in collections limit: 6 -%}
+          <li>
+            <a
+              href="{{ collection.url }}"
+              class="inline-block border border-gray-200 rounded-full px-5 py-2 text-sm text-gray-600 hover:border-black hover:text-black transition-colors"
+            >
+              {{ collection.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</div>

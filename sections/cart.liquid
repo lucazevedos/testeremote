@@ -1,33 +1,69 @@
-{% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
+{%- comment -%}
+  Cart page — modular architecture.
+  Snippets:
+    - cart-item-row      → single line item (desktop/mobile)
+    - cart-quantity-control → +/- with stock validation
+    - cart-remove-button → remove item button
+    - cart-summary       → subtotal, note, checkout
+    - cart-empty         → empty state with SEO links
+  Script:
+    - assets/cart.js     → AJAX logic (no jQuery)
+{%- endcomment -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
-{% endcomment %}
+{%- comment -%} Data bridge for JS {%- endcomment -%}
+<span id="cart-page-data" data-money-format="{{ shop.money_format | escape }}" hidden></span>
 
-<h1>{{ 'cart.title' | t }}</h1>
+<section class="max-w-7xl mx-auto px-4 py-8 md:py-12">
 
-<form action="{{ routes.cart_url }}" method="post">
-  <table>
-    {% for item in cart.items %}
-      <tr>
-        <td>
-          {% render 'image', image: item.image, url: item.url %}
-        </td>
-        <td>
-          <p>{{ item.product.title }}</p>
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
-        <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}">
-        </td>
-      </tr>
-    {% endfor %}
-  </table>
+  {%- comment -%} ── Breadcrumb ── {%- endcomment -%}
+  <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-6 flex items-center gap-1">
+    <a href="{{ routes.root_url }}" class="hover:text-black transition-colors">Home</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-gray-900 font-medium" aria-current="page">Carrinho</span>
+  </nav>
 
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-</form>
+  <h1 class="text-3xl font-bold mb-8">Carrinho de Compras</h1>
+
+  {%- if cart.item_count > 0 -%}
+    <div id="cart-content">
+
+      {%- comment -%} ── Desktop table ── {%- endcomment -%}
+      <div class="hidden md:block">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gray-200 text-sm text-gray-500 uppercase tracking-wider">
+              <th class="pb-4 font-medium" colspan="2">Produto</th>
+              <th class="pb-4 font-medium text-center">Quantidade</th>
+              <th class="pb-4 font-medium text-right">Total</th>
+              <th class="pb-4 w-10"><span class="sr-only">Remover</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              {%- render 'cart-item-row', item: item, layout: 'desktop' -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      {%- comment -%} ── Mobile cards ── {%- endcomment -%}
+      <div class="md:hidden flex flex-col gap-4">
+        {%- for item in cart.items -%}
+          {%- render 'cart-item-row', item: item, layout: 'mobile' -%}
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} ── Summary ── {%- endcomment -%}
+      {%- render 'cart-summary' -%}
+
+    </div>
+  {%- else -%}
+    {%- render 'cart-empty' -%}
+  {%- endif -%}
+
+</section>
+
+<script src="{{ 'cart.js' | asset_url }}" defer></script>
 
 {% schema %}
 {

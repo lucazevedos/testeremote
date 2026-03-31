@@ -1,0 +1,59 @@
+{%- comment -%}
+  Quantity +/- control for cart items.
+  @param {line_item} item      - The cart line item
+  @param {number}    max_stock - Max inventory (-1 = unlimited)
+  @param {string}    size      - 'default' or 'small'
+{%- endcomment -%}
+
+{%- liquid
+  if size == 'small'
+    assign btn_class = 'w-8 h-8'
+    assign input_class = 'w-10 h-8'
+    assign svg_size = 10
+  else
+    assign btn_class = 'w-10 h-10'
+    assign input_class = 'w-12 h-10'
+    assign svg_size = 12
+  endif
+-%}
+
+<div class="flex items-center {% if size != 'small' %}justify-center{% endif %}">
+  <div class="flex flex-col items-center">
+    <div class="flex items-center border border-gray-200 rounded-lg">
+      <button
+        type="button"
+        class="cart-qty-btn {{ btn_class }} flex items-center justify-center text-gray-600 hover:text-black transition-colors"
+        aria-label="Diminuir quantidade de {{ item.product.title }}"
+        data-key="{{ item.key }}"
+        data-action="minus"
+      >
+        <svg width="{{ svg_size }}" height="2" viewBox="0 0 12 2" fill="none"><path d="M0 1h12" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <input
+        type="number"
+        class="cart-qty-input {{ input_class }} text-center text-sm border-x border-gray-200 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        value="{{ item.quantity }}"
+        min="0"
+        {% if max_stock > 0 %}max="{{ max_stock }}"{% endif %}
+        data-key="{{ item.key }}"
+        data-inventory="{{ max_stock }}"
+        aria-label="Quantidade de {{ item.product.title }}"
+      >
+      <button
+        type="button"
+        class="cart-qty-btn {{ btn_class }} flex items-center justify-center text-gray-600 hover:text-black transition-colors"
+        aria-label="Aumentar quantidade de {{ item.product.title }}"
+        data-key="{{ item.key }}"
+        data-action="plus"
+      >
+        <svg width="{{ svg_size }}" height="{{ svg_size }}" viewBox="0 0 12 12" fill="none"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+    <span
+      class="cart-stock-warning hidden text-xs text-red-600 mt-1"
+      data-key="{{ item.key }}"
+    >
+      Máximo em estoque
+    </span>
+  </div>
+</div>

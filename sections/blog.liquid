@@ -1,35 +1,203 @@
-{% comment %}
-  This section is used in the blog template to render the blog page listing all
-  articles within a blog.
+{%- comment -%}
+  Blog listing page — SEO-optimized with structured data, breadcrumbs,
+  responsive grid, accessible pagination and rich internal linking.
+{%- endcomment -%}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
-{% endcomment %}
+<section class="max-w-7xl mx-auto px-4 py-8 md:py-12">
 
-<h1>{{ blog.title }}</h1>
+  {%- comment -%} Breadcrumb {%- endcomment -%}
+  <nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-6 flex items-center gap-1">
+    <a href="{{ routes.root_url }}" class="hover:text-black transition-colors">Home</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-gray-900 font-medium" aria-current="page">{{ blog.title }}</span>
+  </nav>
 
-{% paginate blog.articles by 5 %}
-  {% for article in blog.articles %}
-    <div>
-      {% if article.image %}
-        {{ article.image | image_url: width: 1000 | image_tag: loading: 'lazy', decoding: 'async' }}
-      {% endif %}
-      <h2>
-        {{ article.title | link_to: article.url }}
-      </h2>
-      {% assign date = article.published_at | time_tag: format: 'date' %}
-      <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-      <p>{{ article.excerpt }}</p>
-    </div>
-  {% endfor %}
+  {%- comment -%} Blog header {%- endcomment -%}
+  <header class="mb-10 max-w-3xl">
+    <h1 class="text-3xl md:text-4xl font-bold mb-3">{{ blog.title }}</h1>
+    {%- if section.settings.description != blank -%}
+      <p class="text-gray-500 text-base md:text-lg leading-relaxed">{{ section.settings.description }}</p>
+    {%- endif -%}
 
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
-  {%- endif -%}
-{% endpaginate %}
+    {%- comment -%} Blog tags as internal links {%- endcomment -%}
+    {%- if blog.all_tags.size > 0 -%}
+      <nav class="mt-6 flex flex-wrap gap-2" aria-label="Categorias do blog">
+        <a
+          href="{{ blog.url }}"
+          class="inline-block px-4 py-1.5 text-sm rounded-full border transition-colors {% if current_tags == blank %}bg-black text-white border-black{% else %}border-gray-200 text-gray-600 hover:border-black hover:text-black{% endif %}"
+        >
+          Todos
+        </a>
+        {%- for tag in blog.all_tags -%}
+          <a
+            href="{{ blog.url }}/tagged/{{ tag | handle }}"
+            class="inline-block px-4 py-1.5 text-sm rounded-full border transition-colors {% if current_tags contains tag %}bg-black text-white border-black{% else %}border-gray-200 text-gray-600 hover:border-black hover:text-black{% endif %}"
+          >
+            {{ tag }}
+          </a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </header>
+
+  {%- comment -%} Articles grid {%- endcomment -%}
+  {%- paginate blog.articles by section.settings.articles_per_page -%}
+    {%- if blog.articles.size > 0 -%}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-{{ section.settings.columns }} gap-6 md:gap-8">
+        {%- for article in blog.articles -%}
+          <article class="group flex flex-col h-full">
+
+            {%- comment -%} Article image {%- endcomment -%}
+            <a href="{{ article.url }}" class="block aspect-[16/10] overflow-hidden rounded-xl bg-gray-100 mb-4" aria-label="{{ 'blogs.article.read_more_title' | t: title: article.title }}">
+              {%- if article.image -%}
+                <img
+                  src="{{ article.image | image_url: width: 720 }}"
+                  srcset="{{ article.image | image_url: width: 400 }} 400w, {{ article.image | image_url: width: 720 }} 720w, {{ article.image | image_url: width: 1000 }} 1000w"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  alt="{{ article.image.alt | default: article.title | escape }}"
+                  width="{{ article.image.width }}"
+                  height="{{ article.image.height }}"
+                  loading="{% if forloop.index <= section.settings.columns %}eager{% else %}lazy{% endif %}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                >
+              {%- else -%}
+                <div class="w-full h-full flex items-center justify-center text-gray-300">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                </div>
+              {%- endif -%}
+            </a>
+
+            {%- comment -%} Article content {%- endcomment -%}
+            <div class="flex flex-col flex-1">
+              {%- comment -%} Tags {%- endcomment -%}
+              {%- if article.tags.size > 0 -%}
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  {%- for tag in article.tags limit: 2 -%}
+                    <a
+                      href="{{ blog.url }}/tagged/{{ tag | handle }}"
+                      class="text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-black transition-colors"
+                    >
+                      {{ tag }}
+                    </a>
+                    {%- unless forloop.last -%}<span class="text-gray-300 text-xs">&middot;</span>{%- endunless -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              {%- comment -%} Title {%- endcomment -%}
+              <h2 class="text-lg md:text-xl font-bold mb-2 group-hover:underline">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h2>
+
+              {%- comment -%} Excerpt {%- endcomment -%}
+              {%- if article.excerpt_or_content != blank -%}
+                <p class="text-sm text-gray-500 leading-relaxed mb-3 line-clamp-3">
+                  {{ article.excerpt_or_content | strip_html | truncate: 160 }}
+                </p>
+              {%- endif -%}
+
+              {%- comment -%} Meta {%- endcomment -%}
+              <div class="mt-auto flex items-center gap-3 text-xs text-gray-400 pt-3">
+                <time datetime="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}">
+                  {{ article.published_at | date: '%d de %B de %Y' }}
+                </time>
+                {%- if article.author != blank -%}
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{{ article.author }}</span>
+                {%- endif -%}
+                {%- if article.comments_count > 0 and blog.comments_enabled? -%}
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{{ article.comments_count }} {{ article.comments_count | pluralize: 'comentário', 'comentários' }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="text-center py-20">
+        <p class="text-lg text-gray-500 mb-4">Nenhum artigo publicado ainda.</p>
+        <a href="{{ routes.root_url }}" class="text-sm text-gray-600 hover:text-black transition-colors">&larr; Voltar para a loja</a>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Pagination {%- endcomment -%}
+    {%- if paginate.pages > 1 -%}
+      <nav class="flex items-center justify-center gap-2 mt-12" aria-label="Paginação">
+        {%- if paginate.previous -%}
+          <a
+            href="{{ paginate.previous.url }}"
+            class="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+            aria-label="Página anterior"
+            rel="prev"
+          >
+            &larr;
+          </a>
+        {%- endif -%}
+
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <a
+              href="{{ part.url }}"
+              class="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+            >
+              {{ part.title }}
+            </a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span class="px-4 py-2 bg-black text-white rounded-lg text-sm" aria-current="page">
+              {{ part.title }}
+            </span>
+          {%- else -%}
+            <span class="px-4 py-2 text-sm text-gray-400">{{ part.title }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if paginate.next -%}
+          <a
+            href="{{ paginate.next.url }}"
+            class="px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-100 transition-colors"
+            aria-label="Próxima página"
+            rel="next"
+          >
+            &rarr;
+          </a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+
+</section>
 
 {% schema %}
 {
   "name": "t:general.blog",
-  "settings": []
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descrição do blog",
+      "info": "Texto descritivo exibido abaixo do título. Bom para SEO."
+    },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Artigos por página",
+      "min": 3,
+      "max": 24,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Colunas (desktop)",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    }
+  ]
 }
 {% endschema %}

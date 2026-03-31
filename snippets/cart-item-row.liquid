@@ -1,0 +1,81 @@
+{%- comment -%}
+  Renders a single cart item row (used for both desktop and mobile).
+  @param {line_item} item - The cart line item
+  @param {string}    layout - 'desktop' or 'mobile'
+{%- endcomment -%}
+
+{%- liquid
+  assign inventory = item.variant.inventory_quantity | default: 0
+  assign policy = item.variant.inventory_policy
+  assign track = item.variant.inventory_management
+  if track != blank and policy != 'continue'
+    assign max_stock = inventory
+  else
+    assign max_stock = -1
+  endif
+-%}
+
+{%- if layout == 'desktop' -%}
+  {%- comment -%} ── Desktop table row ── {%- endcomment -%}
+  <tr class="border-b border-gray-100 cart-item" data-key="{{ item.key }}">
+    <td class="py-6 pr-4 w-28">
+      <a href="{{ item.url }}" class="block w-24 h-24 rounded-lg overflow-hidden bg-gray-50" aria-label="{{ item.product.title | escape }}">
+        {%- if item.image -%}
+          <img
+            src="{{ item.image | image_url: width: 200 }}"
+            alt="{{ item.image.alt | default: item.product.title | escape }}"
+            width="96" height="96" loading="lazy"
+            class="w-full h-full object-cover"
+          >
+        {%- endif -%}
+      </a>
+    </td>
+    <td class="py-6">
+      <a href="{{ item.url }}" class="text-base font-semibold hover:underline">{{ item.product.title }}</a>
+      {%- unless item.variant.title == 'Default Title' -%}
+        <p class="text-sm text-gray-500 mt-1">{{ item.variant.title }}</p>
+      {%- endunless -%}
+      <p class="text-sm text-gray-600 mt-1">{{ item.original_price | money }}</p>
+      {%- if item.original_price != item.final_price -%}
+        <p class="text-sm text-red-600 mt-0.5">{{ item.final_price | money }}</p>
+      {%- endif -%}
+    </td>
+    <td class="py-6">
+      {%- render 'cart-quantity-control', item: item, max_stock: max_stock, size: 'default' -%}
+    </td>
+    <td class="py-6 text-right font-semibold cart-line-price" data-key="{{ item.key }}">
+      {{ item.final_line_price | money }}
+    </td>
+    <td class="py-6 text-right">
+      {%- render 'cart-remove-button', item: item, size: 18 -%}
+    </td>
+  </tr>
+
+{%- else -%}
+  {%- comment -%} ── Mobile card ── {%- endcomment -%}
+  <div class="flex gap-4 p-4 border border-gray-200 rounded-xl cart-item" data-key="{{ item.key }}">
+    <a href="{{ item.url }}" class="shrink-0 w-24 h-24 rounded-lg overflow-hidden bg-gray-50" aria-label="{{ item.product.title | escape }}">
+      {%- if item.image -%}
+        <img
+          src="{{ item.image | image_url: width: 200 }}"
+          alt="{{ item.image.alt | default: item.product.title | escape }}"
+          width="96" height="96" loading="lazy"
+          class="w-full h-full object-cover"
+        >
+      {%- endif -%}
+    </a>
+    <div class="flex-1 flex flex-col justify-between min-w-0">
+      <div>
+        <a href="{{ item.url }}" class="text-sm font-semibold hover:underline line-clamp-2">{{ item.product.title }}</a>
+        {%- unless item.variant.title == 'Default Title' -%}
+          <p class="text-xs text-gray-500 mt-0.5">{{ item.variant.title }}</p>
+        {%- endunless -%}
+        <p class="text-sm font-semibold mt-1 cart-line-price" data-key="{{ item.key }}">{{ item.final_line_price | money }}</p>
+      </div>
+      <div class="flex items-center justify-between mt-2">
+        {%- render 'cart-quantity-control', item: item, max_stock: max_stock, size: 'small' -%}
+        {%- render 'cart-remove-button', item: item, size: 16 -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

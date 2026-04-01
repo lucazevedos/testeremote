@@ -1,18 +1,18 @@
 <li class="header-menu-list-item capitalize mb-2">
   {% if has_children %}
     <button
-      class="header-menu-list-title capitalize w-full flex items-center justify-between p-4 bg-b2c-gray-light rounded-lg text-ybr-text-color text-sm font-medium transition-colors duration-b2c-animation-delay ease-in-out hover:bg-b2c-gray-medium"
+      class="header-menu-list-title capitalize w-full flex items-center justify-between p-4 bg-b2c-gray-light rounded-lg text-ybr-text-color text-sm font-medium transition-colors duration-300 ease-in-out hover:bg-b2c-gray-medium"
       onclick="toggleMenu(this)"
     >
       <span>{{ title | downcase }}</span>
-      <span class="menu-icon transition-transform duration-b2c-animation-delay ease-in-out">
+      <span class="menu-icon transition-transform duration-300 ease-in-out">
         <span class="icon-plus">{% render 'atom-plus-icon' %}</span>
         <span class="icon-minus hidden">{% render 'atom-minus-icon' %}</span>
       </span>
     </button>
   {% else %}
     <a
-      class="header-menu-list-title capitalize w-full flex items-center justify-between p-4 bg-b2c-gray-light rounded-lg text-ybr-text-color text-sm font-medium transition-colors duration-b2c-animation-delay ease-in-out hover:bg-b2c-gray-medium"
+      class="header-menu-list-title capitalize w-full flex items-center justify-between p-4 bg-b2c-gray-light rounded-lg text-ybr-text-color text-sm font-medium transition-colors duration-300 ease-in-out hover:bg-b2c-gray-medium"
       href="{{ url }}"
     >
       <span>{{ title | downcase }}</span>
@@ -27,7 +27,7 @@
           <li class="header-menu-list-submenu-children">
             <a
               href="{{ childLink.url }}"
-              class="block py-2 px-3 rounded-md text-sm text-ybr-text-color hover:text-ybr-text-color-hover hover:bg-b2c-gray-light transition-colors duration-b2c-animation-delay ease-in-out {% if childLink.links.size > 0 %}font-semibold{% endif %}"
+              class="block py-2 px-3 rounded-md text-sm text-ybr-text-color hover:text-ybr-text-color-hover hover:bg-b2c-gray-light transition-colors duration-300 ease-in-out {% if childLink.links.size > 0 %}font-semibold{% endif %}"
             >
               {{ childLink.title }}
             </a>
@@ -38,7 +38,7 @@
                   <li>
                     <a
                       href="{{ subChild.url }}"
-                      class="block py-1.5 px-3 text-sm text-ybr-text-color hover:text-ybr-text-color-hover transition-colors duration-b2c-animation-delay ease-in-out"
+                      class="block py-1.5 px-3 text-sm text-ybr-text-color hover:text-ybr-text-color-hover transition-colors duration-300 ease-in-out"
                     >
                       {{ subChild.title }}
                     </a>

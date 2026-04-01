@@ -10,12 +10,16 @@ function handleScreenChange(e) {
         const overlay = document.getElementById("mobile-menu-overlay");
 
         function openMenu() {
+            mobileMenu.style.display = 'block';
+            overlay.style.display = 'block';
             document.body.classList.add('overflow-hidden');
-            mobileMenu.classList.remove("-translate-x-full");
-            closeMenu.classList.remove("scale-0", "opacity-0");
-            closeMenu.classList.add("scale-100", "opacity-100");
-            overlay.classList.remove("invisible", "opacity-0");
-            overlay.classList.add("opacity-100");
+            requestAnimationFrame(() => {
+                mobileMenu.classList.remove("-translate-x-full");
+                closeMenu.classList.remove("scale-0", "opacity-0");
+                closeMenu.classList.add("scale-100", "opacity-100");
+                overlay.classList.remove("invisible", "opacity-0");
+                overlay.classList.add("opacity-100");
+            });
         }
 
         function closeMenuFunc() {
@@ -27,7 +31,9 @@ function handleScreenChange(e) {
             overlay.classList.add("opacity-0");
             setTimeout(() => {
                 overlay.classList.add("invisible");
-            }, 150);
+                mobileMenu.style.display = 'none';
+                overlay.style.display = 'none';
+            }, 300);
         }
 
         if (menuIcon && mobileMenu && closeMenu && overlay) {

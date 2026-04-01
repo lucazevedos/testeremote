@@ -18,7 +18,16 @@
     {% render 'css-variables' %}
 
     {% # Load and preload the base CSS %}
-    <style>{{ 'base.css' | inline_asset_content }}</style>
+    <style>
+      {{ 'base.css' | inline_asset_content }}
+      #site-header{display:flex;flex-wrap:wrap;align-items:center;width:100%;background:#fff;position:relative;z-index:50;box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+      #site-header>.flex{display:flex;align-items:center;justify-content:space-between;padding:1.25rem;max-width:80rem;margin:0 auto;width:100%}
+      .menu-desktop{display:none}
+      .menu-mobile [data-mobile-hidden]{display:none}
+      #mobile-menu-overlay,#mobile-menu{display:none}
+      #search-results-list{display:none}
+      @media(min-width:1024px){.menu-desktop{display:flex;flex:1 1 0%;justify-content:center;padding:0 1.25rem}.menu-desktop ul{display:flex;gap:1.5rem;list-style:none;padding:0;margin:0;flex-wrap:wrap}}
+    </style>
     <link rel="preload" href="{{ 'tailwind.output.css' | asset_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
 

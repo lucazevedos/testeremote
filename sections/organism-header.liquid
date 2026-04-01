@@ -1,20 +1,20 @@
 <!-- sections/organism-header.liquid -->
 <header id="site-header" class="w-full shadow-md bg-white z-50 relative">
 
-  <div class="flex items-center justify-between px-5 py-5 bg-white relative max-w-7xl mx-auto px-5">
-    <div class="flex-1 text-center items-center flex justify-start lg:justify-start">
-      <a href="{{ routes.root_url }}" class="inline-flex items-center justify-center">
+  <div class="flex items-center justify-between px-5 py-5 bg-white relative max-w-7xl mx-auto px-5" style="display:flex;align-items:center;justify-content:space-between">
+    <div class="flex-1 text-center items-center flex justify-start lg:justify-start" style="display:flex;flex:1 1 0%;align-items:center">
+      <a href="{{ routes.root_url }}" class="inline-flex items-center justify-center" style="display:inline-flex;align-items:center">
         {% render 'atom-logo' with logo: settings.store_logo, width: 100, height: 48, preload: true %}
       </a>
     </div>
 
+    {% render 'molecule-menu',
+      menu: section.settings['header-menu'],
+      menu_mobile: section.settings['header-menu-mobile']
+    %}
+
     {% render 'molecule-header-actions' %}
   </div>
-
-  {% render 'molecule-menu',
-    menu: section.settings['header-menu'],
-    menu_mobile: section.settings['header-menu-mobile']
-  %}
 
   <!-- Mobile Search Container - appears below header -->
   <div
@@ -34,7 +34,7 @@
   <!-- Desktop Search Results -->
   <div
     id="search-results-list"
-    class="shadow-md opacity-0 hidden absolute z-20 left-0 top-full bg-white w-full pb-4 lg:max-w-2xl lg:left-1/2 lg:right-1/2 lg:-translate-x-1/2 transition-opacity duration-b2c-animation-delay ease-in-out"
+    class="shadow-md opacity-0 hidden absolute z-20 left-0 top-full bg-white w-full pb-4 lg:max-w-2xl lg:left-1/2 lg:right-1/2 lg:-translate-x-1/2 transition-opacity duration-300 ease-in-out"
   ></div>
 </header>
 

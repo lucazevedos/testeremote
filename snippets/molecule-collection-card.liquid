@@ -14,12 +14,12 @@
       width="{{ image.width }}"
       height="{{ image.height }}"
       alt="{{ image.alt | default: 'Collection image' }}"
-      class="w-full object-cover object-bottom transition-transform duration-b2c-animation-delay transition-all group-hover:scale-105"
+      class="w-full object-cover object-bottom transition-transform duration-300 transition-all group-hover:scale-105"
       loading="{{ loading }}"
     >
   </picture>
 
-  <span class="absolute {{position}} py-2 opacity-95 rounded-full left-1/2 right-1/2 -translate-x-1/2 max-w-40 w-full text-center text-ybr-button-text bg-ybr-button-background transition-all  duration-b2c-animation-delay group-hover:opacity-100 group-hover:bg-ybr-button-background-hover">
+  <span class="absolute {{position}} py-2 opacity-95 rounded-full left-1/2 right-1/2 -translate-x-1/2 max-w-40 w-full text-center text-ybr-button-text bg-ybr-button-background transition-all  duration-300 group-hover:opacity-100 group-hover:bg-ybr-button-background-hover">
     {{- collection.title -}}
   </span>
 </a>

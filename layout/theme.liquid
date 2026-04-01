@@ -68,6 +68,7 @@
     {% if template contains 'product' %}
       <script src="{{ 'product.js' | asset_url }}" defer></script>
     {% endif %}
+    <script defer src="{{ 'lazy-videos.js' | asset_url }}"></script>
     <script defer src="{{ 'jquery.min.js' | asset_url }}"></script>
     <script defer src="{{ 'global-scripts.js' | asset_url }}"></script>
   </body>

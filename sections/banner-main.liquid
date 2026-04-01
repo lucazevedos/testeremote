@@ -190,7 +190,7 @@
                 {% if is_first %}autoplay{% endif %}
                 loop muted playsinline
                 preload="{% if is_first %}auto{% else %}none{% endif %}"
-                {% unless is_first %}data-defer-video{% endunless %}
+                {% unless is_first %}data-lazy data-defer-video{% endunless %}
               >
                 {%- for source in block.settings.banner_video.sources -%}
                   {%- if source.mime_type contains 'video' -%}

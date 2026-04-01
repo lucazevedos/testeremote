@@ -1,10 +1,10 @@
 <!-- sections/molecule-collection-video.liquid -->
  {% if section.settings.button_position == "top"%}{%  assign position = 'top-5' %}{%  assign item = 'items-baseline' %}{% elsif section.settings.button_position == "center"%}{%  assign position = '' %}{%  assign item = 'items-center' %}{% else %}{%  assign position = 'bottom-5' %}{%  assign item = 'items-end' %}{% endif %}
 <a href="{{ collection.url }}" class="relative flex {{item}} justify-items-center  overflow-hidden h-full aspect-square md:aspect-auto max-h-125 w-full">
-  <video class="object-cover w-full" autoplay loop muted playsinline preload="none">
+  <video class="object-cover w-full" data-lazy autoplay loop muted playsinline preload="none">
     {% for item in video.sources %}
       {% if item.mime_type contains 'video' %}
-        <source src="{{ item.url }}" type="{{ item.mime_type }}">
+        <source data-src="{{ item.url }}" type="{{ item.mime_type }}">
       {% endif %}
     {% endfor %}
   </video>
